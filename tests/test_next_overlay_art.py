@@ -80,7 +80,10 @@ class NextOverlayArtTests(unittest.TestCase):
             ("Label_OSD_MusicNext_Artist", "MusicPlayer.offset(1).Artist"),
         ):
             values = root.findall(f"./variable[@name='{name}']/value")
-            self.assertTrue(all("Spotify" in (v.get("condition") or "") for v in values[:-1]), name)
+            self.assertTrue(
+                all(("Spotify" in (v.get("condition") or "") or "YTM4K" in (v.get("condition") or "")) for v in values[:-1]),
+                name,
+            )
             self.assertIsNone(values[-1].get("condition"), name)
             self.assertIn(fallback, values[-1].text)
         overlay = (SKIN_ROOT / "1080i" / "Custom_1154_OSD_NextOverlay_Music.xml").read_text(encoding="utf-8")

@@ -29,8 +29,8 @@
                     <orientation>horizontal</orientation>
                     <itemgap>osd_itemgap</itemgap>
                     <onleft>6008</onleft>
-                    <onright condition="!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId))">6009</onright>
-                    <onright condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId))">6005</onright>
+                    <onright condition="!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) | !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6009</onright>
+                    <onright condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6005</onright>
 
                     <ondown condition="!Window.IsVisible(script-cu-lrclyrics-main.xml)">ActivateWindow(1142)</ondown>
 
@@ -109,7 +109,7 @@
                 </control>
 
                 <control type="grouplist">
-                    <visible>!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId))</visible>
+                    <visible>!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) | !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))</visible>
                     <centerbottom>80</centerbottom>
                     <height>120</height>
                     <right>460</right>
@@ -124,10 +124,12 @@
                     <control type="button" id="6009">
                         <onup>8200</onup>
                         <onleft>6004</onleft>
-                        <onright>6005</onright>
+                        <onright condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6010</onright>
+                        <onright condition="!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) | String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6005</onright>
                         <include>Defs_OSD_Button</include>
                         <onclick>CancelAlarm(osd_timeout,true)</onclick>
-                        <onclick>NotifyAll(plugin.audio.spotifykodiconnect,ToggleLike,true)</onclick>
+                        <onclick condition="!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId))">NotifyAll(plugin.audio.spotifykodiconnect,ToggleLike,true)</onclick>
+                        <onclick condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">NotifyAll(plugin.audio.ytm4k,ToggleLike,true)</onclick>
                         <onfocus>SetProperty(OSDArtistDetails,1,Home)</onfocus>
                     </control>
                     <control type="group" id="6109">
@@ -136,7 +138,7 @@
                         <width>0</width>
                         <control type="group">
                             <left>-80</left>
-                            <visible>String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackLiked))</visible>
+                            <visible>[!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackLiked))] | [String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId)) + String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackLiked))]</visible>
                             <control type="image">
                                 <bordersize>12</bordersize>
                                 <height>80</height>
@@ -154,7 +156,7 @@
                         </control>
                         <control type="group">
                             <left>-80</left>
-                            <visible>!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackLiked))</visible>
+                            <visible>[!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackLiked))] | [String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackLiked))]</visible>
                             <control type="image">
                                 <bordersize>12</bordersize>
                                 <height>80</height>
@@ -171,6 +173,23 @@
                             </control>
                         </control>
                     </control>
+                    <control type="button" id="6010">
+                        <visible>String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))</visible>
+                        <onup>8200</onup>
+                        <onleft>6009</onleft>
+                        <onright>6005</onright>
+                        <include>Defs_OSD_Button</include>
+                        <onclick>CancelAlarm(osd_timeout,true)</onclick>
+                        <onclick>NotifyAll(plugin.audio.ytm4k,ToggleMode,true)</onclick>
+                        <onfocus>SetProperty(OSDArtistDetails,1,Home)</onfocus>
+                    </control>
+                    <include content="OSD_Button_Icon_Overlay">
+                        <param name="icon">resource://resource.images.arctic.fuse.3/extras/icons/video.png</param>
+                        <param name="id">6010</param>
+                        <param name="groupid">6110</param>
+                        <param name="itemgap">osd_itemgap</param>
+                        <param name="visible">String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))</param>
+                    </include>
                 </control>
 
                 <!-- Right Side Buttons -->
@@ -181,8 +200,9 @@
                     <orientation>horizontal</orientation>
                     <itemgap>osd_itemgap</itemgap>
                     <align>right</align>
+                    <onleft condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6010</onleft>
                     <onleft condition="!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId))">6009</onleft>
-                    <onleft condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId))">6004</onleft>
+                    <onleft condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6004</onleft>
                     <onright>6001</onright>
                     <onup>SetFocus(9802)</onup>
 
@@ -191,8 +211,9 @@
                     <!-- Button 5 -->
                     <control type="button" id="6005">
                         <include>Defs_OSD_Button</include>
+                        <onleft condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6010</onleft>
                         <onleft condition="!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId))">6009</onleft>
-                        <onleft condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId))">6004</onleft>
+                        <onleft condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6004</onleft>
                         <onclick>CancelAlarm(osd_timeout,true)</onclick>
                         <onclick>Close</onclick>
                         <onclick>runscript(script.cu.lrclyrics)</onclick>
