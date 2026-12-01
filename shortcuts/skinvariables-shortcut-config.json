@@ -396,6 +396,41 @@
             "link": "true"
         },
         {
+            "name": "YTM4K Songs",
+            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/song.png",
+            "path": "DefaultSearch-YTM4KSongs",
+            "node": "music",
+            "link": "true"
+        },
+        {
+            "name": "YTM4K Artists",
+            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/artist.png",
+            "path": "DefaultSearch-YTM4KArtists",
+            "node": "music",
+            "link": "true"
+        },
+        {
+            "name": "YTM4K Albums",
+            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/songs.png",
+            "path": "DefaultSearch-YTM4KAlbums",
+            "node": "music",
+            "link": "true"
+        },
+        {
+            "name": "YTM4K Playlists",
+            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/playlist.png",
+            "path": "DefaultSearch-YTM4KPlaylists",
+            "node": "music",
+            "link": "true"
+        },
+        {
+            "name": "YTM4K Music Videos",
+            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/musicvideo.png",
+            "path": "DefaultSearch-YTM4KVideos",
+            "node": "videos",
+            "link": "true"
+        },
+        {
             "name": "Radio DE",
             "icon": "resource://resource.images.arctic.fuse.3/extras/icons/radio.png",
             "path": "DefaultSearch-RadioDE",

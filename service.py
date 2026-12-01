@@ -462,6 +462,295 @@ def _add_youtube_search_widget():
     return changed
 
 
+YTM4K_ID = "plugin.audio.ytm4k"
+SPOTIFY_PREFIX = "plugin://plugin.audio.spotifykodiconnect/"
+YTM4K_MUSIC_MARKER = "Migration.YTM4KMusic"
+YTM4K_ROLLBACK_SUFFIX = ".before-ytm4k-music-migration"
+YTM4K_SUBMENU_MENU = "skinvariables-shortcut-1103submenu.json"
+YTM4K_WIDGETS_MENU = "skinvariables-shortcut-1103widgets.json"
+YTM4K_HOME_WIDGETS_MENU = "skinvariables-shortcut-homewidgets.json"
+
+YTM4K_SEARCH_MAP = {
+    "DefaultSearch-SpotifySongs": {
+        "label": "YTM4K Songs",
+        "icon": f"{RESOURCE_EXTRAS_PREFIX}/icons/song.png",
+        "path": "DefaultSearch-YTM4KSongs",
+        "target": "music",
+        "widget_style": "Square",
+    },
+    "DefaultSearch-SpotifyArtists": {
+        "label": "YTM4K Artists",
+        "icon": f"{RESOURCE_EXTRAS_PREFIX}/icons/artist.png",
+        "path": "DefaultSearch-YTM4KArtists",
+        "target": "music",
+        "widget_style": "Square",
+    },
+    "DefaultSearch-SpotifyAlbums": {
+        "label": "YTM4K Albums",
+        "icon": f"{RESOURCE_EXTRAS_PREFIX}/icons/songs.png",
+        "path": "DefaultSearch-YTM4KAlbums",
+        "target": "music",
+        "widget_style": "Square",
+    },
+    "DefaultSearch-SpotifyPlaylists": {
+        "label": "YTM4K Playlists",
+        "icon": f"{RESOURCE_EXTRAS_PREFIX}/icons/playlist.png",
+        "path": "DefaultSearch-YTM4KPlaylists",
+        "target": "music",
+        "widget_style": "Square",
+    },
+}
+
+YTM4K_DEFAULT_SEARCH_ENTRIES = [
+    YTM4K_SEARCH_MAP["DefaultSearch-SpotifySongs"],
+    YTM4K_SEARCH_MAP["DefaultSearch-SpotifyArtists"],
+    YTM4K_SEARCH_MAP["DefaultSearch-SpotifyAlbums"],
+    YTM4K_SEARCH_MAP["DefaultSearch-SpotifyPlaylists"],
+]
+
+YTM4K_SUBMENU_EXTRAS = [
+    {
+        "label": "History",
+        "icon": f"{RESOURCE_EXTRAS_PREFIX}/icons/clock-rotate-left.png",
+        "path": "plugin://plugin.audio.ytm4k/history/",
+        "target": "music",
+    },
+    {
+        "label": "Cast & Remote",
+        "icon": f"{RESOURCE_EXTRAS_PREFIX}/icons/tower-broadcast.png",
+        "path": "plugin://plugin.audio.ytm4k/cast/",
+        "target": "music",
+    },
+]
+
+
+def _is_spotify_path(path):
+    return isinstance(path, str) and path.startswith(SPOTIFY_PREFIX)
+
+
+def _ytm4k_submenu_target(path):
+    query = parse_qs(urlsplit(path).query)
+    action = (query.get("action") or [""])[0]
+    mapping = {
+        "browse_saved_tracks": ("Liked Songs", "plugin://plugin.audio.ytm4k/liked/", "heart.png"),
+        "browse_playlists": ("Playlists", "plugin://plugin.audio.ytm4k/playlists/", "playlist.png"),
+        "browse_saved_artists": ("Artists", "plugin://plugin.audio.ytm4k/artists/", "artist.png"),
+        "browse_saved_albums": ("Albums", "plugin://plugin.audio.ytm4k/albums/", "cd.png"),
+        "search": ("Search", "plugin://plugin.audio.ytm4k/search/", "search.png"),
+    }
+    label, target_path, icon_name = mapping.get(
+        action, ("Quick Picks", "plugin://plugin.audio.ytm4k/quick_picks/", "music.png"))
+    return {
+        "label": label,
+        "path": target_path,
+        "icon": f"{RESOURCE_EXTRAS_PREFIX}/icons/{icon_name}",
+        "target": "music",
+    }
+
+
+def _ytm4k_widget_target(path, label):
+    query = parse_qs(urlsplit(path).query)
+    action = (query.get("action") or [""])[0]
+    filt = (query.get("applyfilter") or [""])[0]
+    lower_label = (label or "").strip().lower()
+    if filt == "0JQ5DAt0tbjZptfcdMSKl3" or lower_label == "made for you":
+        spec = ("Quick Picks", "plugin://plugin.audio.ytm4k/quick_picks/", "music.png")
+    elif filt == "0JQ5DAqbMKFGaKcChsSgUO" or lower_label == "new releases":
+        spec = ("New Releases", "plugin://plugin.audio.ytm4k/new_releases/", "cd.png")
+    elif filt == "0JQ5DAqbMKFQIL0AXnG5AK" or lower_label == "trending":
+        spec = ("Charts & Trending", "plugin://plugin.audio.ytm4k/charts/", "arrow-trend-up.png")
+    elif filt == "0JQ5DAqbMKFzHmL4tf05da" or lower_label == "mood":
+        spec = ("Moods & Genres", "plugin://plugin.audio.ytm4k/moods/", "masks-theater.png")
+    elif filt == "0JQ5DAqbMKFAXlCG6QvYQ4" or lower_label == "workout":
+        spec = ("Listen Again", "plugin://plugin.audio.ytm4k/listen_again/", "clock-rotate-left.png")
+    elif action == "browse_playlists" or lower_label == "featured playlists":
+        spec = ("Playlists", "plugin://plugin.audio.ytm4k/playlists/", "playlist.png")
+    else:
+        spec = ("Quick Picks", "plugin://plugin.audio.ytm4k/quick_picks/", "music.png")
+    new_label, target_path, icon_name = spec
+    return {
+        "label": new_label,
+        "path": target_path,
+        "icon": f"{RESOURCE_EXTRAS_PREFIX}/icons/{icon_name}",
+        "target": "music",
+    }
+
+
+def _rewrite_ytm4k_submenu(menu):
+    changed = False
+    had_spotify = False
+    existing_paths = {item.get("path") for item in menu if isinstance(item, dict)}
+    rewritten = []
+    seen_targets = set()
+    for item in menu:
+        if not isinstance(item, dict) or not _is_spotify_path(item.get("path")):
+            rewritten.append(item)
+            continue
+        had_spotify = True
+        mapped = _ytm4k_submenu_target(item.get("path"))
+        target_path = mapped["path"]
+        if target_path in existing_paths or target_path in seen_targets:
+            changed = True
+            continue
+        seen_targets.add(target_path)
+        updated = dict(item)
+        updated.update(mapped)
+        rewritten.append(updated)
+        changed = True
+    if had_spotify:
+        used_guids = _saved_guids(rewritten)
+        current_paths = {item.get("path") for item in rewritten if isinstance(item, dict)}
+        for extra in YTM4K_SUBMENU_EXTRAS:
+            if extra["path"] in current_paths:
+                continue
+            guid = _new_guid(used_guids)
+            used_guids.add(guid)
+            entry = dict(extra, guid=guid)
+            if extra["path"] == "plugin://plugin.audio.ytm4k/history/":
+                search_idx = next(
+                    (idx for idx, row in enumerate(rewritten)
+                     if isinstance(row, dict) and row.get("path") == "plugin://plugin.audio.ytm4k/search/"),
+                    len(rewritten),
+                )
+                rewritten.insert(search_idx, entry)
+            else:
+                rewritten.append(entry)
+            current_paths.add(extra["path"])
+            changed = True
+    return rewritten, changed
+
+
+def _rewrite_ytm4k_widgets(menu, home_mode=False):
+    changed = False
+    existing_paths = {item.get("path") for item in menu if isinstance(item, dict)}
+    rewritten = []
+    seen_targets = set()
+    for item in menu:
+        if not isinstance(item, dict) or not _is_spotify_path(item.get("path")):
+            rewritten.append(item)
+            continue
+        if home_mode:
+            mapped = {
+                "label": "Quick Picks",
+                "path": "plugin://plugin.audio.ytm4k/quick_picks/",
+                "icon": f"{RESOURCE_EXTRAS_PREFIX}/icons/music.png",
+                "target": "music",
+            }
+        else:
+            mapped = _ytm4k_widget_target(item.get("path"), item.get("label"))
+        target_path = mapped["path"]
+        if target_path in existing_paths or target_path in seen_targets:
+            changed = True
+            continue
+        seen_targets.add(target_path)
+        updated = dict(item)
+        updated.update(mapped)
+        if not updated.get("widget_style"):
+            updated["widget_style"] = "Square"
+        rewritten.append(updated)
+        changed = True
+    return rewritten, changed
+
+
+def _rewrite_ytm4k_search(menu):
+    changed = False
+    existing_paths = {item.get("path") for item in menu if isinstance(item, dict)}
+    rewritten = []
+    seen_targets = set()
+    for item in menu:
+        if not isinstance(item, dict):
+            rewritten.append(item)
+            continue
+        mapped = YTM4K_SEARCH_MAP.get(item.get("path"))
+        if mapped is None:
+            rewritten.append(item)
+            continue
+        target_path = mapped["path"]
+        if target_path in existing_paths or target_path in seen_targets:
+            changed = True
+            continue
+        seen_targets.add(target_path)
+        updated = dict(item)
+        updated.update(mapped)
+        rewritten.append(updated)
+        changed = True
+    current_paths = {item.get("path") for item in rewritten if isinstance(item, dict)}
+    ytm_paths = {entry["path"] for entry in YTM4K_DEFAULT_SEARCH_ENTRIES}
+    if not (current_paths & ytm_paths):
+        used_guids = _saved_guids(rewritten)
+        for entry in YTM4K_DEFAULT_SEARCH_ENTRIES:
+            guid = _new_guid(used_guids)
+            used_guids.add(guid)
+            rewritten.append(dict(entry, guid=guid))
+            changed = True
+    return rewritten, changed
+
+
+def _migrate_single_ytm4k_menu(folder, filename, rewriter):
+    path = os.path.join(folder, filename)
+    try:
+        with open(path, "r", encoding="utf-8") as source:
+            menu = json.load(source)
+    except FileNotFoundError:
+        return False, True
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+        _log(f"Could not read {filename} during YTM4K migration: {error}", xbmc.LOGWARNING)
+        return False, False
+    if not isinstance(menu, list):
+        _log(f"Could not read {filename} during YTM4K migration: not a list of items.", xbmc.LOGWARNING)
+        return False, False
+    rewritten, changed = rewriter(menu)
+    if not changed:
+        return False, True
+    rollback = path + YTM4K_ROLLBACK_SUFFIX
+    try:
+        if not os.path.exists(rollback):
+            shutil.copy2(path, rollback)
+        _write_json_atomically(path, rewritten)
+    except OSError as error:
+        _log(f"Could not write {filename} during YTM4K migration: {error}", xbmc.LOGWARNING)
+        return False, False
+    xbmc.executebuiltin(f"ClearProperty(SkinVariables.ShortcutsNode.{ADDON_ID}-{filename},Home)")
+    return True, True
+
+
+def _migrate_ytm4k_music():
+    """Migrate saved Spotify Music Hub, Home music widget, and Search menus to YTM4K once.
+
+    Runs on every start until complete, because plugin.audio.ytm4k can be installed after
+    the skin update. The marker preserves later user edits. Returns True when any file or
+    setting changed."""
+    if xbmc.getInfoLabel(f"Skin.String({YTM4K_MUSIC_MARKER})") == "1":
+        return False
+    if not xbmc.getCondVisibility(f"System.HasAddon({YTM4K_ID})"):
+        return False
+
+    folder = xbmcvfs.translatePath(SKINVARIABLES_NODES)
+    jobs = (
+        (YTM4K_SUBMENU_MENU, _rewrite_ytm4k_submenu),
+        (YTM4K_WIDGETS_MENU, lambda menu: _rewrite_ytm4k_widgets(menu, home_mode=False)),
+        (YTM4K_HOME_WIDGETS_MENU, lambda menu: _rewrite_ytm4k_widgets(menu, home_mode=True)),
+        (YOUTUBE_SEARCH_MENU, _rewrite_ytm4k_search),
+    )
+    any_changed = False
+    all_complete = True
+    for filename, rewriter in jobs:
+        changed, complete = _migrate_single_ytm4k_menu(folder, filename, rewriter)
+        any_changed = any_changed or changed
+        all_complete = all_complete and complete
+
+    if xbmc.getInfoLabel("Skin.String(HomeSwitcher.1103.Icon)") == f"{RESOURCE_EXTRAS_PREFIX}/icons/spotify.png":
+        xbmc.executebuiltin(f"Skin.SetString(HomeSwitcher.1103.Icon,{RESOURCE_EXTRAS_PREFIX}/icons/music.png)")
+        any_changed = True
+
+    if all_complete:
+        xbmc.executebuiltin(f"Skin.SetString({YTM4K_MUSIC_MARKER},1)")
+    if any_changed:
+        xbmc.executebuiltin("ClearProperty(Shortcuts.Checked.Version,Home)")
+        _log("Migrated Music Hub and Search menus to YTM4K.")
+    return any_changed
+
+
 def _current_window_ids():
     try:
         payload = json.dumps(
@@ -521,6 +810,7 @@ def main():
         # reset the GUI, see below)
         _restore_skin_user_includes()
     _add_youtube_search_widget()
+    _migrate_ytm4k_music()
     if not version_changed and not _needs_window_recovery():
         return
 

@@ -137,6 +137,26 @@
             <value>plugin://plugin.audio.spotifykodiconnect/?action=search_playlists&amp;amp;playlistid=</value>
         </rule>
         <rule>
+            <condition>{item_path}==DefaultSearch-YTM4KArtists</condition>
+            <value>plugin://plugin.audio.ytm4k/search/?filter=artists&amp;amp;q=</value>
+        </rule>
+        <rule>
+            <condition>{item_path}==DefaultSearch-YTM4KAlbums</condition>
+            <value>plugin://plugin.audio.ytm4k/search/?filter=albums&amp;amp;q=</value>
+        </rule>
+        <rule>
+            <condition>{item_path}==DefaultSearch-YTM4KSongs</condition>
+            <value>plugin://plugin.audio.ytm4k/search/?filter=songs&amp;amp;q=</value>
+        </rule>
+        <rule>
+            <condition>{item_path}==DefaultSearch-YTM4KPlaylists</condition>
+            <value>plugin://plugin.audio.ytm4k/search/?filter=playlists&amp;amp;q=</value>
+        </rule>
+        <rule>
+            <condition>{item_path}==DefaultSearch-YTM4KVideos</condition>
+            <value>plugin://plugin.audio.ytm4k/search/?filter=videos&amp;amp;q=</value>
+        </rule>
+        <rule>
             <condition>{item_path}==DefaultSearch-TMDBMovies</condition>
             <value>plugin://plugin.video.themoviedb.helper?info=search&amp;amp;tmdb_type=movie&amp;amp;query=</value>
         </rule>
@@ -441,6 +461,26 @@
             <value>music</value>
         </rule>
         <rule>
+            <condition>{item_path}==DefaultSearch-YTM4KArtists</condition>
+            <value>music</value>
+        </rule>
+        <rule>
+            <condition>{item_path}==DefaultSearch-YTM4KAlbums</condition>
+            <value>music</value>
+        </rule>
+        <rule>
+            <condition>{item_path}==DefaultSearch-YTM4KSongs</condition>
+            <value>music</value>
+        </rule>
+        <rule>
+            <condition>{item_path}==DefaultSearch-YTM4KPlaylists</condition>
+            <value>music</value>
+        </rule>
+        <rule>
+            <condition>{item_path}==DefaultSearch-YTM4KVideos</condition>
+            <value>videos</value>
+        </rule>
+        <rule>
             <condition>{item_path}==DefaultSearch-TMDBMovies</condition>
             <value>videos</value>
         </rule>
@@ -616,6 +656,26 @@
         </rule>
         <rule>
             <condition>{item_path}==DefaultSearch-SpotifyPlaylists</condition>
+            <value>Path_SearchTerm_SingleEncoded</value>
+        </rule>
+        <rule>
+            <condition>{item_path}==DefaultSearch-YTM4KArtists</condition>
+            <value>Path_SearchTerm_SingleEncoded</value>
+        </rule>
+        <rule>
+            <condition>{item_path}==DefaultSearch-YTM4KAlbums</condition>
+            <value>Path_SearchTerm_SingleEncoded</value>
+        </rule>
+        <rule>
+            <condition>{item_path}==DefaultSearch-YTM4KSongs</condition>
+            <value>Path_SearchTerm_SingleEncoded</value>
+        </rule>
+        <rule>
+            <condition>{item_path}==DefaultSearch-YTM4KPlaylists</condition>
+            <value>Path_SearchTerm_SingleEncoded</value>
+        </rule>
+        <rule>
+            <condition>{item_path}==DefaultSearch-YTM4KVideos</condition>
             <value>Path_SearchTerm_SingleEncoded</value>
         </rule>
         <rule>

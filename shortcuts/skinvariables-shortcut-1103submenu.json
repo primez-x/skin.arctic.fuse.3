@@ -1,0 +1,44 @@
+[
+    {
+        "label": "Liked Songs",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/heart.png",
+        "path": "plugin://plugin.audio.ytm4k/liked/",
+        "target": "music"
+    },
+    {
+        "label": "Playlists",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/playlist.png",
+        "path": "plugin://plugin.audio.ytm4k/playlists/",
+        "target": "music"
+    },
+    {
+        "label": "Artists",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/artist.png",
+        "path": "plugin://plugin.audio.ytm4k/artists/",
+        "target": "music"
+    },
+    {
+        "label": "Albums",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/cd.png",
+        "path": "plugin://plugin.audio.ytm4k/albums/",
+        "target": "music"
+    },
+    {
+        "label": "History",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/clock-rotate-left.png",
+        "path": "plugin://plugin.audio.ytm4k/history/",
+        "target": "music"
+    },
+    {
+        "label": "Search",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/search.png",
+        "path": "plugin://plugin.audio.ytm4k/search/",
+        "target": "music"
+    },
+    {
+        "label": "Cast & Remote",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/tower-broadcast.png",
+        "path": "plugin://plugin.audio.ytm4k/cast/",
+        "target": "music"
+    }
+]

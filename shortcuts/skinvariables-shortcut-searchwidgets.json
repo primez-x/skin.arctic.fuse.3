@@ -42,30 +42,30 @@
         "widget_style": "Poster"
     },
     {
-        "label": "Spotify Tracks",
+        "label": "YTM4K Songs",
         "icon": "resource://resource.images.arctic.fuse.3/extras/icons/song.png",
-        "path": "DefaultSearch-SpotifySongs",
+        "path": "DefaultSearch-YTM4KSongs",
         "target": "music",
         "widget_style": "Square"
     },
     {
-        "label": "Spotify Artists",
+        "label": "YTM4K Artists",
         "icon": "resource://resource.images.arctic.fuse.3/extras/icons/artist.png",
-        "path": "DefaultSearch-SpotifyArtists",
+        "path": "DefaultSearch-YTM4KArtists",
         "target": "music",
         "widget_style": "Square"
     },
     {
-        "label": "Spotify Albums",
+        "label": "YTM4K Albums",
         "icon": "resource://resource.images.arctic.fuse.3/extras/icons/songs.png",
-        "path": "DefaultSearch-SpotifyAlbums",
+        "path": "DefaultSearch-YTM4KAlbums",
         "target": "music",
         "widget_style": "Square"
     },
     {
-        "label": "Spotify Playlists",
+        "label": "YTM4K Playlists",
         "icon": "resource://resource.images.arctic.fuse.3/extras/icons/playlist.png",
-        "path": "DefaultSearch-SpotifyPlaylists",
+        "path": "DefaultSearch-YTM4KPlaylists",
         "target": "music",
         "widget_style": "Square"
     },

@@ -1,0 +1,49 @@
+[
+    {
+        "label": "Quick Picks",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/music.png",
+        "path": "plugin://plugin.audio.ytm4k/quick_picks/",
+        "target": "music",
+        "widget_style": "Square",
+        "widget_limit": "12"
+    },
+    {
+        "label": "Listen Again",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/clock-rotate-left.png",
+        "path": "plugin://plugin.audio.ytm4k/listen_again/",
+        "target": "music",
+        "widget_style": "Square",
+        "widget_limit": "12"
+    },
+    {
+        "label": "New Releases",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/cd.png",
+        "path": "plugin://plugin.audio.ytm4k/new_releases/",
+        "target": "music",
+        "widget_style": "Square",
+        "widget_limit": "12"
+    },
+    {
+        "label": "Charts & Trending",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/arrow-trend-up.png",
+        "path": "plugin://plugin.audio.ytm4k/charts/",
+        "target": "music",
+        "widget_style": "Square",
+        "widget_limit": "12"
+    },
+    {
+        "label": "Moods & Genres",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/masks-theater.png",
+        "path": "plugin://plugin.audio.ytm4k/moods/",
+        "target": "music",
+        "widget_style": "Square"
+    },
+    {
+        "label": "Playlists",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/playlist.png",
+        "path": "plugin://plugin.audio.ytm4k/playlists/",
+        "target": "music",
+        "widget_style": "Square",
+        "widget_limit": "12"
+    }
+]

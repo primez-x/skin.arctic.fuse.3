@@ -1,4 +1,4 @@
-<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.6.0">
+<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.7.0">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
         <import addon="xbmc.python" version="3.0.0" />
@@ -37,7 +37,11 @@
         <license>Creative Commons Attribution Non-Commercial Share-Alike 4.0</license>
         <forum />
         <source>https://github.com/primez-x/skin.arctic.fuse.3</source>
-        <news>v4.6.0
+        <news>v4.7.0
+- Wire Music Hub (1103) default submenus and widgets plus Global Search rows (Songs, Artists, Albums, Playlists, Music Videos) for YTM4K (plugin.audio.ytm4k).
+- Add a one-time rollback-backed migration that remaps saved Spotify Music Hub, Home music widget, Search widgets, and Hub 1103 icon to YTM4K when plugin.audio.ytm4k is installed.
+
+v4.6.0
 - Wire the Music OSD for YTM4K (plugin.audio.ytm4k): Like/Heart toggle, Audio/Music Video mode switch button, Next Track preview overlay, and Artist Fanart visualization background alongside SpotifyKodiConnect.
 
 v4.5.2
