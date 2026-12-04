@@ -7,7 +7,7 @@
             <item>
                 <template>
                     <![CDATA[
-                    <onload>Skin.Reset(Options.DisableBottomTray)</onload>
+                    <onload condition="Skin.HasSetting(Options.DisableBottomTray)">Skin.Reset(Options.DisableBottomTray)</onload>
                     ]]>
                 </template>
                 <datafile>generator/data/setup/onclick_path.xml</datafile>

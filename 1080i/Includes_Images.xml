@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
 
-    <expression name="Image_Clearlogo_Title_IsVisible_Expression">[[$EXP[Exp_TMDbHelper_IsData] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListITem.CropImage))] | [$EXP[Exp_TMDbHelper_IsData] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListITem.Current.CropImage)) + $EXP | [Exp_InfoDialogs]] | [!String.IsEmpty(ListITem.Art(clearlogo))] | [!String.IsEmpty(ListITem.Art(tvshow.clearlogo))] | [!String.IsEmpty(ListITem.Art(artist.clearlogo))]]</expression>
-
     <variable name="Image_Clearlogo_Title">
         <value condition="$EXP[Exp_TMDbHelper_IsData] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListITem.CropImage))">$INFO[Window(Home).Property(TMDbHelper.ListITem.CropImage)]</value>
         <value condition="$EXP[Exp_TMDbHelper_IsData] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListITem.Current.CropImage)) + $EXP[Exp_InfoDialogs]">$INFO[Window(Home).Property(TMDbHelper.ListITem.Current.CropImage)]</value>
@@ -192,24 +190,24 @@
     </variable>
 
     <variable name="Image_ListItem_Status">
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Post Production) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Post Production)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Canceled) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Canceled)">flags/$VAR[Color_Directory]/status/calendar-xmark.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Ended) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Ended)">flags/$VAR[Color_Directory]/status/calendar-check.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Released) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Released)">flags/$VAR[Color_Directory]/status/calendar-check.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),In Production) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),In Production)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Planned) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Planned)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Post Production)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Canceled)">flags/$VAR[Color_Directory]/status/calendar-xmark.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Ended)">flags/$VAR[Color_Directory]/status/calendar-check.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Released)">flags/$VAR[Color_Directory]/status/calendar-check.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),In Production)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Planned)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
         <value>flags/$VAR[Color_Directory]/status/calendar-day.png</value>
     </variable>
 
     <variable name="Image_DialogInfo_Status">
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-day.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Post Production) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Post Production)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-day.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Canceled) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Canceled)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-xmark.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Ended) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Ended)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-check.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Released) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Released)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-check.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),In Production) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),In Production)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-day.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Planned) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Planned)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Post Production)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Canceled)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-xmark.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Ended)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-check.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Released)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-check.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),In Production)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Planned)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-day.png</value>
         <value>resource://resource.images.arctic.fuse.3/extras/icons/calendar.png</value>
     </variable>
 

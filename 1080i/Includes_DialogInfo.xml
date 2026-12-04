@@ -87,15 +87,19 @@
                     <param name="icon">$PARAM[icon]</param>
                     <param name="diffuse">diffuse/poster_w560_h820.png</param>
                 </include>
-                <include content="Object_Control" condition="![Window.IsVisible(movieinformation) | Window.IsActive(fullscreenvideo)]">
-                    <param name="control">image</param>
-                    <width>infodialog_poster_w</width>
-                    <height>infodialog_poster_w</height>
-                    <centertop>infodialog_poster_w</centertop>
-                    <texture background="true">$VAR[Image_DiscArt]</texture>
-                    <bordersize>20</bordersize>
-                    <animation effect="rotate" condition="true" start="0" end="-360" loop="true" time="30000" center="auto" reversible="false">Conditional</animation>
-                </include>
+                <!-- Kodi runs a looping animation on a control even with an empty texture; the hidden group stops the spin without disc art -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Art(discart)) | !String.IsEmpty(ListItem.Art(album.discart))</visible>
+                    <include content="Object_Control" condition="![Window.IsVisible(movieinformation) | Window.IsActive(fullscreenvideo)]">
+                        <param name="control">image</param>
+                        <width>infodialog_poster_w</width>
+                        <height>infodialog_poster_w</height>
+                        <centertop>infodialog_poster_w</centertop>
+                        <texture background="true">$VAR[Image_DiscArt]</texture>
+                        <bordersize>20</bordersize>
+                        <animation effect="rotate" condition="true" start="0" end="-360" loop="true" time="30000" center="auto" reversible="false">Conditional</animation>
+                    </include>
+                </control>
                 <include content="Object_BigPoster" condition="![Window.IsVisible(movieinformation) | Window.IsActive(fullscreenvideo)]">
                     <param name="icon">$PARAM[icon]</param>
                     <param name="diffuse">diffuse/square_w560_h560.png</param>
@@ -1512,7 +1516,7 @@
                         <onclick condition="String.IsEqual(ListItem.DBType,artist) + !Window.IsVisible(music)">ActivateWindow(music,$VAR[Path_MusicInfo_ArtistFolder],return)</onclick>
 
                         <!-- Album / Song Play -->
-                        <onclick condition="!String.IsEqual(ListItem.DBType,artist) + System.AddonIsEnabled(script.playalbum) + String.IsEmpty(ListItem.DBID) + !String.IsEqual(ListItem.DBType,artist)">PlayMedia($ESCINFO[ListItem.FilenameAndPath])</onclick>
+                        <onclick condition="!String.IsEqual(ListItem.DBType,artist) + System.AddonIsEnabled(script.playalbum) + String.IsEmpty(ListItem.DBID)">PlayMedia($ESCINFO[ListItem.FilenameAndPath])</onclick>
                         <onclick condition="!String.IsEqual(ListItem.DBType,artist) + System.AddonIsEnabled(script.playalbum) + String.IsEqual(ListItem.DBType,album)">RunScript(script.playalbum,albumid=$INFO[ListItem.DBID])</onclick>
                         <onclick condition="!String.IsEqual(ListItem.DBType,artist) + System.AddonIsEnabled(script.playalbum) + String.IsEqual(ListItem.DBType,song)">RunScript(script.playalbum,songid=$INFO[ListItem.DBID])</onclick>
                     </include>

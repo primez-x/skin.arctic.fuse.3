@@ -2,7 +2,9 @@
     "infolabels": {
         "StartupReplaceWindow": "Window(Home).Property(StartupReplaceWindow)",
         "StartupWindow": "System.StartupWindow",
-        "VideoPath": "Skin.String(Startup.VideoPath)"
+        "VideoPath": "Skin.String(Startup.VideoPath)",
+        "InitVersion": "Skin.String(Init.Version)",
+        "SkinVersion": "System.AddonVersion(skin.arctic.fuse.3)"
     },
     "localize": {
         "LocalizePVR": "31249"
@@ -40,34 +42,61 @@
                         "Skin.SetBool(DefaultConfig.InitDone)"
                     ]
                 }],
-                "Skin.SetBool(TMDbHelper.UseLocalWidgetContainer)",
-                "Skin.SetBool(TMDbHelper.DisableExtendedProperties)",
-                "Skin.SetBool(TMDbHelper.EnableCurrentWindowImages)",
-                "Skin.SetBool(TMDbHelper.DirectCallAuto)",
-                "Skin.Reset(TMDbHelper.MonitorContainer)",
-                "Skin.Reset(TMDbHelper.DisableArtwork)",
-                "Skin.SetString(TMDbHelper.Corner.Radius,20)",
+                [{
+                    "rules": ["!Skin.HasSetting(TMDbHelper.UseLocalWidgetContainer)"],
+                    "value": "Skin.SetBool(TMDbHelper.UseLocalWidgetContainer)"
+                }],
+                [{
+                    "rules": ["!Skin.HasSetting(TMDbHelper.DisableExtendedProperties)"],
+                    "value": "Skin.SetBool(TMDbHelper.DisableExtendedProperties)"
+                }],
+                [{
+                    "rules": ["!Skin.HasSetting(TMDbHelper.EnableCurrentWindowImages)"],
+                    "value": "Skin.SetBool(TMDbHelper.EnableCurrentWindowImages)"
+                }],
+                [{
+                    "rules": ["!Skin.HasSetting(TMDbHelper.DirectCallAuto)"],
+                    "value": "Skin.SetBool(TMDbHelper.DirectCallAuto)"
+                }],
+                [{
+                    "rules": ["!String.IsEmpty(Skin.String(TMDbHelper.MonitorContainer))"],
+                    "value": "Skin.Reset(TMDbHelper.MonitorContainer)"
+                }],
+                [{
+                    "rules": ["Skin.HasSetting(TMDbHelper.DisableArtwork)"],
+                    "value": "Skin.Reset(TMDbHelper.DisableArtwork)"
+                }],
+                [{
+                    "rules": ["!Skin.String(TMDbHelper.Corner.Radius,20)"],
+                    "value": "Skin.SetString(TMDbHelper.Corner.Radius,20)"
+                }],
 
-                "Skin.SetString(SkinConstant.Numeric.00,$NUMBER[0])",
-                "Skin.SetString(SkinConstant.Numeric.01,$NUMBER[1])",
-                "Skin.SetString(SkinConstant.Numeric.02,$NUMBER[2])",
-                "Skin.SetString(SkinConstant.Numeric.03,$NUMBER[3])",
-                "Skin.SetString(SkinConstant.Numeric.04,$NUMBER[4])",
-                "Skin.SetString(SkinConstant.Numeric.05,$NUMBER[5])",
-                "Skin.SetString(SkinConstant.Numeric.06,$NUMBER[6])",
-                "Skin.SetString(SkinConstant.Numeric.07,$NUMBER[7])",
-                "Skin.SetString(SkinConstant.Numeric.08,$NUMBER[8])",
-                "Skin.SetString(SkinConstant.Numeric.09,$NUMBER[9])",
-                "Skin.SetString(SkinConstant.Numeric.10,$NUMBER[10])",
-                "Skin.SetString(SkinConstant.Numeric.11,$NUMBER[11])",
-                "Skin.SetString(SkinConstant.Numeric.12,$NUMBER[12])",
-                "Skin.SetString(SkinConstant.Numeric.13,$NUMBER[13])",
-                "Skin.SetString(SkinConstant.Numeric.14,$NUMBER[14])",
-                "Skin.SetString(SkinConstant.Numeric.15,$NUMBER[15])",
-                "Skin.SetString(SkinConstant.Numeric.16,$NUMBER[16])",
-                "Skin.SetString(SkinConstant.Numeric.17,$NUMBER[17])",
-                "Skin.SetString(SkinConstant.Numeric.18,$NUMBER[18])",
-                "Skin.SetString(SkinConstant.Numeric.19,$NUMBER[19])",
+                [{
+                    "rules": ["{InitVersion}!={SkinVersion}"],
+                    "value": [
+                        "Skin.SetString(SkinConstant.Numeric.00,$NUMBER[0])",
+                        "Skin.SetString(SkinConstant.Numeric.01,$NUMBER[1])",
+                        "Skin.SetString(SkinConstant.Numeric.02,$NUMBER[2])",
+                        "Skin.SetString(SkinConstant.Numeric.03,$NUMBER[3])",
+                        "Skin.SetString(SkinConstant.Numeric.04,$NUMBER[4])",
+                        "Skin.SetString(SkinConstant.Numeric.05,$NUMBER[5])",
+                        "Skin.SetString(SkinConstant.Numeric.06,$NUMBER[6])",
+                        "Skin.SetString(SkinConstant.Numeric.07,$NUMBER[7])",
+                        "Skin.SetString(SkinConstant.Numeric.08,$NUMBER[8])",
+                        "Skin.SetString(SkinConstant.Numeric.09,$NUMBER[9])",
+                        "Skin.SetString(SkinConstant.Numeric.10,$NUMBER[10])",
+                        "Skin.SetString(SkinConstant.Numeric.11,$NUMBER[11])",
+                        "Skin.SetString(SkinConstant.Numeric.12,$NUMBER[12])",
+                        "Skin.SetString(SkinConstant.Numeric.13,$NUMBER[13])",
+                        "Skin.SetString(SkinConstant.Numeric.14,$NUMBER[14])",
+                        "Skin.SetString(SkinConstant.Numeric.15,$NUMBER[15])",
+                        "Skin.SetString(SkinConstant.Numeric.16,$NUMBER[16])",
+                        "Skin.SetString(SkinConstant.Numeric.17,$NUMBER[17])",
+                        "Skin.SetString(SkinConstant.Numeric.18,$NUMBER[18])",
+                        "Skin.SetString(SkinConstant.Numeric.19,$NUMBER[19])",
+                        "Skin.SetString(Init.Version,{SkinVersion})"
+                    ]
+                }],
                 [{
                     "rules": ["String.IsEmpty(Skin.String(Navigation.OnBack))"],
                     "value": "Skin.SetString(Navigation.OnBack,Parent)"
@@ -165,7 +194,7 @@
                     "value": "Skin.SetString(HomeSwitcher.1108.Mode,Wall)"
                 }],
                 [{
-                    "rules": ["Skin.HasSetting(TMDbHelper.Service)"],
+                    "rules": ["Skin.HasSetting(TMDbHelper.Service)", "!Skin.HasSetting(TMDbHelper.EnableData)"],
                     "value": "Skin.SetBool(TMDbHelper.EnableData)"
                 }],
                 "SetProperty(InitStatus,Reticulating Splines,1198)",
@@ -176,7 +205,6 @@
         "SetProperty(ReloadDone,1)",
         "SetProperty(ReloadDone,1,Home)",
 
-        "sleep=0.5",
         {
             "rules": [
                 "!Skin.HasSetting(Startup.DisableWaitForLoad)",
@@ -187,6 +215,7 @@
             ],
             "value": [
                 "SetProperty(InitStatus,{LocalizePVR},1198)",
+                "sleep=0.5",
                 "route=run_executebuiltin=special://skin/shortcuts/skinvariables-startup.json&use_rules=True&var_image_simplebackground={var_image_simplebackground}"
             ]
         },

@@ -597,11 +597,11 @@ class PlexSkinContracts(unittest.TestCase):
             self.assertFalse(any(f"String.IsEmpty(Skin.String(CustomRating.{content}.Item03))" in row.get("rules", []) for row in records))
 
     def test_ratings_monitor_covers_third_slots(self):
-        monitor = ET.parse(SKIN_ROOT / "1080i/Includes_Actions.xml").find("variable[@name='Action_RatingsMonitor']")
+        monitor = ET.parse(SKIN_ROOT / "1080i/Includes_Actions.xml").find("expression[@name='Exp_RatingsMonitor_UsesData']")
         for content in ("Movies", "TVShows"):
             for index in (1, 2, 3):
                 for source in ("Plex", "IMDb"):
-                    self.assertTrue(any(f"CustomRating.{content}.Item{index:02},{source}" in row.get("condition", "") for row in monitor), (content, index, source))
+                    self.assertIn(f"Skin.String(CustomRating.{content}.Item{index:02},{source})", monitor.text, (content, index, source))
 
     def test_all_five_overlay_callers_allow_live_badge_setting_changes(self):
         root = ET.parse(SKIN_ROOT / "1080i/Includes_Layouts.xml")

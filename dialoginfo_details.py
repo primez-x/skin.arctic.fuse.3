@@ -129,7 +129,7 @@ def _preferred_audio_language():
     return value if value not in AUDIO_LANGUAGE_RULES else ""
 
 
-def _values(dbtype, dbid, template):
+def _values(dbtype, dbid, template, preferred_audio_language):
     values = dict.fromkeys(("Remaining", "Video", "Audio", "Subtitles"), "")
     if dbtype not in DETAILS or not dbid.isdigit():
         return values
@@ -140,7 +140,7 @@ def _values(dbtype, dbid, template):
     values.update(
         Remaining=template.format(remaining) if remaining else "",
         Video=format_video(streams.get("video") or []),
-        Audio=format_audio(streams.get("audio") or [], _preferred_audio_language()),
+        Audio=format_audio(streams.get("audio") or [], preferred_audio_language()),
         Subtitles=format_subtitles(streams.get("subtitle") or []),
     )
     return values
@@ -151,6 +151,13 @@ class Watcher:
         self.template = template
         self.home = xbmcgui.Window(10000)
         self.keys = {}
+        # Read once per page visit, not once per focused episode
+        self.audio_language = None
+
+    def preferred_audio_language(self):
+        if self.audio_language is None:
+            self.audio_language = _preferred_audio_language()
+        return self.audio_language
 
     def poll(self):
         if not xbmc.getCondVisibility("Window.IsVisible(movieinformation)"):
@@ -160,6 +167,7 @@ class Watcher:
                     for field in FIELDS:
                         self.home.clearProperty(f"{prefix}.{field}")
                 self.keys = {}
+                self.audio_language = None
             return
         for prefix, listitem in TARGETS:
             dbtype = xbmc.getInfoLabel(f"{listitem}.DBType")
@@ -167,7 +175,7 @@ class Watcher:
             if self.keys.get(prefix) == (dbtype, dbid):
                 continue
             self.keys[prefix] = (dbtype, dbid)
-            values = _values(dbtype, dbid, self.template)
+            values = _values(dbtype, dbid, self.template, self.preferred_audio_language)
             values.update(DBType=dbtype, DBID=dbid)
             for field in FIELDS:
                 self.home.setProperty(f"{prefix}.{field}", values[field])

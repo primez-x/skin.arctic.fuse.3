@@ -83,19 +83,31 @@
         <onload condition="String.IsEmpty(Skin.String(OptionsTiles.03.Include))">Skin.SetString(OptionsTiles.03.Include,Weather)</onload>
         <onload condition="String.IsEmpty(Skin.String(OptionsTiles.04.Include))">Skin.SetString(OptionsTiles.04.Include,SystemInfo)</onload>
 
-        <onload condition="!String.IsEmpty(Skin.String(OptionsTiles.01.Target)) + !String.IsEmpty(Skin.String(OptionsTiles.01.Path))">Skin.SetString(OptionsTiles.01.Onclick,ActivateWindow($INFO[Skin.String(OptionsTiles.01.Target)],$INFO[Skin.String(OptionsTiles.01.Path)],return))</onload>
-        <onload condition="!String.IsEmpty(Skin.String(OptionsTiles.02.Target)) + !String.IsEmpty(Skin.String(OptionsTiles.02.Path))">Skin.SetString(OptionsTiles.02.Onclick,ActivateWindow($INFO[Skin.String(OptionsTiles.02.Target)],$INFO[Skin.String(OptionsTiles.02.Path)],return))</onload>
-        <onload condition="!String.IsEmpty(Skin.String(OptionsTiles.03.Target)) + !String.IsEmpty(Skin.String(OptionsTiles.03.Path))">Skin.SetString(OptionsTiles.03.Onclick,ActivateWindow($INFO[Skin.String(OptionsTiles.03.Target)],$INFO[Skin.String(OptionsTiles.03.Path)],return))</onload>
-        <onload condition="!String.IsEmpty(Skin.String(OptionsTiles.04.Target)) + !String.IsEmpty(Skin.String(OptionsTiles.04.Path))">Skin.SetString(OptionsTiles.04.Onclick,ActivateWindow($INFO[Skin.String(OptionsTiles.04.Target)],$INFO[Skin.String(OptionsTiles.04.Path)],return))</onload>
-
-        <onload condition="String.IsEmpty(Skin.String(OptionsTiles.01.Target)) + !String.IsEmpty(Skin.String(OptionsTiles.01.Path))">Skin.SetString(OptionsTiles.01.Onclick,$INFO[Skin.String(OptionsTiles.01.Path)])</onload>
-        <onload condition="String.IsEmpty(Skin.String(OptionsTiles.02.Target)) + !String.IsEmpty(Skin.String(OptionsTiles.02.Path))">Skin.SetString(OptionsTiles.02.Onclick,$INFO[Skin.String(OptionsTiles.02.Path)])</onload>
-        <onload condition="String.IsEmpty(Skin.String(OptionsTiles.03.Target)) + !String.IsEmpty(Skin.String(OptionsTiles.03.Path))">Skin.SetString(OptionsTiles.03.Onclick,$INFO[Skin.String(OptionsTiles.03.Path)])</onload>
-        <onload condition="String.IsEmpty(Skin.String(OptionsTiles.04.Target)) + !String.IsEmpty(Skin.String(OptionsTiles.04.Path))">Skin.SetString(OptionsTiles.04.Onclick,$INFO[Skin.String(OptionsTiles.04.Path)])</onload>
-
         <!-- Check for options tray -->
         <include>skinvariables-powertray-onload</include>
     </include>
+
+    <!-- Custom option tiles build the click action from the chosen path when clicked -->
+    <variable name="Action_OptionsTiles_01_Onclick">
+        <value condition="!String.IsEmpty(Skin.String(OptionsTiles.01.Target)) + !String.IsEmpty(Skin.String(OptionsTiles.01.Path))">ActivateWindow($INFO[Skin.String(OptionsTiles.01.Target)],$INFO[Skin.String(OptionsTiles.01.Path)],return)</value>
+        <value condition="!String.IsEmpty(Skin.String(OptionsTiles.01.Path))">$INFO[Skin.String(OptionsTiles.01.Path)]</value>
+        <value>$INFO[Skin.String(OptionsTiles.01.Onclick)]</value>
+    </variable>
+    <variable name="Action_OptionsTiles_02_Onclick">
+        <value condition="!String.IsEmpty(Skin.String(OptionsTiles.02.Target)) + !String.IsEmpty(Skin.String(OptionsTiles.02.Path))">ActivateWindow($INFO[Skin.String(OptionsTiles.02.Target)],$INFO[Skin.String(OptionsTiles.02.Path)],return)</value>
+        <value condition="!String.IsEmpty(Skin.String(OptionsTiles.02.Path))">$INFO[Skin.String(OptionsTiles.02.Path)]</value>
+        <value>$INFO[Skin.String(OptionsTiles.02.Onclick)]</value>
+    </variable>
+    <variable name="Action_OptionsTiles_03_Onclick">
+        <value condition="!String.IsEmpty(Skin.String(OptionsTiles.03.Target)) + !String.IsEmpty(Skin.String(OptionsTiles.03.Path))">ActivateWindow($INFO[Skin.String(OptionsTiles.03.Target)],$INFO[Skin.String(OptionsTiles.03.Path)],return)</value>
+        <value condition="!String.IsEmpty(Skin.String(OptionsTiles.03.Path))">$INFO[Skin.String(OptionsTiles.03.Path)]</value>
+        <value>$INFO[Skin.String(OptionsTiles.03.Onclick)]</value>
+    </variable>
+    <variable name="Action_OptionsTiles_04_Onclick">
+        <value condition="!String.IsEmpty(Skin.String(OptionsTiles.04.Target)) + !String.IsEmpty(Skin.String(OptionsTiles.04.Path))">ActivateWindow($INFO[Skin.String(OptionsTiles.04.Target)],$INFO[Skin.String(OptionsTiles.04.Path)],return)</value>
+        <value condition="!String.IsEmpty(Skin.String(OptionsTiles.04.Path))">$INFO[Skin.String(OptionsTiles.04.Path)]</value>
+        <value>$INFO[Skin.String(OptionsTiles.04.Onclick)]</value>
+    </variable>
 
     <variable name="Action_View_ContainerID">
         <value>500</value>
@@ -281,8 +293,8 @@
             <param name="sourceimage">Art(tvshow.fanart{x})|Art(fanart{x})|Property(fanart)||EPGEventIcon||PicturePath</param>
         </include>
 
-        <onload condition="Skin.HasSetting(TMDbHelper.EnableData)">Skin.SetBool(TMDbHelper.Service)</onload>
-        <onload condition="!Skin.HasSetting(TMDbHelper.EnableData)">Skin.Reset(TMDbHelper.Service)</onload>
+        <onload condition="Skin.HasSetting(TMDbHelper.EnableData) + !Skin.HasSetting(TMDbHelper.Service)">Skin.SetBool(TMDbHelper.Service)</onload>
+        <onload condition="!Skin.HasSetting(TMDbHelper.EnableData) + Skin.HasSetting(TMDbHelper.Service)">Skin.Reset(TMDbHelper.Service)</onload>
     </include>
 
     <variable name="Action_Update_Color">
@@ -378,67 +390,11 @@
         <value>Action(info)</value>
     </variable>
 
+    <!-- TMDb Helper fetches ratings only while a rating slot names a source that needs the data -->
+    <expression name="Exp_RatingsMonitor_UsesData">Skin.String(CustomRating.Movies.Item01,TMDb) | Skin.String(CustomRating.Movies.Item01,Plex) | Skin.String(CustomRating.Movies.Item01,IMDb) | Skin.String(CustomRating.Movies.Item01,Metacritic) | Skin.String(CustomRating.Movies.Item01,RottenTomatoesCritic) | Skin.String(CustomRating.Movies.Item01,RottenTomatoesUser) | Skin.String(CustomRating.Movies.Item01,MDBList) | Skin.String(CustomRating.Movies.Item01,Letterboxd) | Skin.String(CustomRating.Movies.Item01,Awards) | Skin.String(CustomRating.Movies.Item02,TMDb) | Skin.String(CustomRating.Movies.Item02,Plex) | Skin.String(CustomRating.Movies.Item02,IMDb) | Skin.String(CustomRating.Movies.Item02,Metacritic) | Skin.String(CustomRating.Movies.Item02,RottenTomatoesCritic) | Skin.String(CustomRating.Movies.Item02,RottenTomatoesUser) | Skin.String(CustomRating.Movies.Item02,MDBList) | Skin.String(CustomRating.Movies.Item02,Letterboxd) | Skin.String(CustomRating.Movies.Item02,Awards) | Skin.String(CustomRating.Movies.Item03,TMDb) | Skin.String(CustomRating.Movies.Item03,Plex) | Skin.String(CustomRating.Movies.Item03,IMDb) | Skin.String(CustomRating.Movies.Item03,Metacritic) | Skin.String(CustomRating.Movies.Item03,RottenTomatoesCritic) | Skin.String(CustomRating.Movies.Item03,RottenTomatoesUser) | Skin.String(CustomRating.Movies.Item03,MDBList) | Skin.String(CustomRating.Movies.Item03,Letterboxd) | Skin.String(CustomRating.Movies.Item03,Awards) | Skin.String(CustomRating.TVShows.Item01,TMDb) | Skin.String(CustomRating.TVShows.Item01,Plex) | Skin.String(CustomRating.TVShows.Item01,IMDb) | Skin.String(CustomRating.TVShows.Item01,Metacritic) | Skin.String(CustomRating.TVShows.Item01,RottenTomatoesCritic) | Skin.String(CustomRating.TVShows.Item01,RottenTomatoesUser) | Skin.String(CustomRating.TVShows.Item01,MDBList) | Skin.String(CustomRating.TVShows.Item01,Letterboxd) | Skin.String(CustomRating.TVShows.Item01,Awards) | Skin.String(CustomRating.TVShows.Item02,TMDb) | Skin.String(CustomRating.TVShows.Item02,Plex) | Skin.String(CustomRating.TVShows.Item02,IMDb) | Skin.String(CustomRating.TVShows.Item02,Metacritic) | Skin.String(CustomRating.TVShows.Item02,RottenTomatoesCritic) | Skin.String(CustomRating.TVShows.Item02,RottenTomatoesUser) | Skin.String(CustomRating.TVShows.Item02,MDBList) | Skin.String(CustomRating.TVShows.Item02,Letterboxd) | Skin.String(CustomRating.TVShows.Item02,Awards) | Skin.String(CustomRating.TVShows.Item03,TMDb) | Skin.String(CustomRating.TVShows.Item03,Plex) | Skin.String(CustomRating.TVShows.Item03,IMDb) | Skin.String(CustomRating.TVShows.Item03,Metacritic) | Skin.String(CustomRating.TVShows.Item03,RottenTomatoesCritic) | Skin.String(CustomRating.TVShows.Item03,RottenTomatoesUser) | Skin.String(CustomRating.TVShows.Item03,MDBList) | Skin.String(CustomRating.TVShows.Item03,Letterboxd) | Skin.String(CustomRating.TVShows.Item03,Awards)</expression>
+    <expression name="Exp_RatingsMonitor_Stale">[$EXP[Exp_RatingsMonitor_UsesData] + Skin.HasSetting(TMDbHelper.DisableRatings)] | [!$EXP[Exp_RatingsMonitor_UsesData] + !Skin.HasSetting(TMDbHelper.DisableRatings)]</expression>
     <variable name="Action_RatingsMonitor">
-        <value condition="Skin.String(CustomRating.Movies.Item01,TMDb)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item01,Plex)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item01,IMDb)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item01,Metacritic)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item01,RottenTomatoesCritic)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item01,RottenTomatoesUser)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item01,MDBList)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item01,Letterboxd)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item01,Awards)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-
-        <value condition="Skin.String(CustomRating.Movies.Item02,TMDb)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item02,Plex)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item02,IMDb)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item02,Metacritic)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item02,RottenTomatoesCritic)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item02,RottenTomatoesUser)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item02,MDBList)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item02,Letterboxd)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item02,Awards)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-
-        <value condition="Skin.String(CustomRating.Movies.Item03,TMDb)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item03,Plex)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item03,IMDb)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item03,Metacritic)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item03,RottenTomatoesCritic)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item03,RottenTomatoesUser)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item03,MDBList)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item03,Letterboxd)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.Movies.Item03,Awards)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-
-        <value condition="Skin.String(CustomRating.TVShows.Item01,TMDb)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item01,Plex)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item01,IMDb)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item01,Metacritic)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item01,RottenTomatoesCritic)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item01,RottenTomatoesUser)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item01,MDBList)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item01,Letterboxd)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item01,Awards)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-
-        <value condition="Skin.String(CustomRating.TVShows.Item02,TMDb)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item02,Plex)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item02,IMDb)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item02,Metacritic)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item02,RottenTomatoesCritic)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item02,RottenTomatoesUser)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item02,MDBList)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item02,Letterboxd)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item02,Awards)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-
-        <value condition="Skin.String(CustomRating.TVShows.Item03,TMDb)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item03,Plex)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item03,IMDb)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item03,Metacritic)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item03,RottenTomatoesCritic)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item03,RottenTomatoesUser)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item03,MDBList)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item03,Letterboxd)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-        <value condition="Skin.String(CustomRating.TVShows.Item03,Awards)">Skin.Reset(TMDbHelper.DisableRatings)</value>
-
+        <value condition="$EXP[Exp_RatingsMonitor_UsesData]">Skin.Reset(TMDbHelper.DisableRatings)</value>
         <value>Skin.SetBool(TMDbHelper.DisableRatings)</value>
     </variable>
 </includes>

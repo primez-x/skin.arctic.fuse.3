@@ -4,7 +4,7 @@
     <defaultcontrol always="true">6501</defaultcontrol>
     <onload>CancelAlarm(osd_timeout,true)</onload>
     <onload>SetProperty(TMDbHelper.WidgetContainer,6501,1141)</onload>
-    <onload>Skin.SetString(VideoOSD.PersonCredits.CastCrew,cast)</onload>
+    <onload>ClearProperty(CastCrew,1141)</onload>
     <include>Animation_OSD_Dialog_WindowChange</include>
     <controls>
         <control type="group">
@@ -14,7 +14,7 @@
                 <include>OSD_Info_Dimensions</include>
 
                 <include content="OSD_View_Line">
-                    <param name="label">[CAPITALIZE]$INFO[Skin.String(VideoOSD.PersonCredits.CastCrew)][/CAPITALIZE]$VAR[Label_OSD_Title, (,)]</param>
+                    <param name="label">[CAPITALIZE]$VAR[Label_OSD_CastCrew][/CAPITALIZE]$VAR[Label_OSD_Title, (,)]</param>
                 </include>
 
                 <!-- Cast Icon -->
@@ -35,9 +35,9 @@
 
                     <onfocus>SetProperty(TMDbHelper.WidgetContainer,6501,1141)</onfocus>
 
-                    <onup condition="Skin.String(VideoOSD.PersonCredits.CastCrew,cast)">PreviousMenu</onup>
-                    <onup condition="Skin.String(VideoOSD.PersonCredits.CastCrew,crew)">Skin.SetString(VideoOSD.PersonCredits.CastCrew,cast)</onup>
-                    <ondown condition="Skin.String(VideoOSD.PersonCredits.CastCrew,cast)">Skin.SetString(VideoOSD.PersonCredits.CastCrew,crew)</ondown>
+                    <onup condition="!String.IsEqual(Window(1141).Property(CastCrew),crew)">PreviousMenu</onup>
+                    <onup condition="String.IsEqual(Window(1141).Property(CastCrew),crew)">ClearProperty(CastCrew,1141)</onup>
+                    <ondown condition="!String.IsEqual(Window(1141).Property(CastCrew),crew)">SetProperty(CastCrew,crew,1141)</ondown>
 
 
                     <include>Animation_OSD_Dialog_VisibleChange</include>

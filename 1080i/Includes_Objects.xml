@@ -193,6 +193,8 @@
                 <height>88</height>
                 <top>12</top>
                 <right>12</right>
+                <!-- Every badge needs a signed-in account and the badge indicator setting; the group skips the membership scans otherwise -->
+                <visible>!String.IsEmpty(Window(Home).Property(PKC.Account.Hash)) + [Skin.HasSetting(Indicator.PlexWatchlist) | Skin.HasSetting(Indicator.PlexFavourites)]</visible>
                 <include content="Object_PlexMembershipBadge">
                     <param name="listitem">$PARAM[listitem]</param>
                     <param name="kind">Watchlist</param>
@@ -288,7 +290,7 @@
                     <aspectratio scalediffuse="false">$PARAM[aspectratio]</aspectratio>
                     <fadetime>$PARAM[fadetime]</fadetime>
                     <bordersize>$PARAM[bordersize]</bordersize>
-                    <texture diffuse="$PARAM[diffuse]">$PARAM[icon]</texture>
+                    <texture background="true" diffuse="$PARAM[diffuse]">$PARAM[icon]</texture>
                     <visible>$PARAM[icon_visible]</visible>
                 </include>
             </control>
@@ -1096,6 +1098,8 @@
                 <nested />
                 <width>$PARAM[size]</width>
                 <height>$PARAM[size]</height>
+                <!-- Every state needs a download state, a selection or a Spotify id; the group skips the download set scans otherwise -->
+                <visible>!String.IsEmpty($PARAM[state]) | String.IsEqual($PARAM[download_selected],true) | [$PARAM[live]]</visible>
                 <control type="image">
                     <texture>common/circle.png</texture>
                     <colordiffuse>FF1DB954</colordiffuse>

@@ -6,6 +6,6 @@
 
     <include name="skinvariables-powertray-onload">
         <description>Generated include to check if tray menu is visible will override</description>
-        <onload>Skin.SetBool(Options.DisableBottomTray)</onload>
+        <onload condition="!Skin.HasSetting(Options.DisableBottomTray)">Skin.SetBool(Options.DisableBottomTray)</onload>
     </include>
 </includes>

@@ -669,22 +669,22 @@
                 <param name="button_01_include">OptionsTiles.01.Include</param>
                 <param name="button_01_label">$INFO[Skin.String(OptionsTiles.01.Label)]</param>
                 <param name="button_01_icon">$INFO[Skin.String(OptionsTiles.01.Icon)]</param>
-                <param name="button_01_onclick">$INFO[Skin.String(OptionsTiles.01.Onclick)]</param>
+                <param name="button_01_onclick">$VAR[Action_OptionsTiles_01_Onclick]</param>
 
                 <param name="button_02_include">OptionsTiles.02.Include</param>
                 <param name="button_02_label">$INFO[Skin.String(OptionsTiles.02.Label)]</param>
                 <param name="button_02_icon">$INFO[Skin.String(OptionsTiles.02.Icon)]</param>
-                <param name="button_02_onclick">$INFO[Skin.String(OptionsTiles.02.Onclick)]</param>
+                <param name="button_02_onclick">$VAR[Action_OptionsTiles_02_Onclick]</param>
 
                 <param name="button_03_include">OptionsTiles.03.Include</param>
                 <param name="button_03_label">$INFO[Skin.String(OptionsTiles.03.Label)]</param>
                 <param name="button_03_icon">$INFO[Skin.String(OptionsTiles.03.Icon)]</param>
-                <param name="button_03_onclick">$INFO[Skin.String(OptionsTiles.03.Onclick)]</param>
+                <param name="button_03_onclick">$VAR[Action_OptionsTiles_03_Onclick]</param>
 
                 <param name="button_04_include">OptionsTiles.04.Include</param>
                 <param name="button_04_label">$INFO[Skin.String(OptionsTiles.04.Label)]</param>
                 <param name="button_04_icon">$INFO[Skin.String(OptionsTiles.04.Icon)]</param>
-                <param name="button_04_onclick">$INFO[Skin.String(OptionsTiles.04.Onclick)]</param>
+                <param name="button_04_onclick">$VAR[Action_OptionsTiles_04_Onclick]</param>
 
                 <param name="onback">$PARAM[onback]</param>
             </include>

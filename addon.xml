@@ -1,4 +1,4 @@
-<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.7.0">
+<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.7.1">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
         <import addon="xbmc.python" version="3.0.0" />
@@ -37,7 +37,16 @@
         <license>Creative Commons Attribution Non-Commercial Share-Alike 4.0</license>
         <forum />
         <source>https://github.com/primez-x/skin.arctic.fuse.3</source>
-        <news>v4.7.0
+        <news>v4.7.1
+- Write skin settings at startup and on hub loads only when a value changes, so guisettings.xml is no longer saved many times on each boot and hub switch.
+- Keep the OSD cast and crew tab in a window property instead of a saved skin setting.
+- Pack all skin images into Textures.xbt, including the Plex skip marker countdown frames, with identical pixels.
+- Load artwork right after a Left or Right press in widget rows, and set the stacked widget metadata only on rows that feed a stacked widget.
+- Stop idle redraws from hidden row spinners, missing music disc art and scrolling text on unfocused tiles.
+- Skip Spotify download and Plex membership badge checks on tiles that cannot show a badge.
+- Load the info page poster in the background and read the audio language once per info page visit.
+
+v4.7.0
 - Wire Music Hub (1103) default submenus and widgets plus Global Search rows (Songs, Artists, Albums, Playlists, Music Videos) for YTM4K (plugin.audio.ytm4k).
 - Add a one-time rollback-backed migration that remaps saved Spotify Music Hub, Home music widget, Search widgets, and Hub 1103 icon to YTM4K when plugin.audio.ytm4k is installed.
 

@@ -2144,6 +2144,8 @@
                         <align>center</align>
                         <aligny>center</aligny>
                         <font>font_mini_bold</font>
+                        <!-- Only the focused tile scrolls; a scrolling textbox redraws every frame -->
+                        <autoscroll delay="6000" time="3000" repeat="10000">!Skin.HasSetting(Textboxes.DisableAutoscroll) + [$PARAM[selected] | [$PARAM[focus_dynamic] + $PARAM[focus_condition]]]</autoscroll>
                         <visible>String.IsEmpty(ListItem.Icon)</visible>
                         <visible>String.IsEmpty(ListItem.Art(poster))</visible>
                         <visible>String.IsEmpty(ListItem.Art(tvshow.poster))</visible>
@@ -2269,6 +2271,7 @@
                     <font>font_mini_plot</font>
                     <textcolor>main_fg_70</textcolor>
                     <label>$INFO[ListItem.Plot]$INFO[ListItem.Property(plotlabel)]</label>
+                    <autoscroll delay="6000" time="3000" repeat="10000">!Skin.HasSetting(Textboxes.DisableAutoscroll) + $PARAM[selected]</autoscroll>
                     <aligny>top</aligny>
                     <top>90</top>
                     <bottom>-5</bottom>

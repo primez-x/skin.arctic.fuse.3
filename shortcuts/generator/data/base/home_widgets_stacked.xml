@@ -1,0 +1,21 @@
+<contents>
+    <!--
+        A Stacked_* widget reads the WidgetMeta properties of an earlier row (widget_prev_id).
+        Each one declares that row here, and only a declared row gets the hidden
+        button that sets WidgetMeta (widgets_row.xmltemplate). Expressions load
+        only at the root of an includes file, so the template writes them there.
+    -->
+    <template><![CDATA[<!-- {comments} -->
+{stacked_parents}]]></template>
+    <value name="comments">Stacked Widget Parents</value>
+    <value name="stacked_parents">
+        <items menu="{item}">
+            <item>
+                <template><![CDATA[<expression name="Exp_Widget_StackedParent_{item}_{widget_prev_id}">True</expression>]]></template>
+                <datafile>generator/data/setup/widgets_row.xml</datafile>
+                <condition>{item_disabled}!=True</condition>
+                <condition>{item_path}&lt;&lt;Stacked_</condition>
+            </item>
+        </items>
+    </value>
+</contents>

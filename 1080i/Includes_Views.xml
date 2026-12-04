@@ -123,6 +123,11 @@
             <itemgap>20</itemgap>
             <orientation>horizontal</orientation>
             <height>80</height>
+            <!-- A hidden child keeps the looping rotation running; hiding the group stops the rotation.
+                 The Hidden delay outlasts the icon's 400 ms fade out, so the icon finishes hiding
+                 and plays the delayed fade in on the next show. -->
+            <visible>$PARAM[visible]</visible>
+            <animation effect="fade" start="100" end="100" delay="500" time="1">Hidden</animation>
             <control type="label">
                 <label fallback="$PARAM[label_fallback]">$PARAM[label]</label>
                 <textcolor>00ffffff</textcolor>

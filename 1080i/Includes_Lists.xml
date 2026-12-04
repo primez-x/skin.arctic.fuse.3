@@ -770,10 +770,13 @@
         </definition>
     </include>
 
+    <!-- Kodi runs a layout control's onfocus when the Focus animation ends, so the
+         600 ms delay sets WidgetMeta only after the user rests on an item. A delayed
+         animation does not hold back artwork loads; a running one does. -->
     <include name="List_Widget_Row_HiddenButton">
         <control type="button">
             <visible allowhiddenfocus="true">false</visible>
-            <animation effect="fade" start="0" end="0" time="600" reversible="false">Focus</animation>
+            <animation effect="fade" start="0" end="0" delay="600" time="0" reversible="false">Focus</animation>
             <include content="List_Widget_Row_HiddenButton_OnFocus">
                 <param name="id">$PARAM[id]</param>
             </include>
