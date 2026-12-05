@@ -21,7 +21,7 @@
             <value>List_Board_Row</value>
         </rule>
         <rule>
-            <condition>True==True</condition>
+            <condition>True</condition>
             <value>List_Landscape_Row</value>
         </rule>
     </rules>

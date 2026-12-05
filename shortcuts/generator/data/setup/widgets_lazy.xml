@@ -30,7 +30,7 @@
             <value>False</value>
         </rule>
         <rule>
-            <condition>True==True</condition>
+            <condition>True</condition>
             <value>True</value>
         </rule>
     </rules>
@@ -40,7 +40,7 @@
             <value>$VAR[Widget_Lazy_Path_{item}_{widget_id}]</value>
         </rule>
         <rule>
-            <condition>True==True</condition>
+            <condition>True</condition>
             <value>{widget_path}</value>
         </rule>
     </rules>

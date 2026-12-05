@@ -189,7 +189,7 @@
             <value>plugin://plugin.audio.radio_de/stations/search/</value>
         </rule>
         <rule>
-            <condition>True==True</condition>
+            <condition>True</condition>
             <value>{item_path}</value>
         </rule>
     </rules>
@@ -319,7 +319,7 @@
             <value>/1/</value>
         </rule>
         <rule>
-            <condition>True==True</condition>
+            <condition>True</condition>
             <value></value>
         </rule>
     </rules>
@@ -517,7 +517,7 @@
             <value>{item_target}</value>
         </rule>
         <rule>
-            <condition>True==True</condition>
+            <condition>True</condition>
             <value>videos</value>
         </rule>
     </rules>
@@ -711,7 +711,7 @@
             <value>Path_SearchTerm_SingleEncoded</value>
         </rule>
         <rule>
-            <condition>True==True</condition>
+            <condition>True</condition>
             <value>Path_SearchTerm</value>
         </rule>
     </rules>

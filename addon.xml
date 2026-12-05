@@ -1,9 +1,9 @@
-<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.7.2">
+<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.8.0">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
         <import addon="xbmc.python" version="3.0.0" />
         <import addon="plugin.video.plexkodiconnect" version="3.16.0" />
-        <import addon="script.skinvariables" version="2.2.2" />
+        <import addon="script.skinvariables" version="2.2.2.1" />
         <import addon="script.texturemaker" version="0.2.9" />
         <import addon="plugin.video.themoviedb.helper" version="6.14.3" />
         <import addon="resource.images.weathericons.white" version="0.0.1" />
@@ -37,7 +37,10 @@
         <license>Creative Commons Attribution Non-Commercial Share-Alike 4.0</license>
         <forum />
         <source>https://github.com/primez-x/skin.arctic.fuse.3</source>
-        <news>v4.7.2
+        <news>v4.8.0
+- Require Skin Variables 2.2.2.1, which answers always-true menu rules itself. The menu rules use plain True conditions again; Home menus still rebuild in about 1.5 s after a skin update.
+
+v4.7.2
 - Rebuild Home menus and widgets after a skin update in about 1.5 s instead of up to a minute. Home no longer stays empty behind the build progress dialog. The always-true generator rules are now checked in Python, not in Kodi.
 
 v4.7.1

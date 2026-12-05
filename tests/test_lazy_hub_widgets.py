@@ -31,7 +31,7 @@ def _constants():
 
 
 def _setup_values(*names):
-    """Values of generator setup files; for rules, the unconditional (True==True) fallback."""
+    """Values of generator setup files; for rules, the unconditional (True) fallback."""
     values = {}
     for name in names:
         root = _root(DATA / "setup" / name)
@@ -39,7 +39,7 @@ def _setup_values(*names):
             values[value.get("name")] = value.text or ""
         for rules in root.findall("rules"):
             for rule in rules.findall("rule"):
-                if rule.findtext("condition") == "True==True":
+                if rule.findtext("condition") == "True":
                     values[rules.get("name")] = rule.findtext("value") or ""
     return values
 

@@ -27,7 +27,7 @@
             </value>
         </rule>
         <rule>
-            <condition>True==True</condition>
+            <condition>True</condition>
             <value>
                 <![CDATA[
                 <onclick>{item_path}</onclick>
