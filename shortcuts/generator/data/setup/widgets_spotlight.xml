@@ -5,7 +5,7 @@
             <value>descending</value>
         </rule>
         <rule>
-            <condition>True</condition>
+            <condition>True==True</condition>
             <value>ascending</value>
         </rule>
     </rules>

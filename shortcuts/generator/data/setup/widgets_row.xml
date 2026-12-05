@@ -5,7 +5,7 @@
             <value>$MATH[501 + {item_x} - 1 - {item_widget_parent}]</value>
         </rule>
         <rule>
-            <condition>True</condition>
+            <condition>True==True</condition>
             <value>$MATH[501 + {item_x} - 1]</value>
         </rule>
     </rules>
@@ -48,7 +48,7 @@
             <value>$LOCALIZE[515]$INFO[Window.Property(WidgetMeta.{widget_prev_id}.Genre), (,)]</value>
         </rule>
         <rule>
-            <condition>True</condition>
+            <condition>True==True</condition>
             <value>{item_label}</value>
         </rule>
     </rules>
@@ -90,7 +90,7 @@
             <value>plugin://plugin.video.themoviedb.helper/?info=discover&amp;nextpage=false&amp;cacheonly=true&amp;length=1&amp;amp;tmdb_type=tv&amp;amp;sort_by=vote_count.desc&amp;amp;with_genres=$INFO[Window.Property(WidgetMeta.{widget_prev_id}.Genre)]</value>
         </rule>
         <rule>
-            <condition>True</condition>
+            <condition>True==True</condition>
             <value>{item_path}</value>
         </rule>
     </rules>
@@ -124,7 +124,7 @@
             <value>tvguide</value>
         </rule>
         <rule>
-            <condition>True</condition>
+            <condition>True==True</condition>
             <value>videos</value>
         </rule>
     </rules>
@@ -136,7 +136,7 @@
             <value>descending</value>
         </rule>
         <rule>
-            <condition>True</condition>
+            <condition>True==True</condition>
             <value>ascending</value>
         </rule>
     </rules>
@@ -146,7 +146,7 @@
             <value>Control.IsVisible({widget_prev_id})</value>
         </rule>
         <rule>
-            <condition>True</condition>
+            <condition>True==True</condition>
             <value>True</value>
         </rule>
     </rules>
@@ -156,7 +156,7 @@
             <value>Control.HasFocus({widget_prev_id})</value>
         </rule>
         <rule>
-            <condition>True</condition>
+            <condition>True==True</condition>
             <value>False</value>
         </rule>
     </rules>
@@ -166,7 +166,7 @@
             <value>True</value>
         </rule>
         <rule>
-            <condition>True</condition>
+            <condition>True==True</condition>
             <value>False</value>
         </rule>
     </rules>
@@ -200,14 +200,14 @@
             <value>True</value>
         </rule>
         <rule>
-            <condition>True</condition>
+            <condition>True==True</condition>
             <value>False</value>
         </rule>
     </rules>
 
     <rules name="widgetconstants_affix">
         <rule>
-            <condition>True</condition>
+            <condition>True==True</condition>
             <value>_detailed</value>
         </rule>
     </rules>

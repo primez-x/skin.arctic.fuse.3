@@ -1,4 +1,4 @@
-<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.7.1">
+<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.7.2">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
         <import addon="xbmc.python" version="3.0.0" />
@@ -37,7 +37,10 @@
         <license>Creative Commons Attribution Non-Commercial Share-Alike 4.0</license>
         <forum />
         <source>https://github.com/primez-x/skin.arctic.fuse.3</source>
-        <news>v4.7.1
+        <news>v4.7.2
+- Rebuild Home menus and widgets after a skin update in about 1.5 s instead of up to a minute. Home no longer stays empty behind the build progress dialog. The always-true generator rules are now checked in Python, not in Kodi.
+
+v4.7.1
 - Write skin settings at startup and on hub loads only when a value changes, so guisettings.xml is no longer saved many times on each boot and hub switch.
 - Keep the OSD cast and crew tab in a window property instead of a saved skin setting.
 - Pack all skin images into Textures.xbt, including the Plex skip marker countdown frames, with identical pixels.
