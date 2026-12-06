@@ -145,6 +145,7 @@
             <control type="videowindow">
             </control>
             <control type="visualisation">
+                <visible>Skin.HasSetting(Background.EnableVisualisation) + Player.HasAudio + !Player.Paused + Visualisation.Enabled</visible>
             </control>
             <control type="image">
                 <texture colordiffuse="black">diffuse/flixart/flixart_invert.png</texture>

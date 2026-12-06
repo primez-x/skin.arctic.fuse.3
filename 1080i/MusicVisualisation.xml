@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-    <onload condition="System.HasAddon(script.artistslideshow) + !Skin.HasSetting(ArtistSlideShow.Disabled)">RunScript(script.artistslideshow)</onload>
+    <onload condition="System.HasAddon(script.artistslideshow) + !Skin.HasSetting(ArtistSlideShow.Disabled) + !Skin.HasSetting(Visualisation.HideSlideshow)">RunScript(script.artistslideshow)</onload>
     <onload>ClearProperty(OSDRelaunchFullscreen,Home)</onload>
     <controls>
         <control type="visualisation" id="2">

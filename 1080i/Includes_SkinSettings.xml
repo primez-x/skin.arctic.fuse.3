@@ -613,6 +613,16 @@
             <selected>System.GetBool(mymusic.songthumbinvis)</selected>
             <onclick>RunScript(special://skin/toggle_music_info.py)</onclick>
         </include>
+        <include content="Settings_Button" description="Background visualisation">
+            <param name="dialog">false</param>
+            <param name="window">skinsettings</param>
+            <param name="baseid">$PARAM[baseid]</param>
+            <param name="id">019</param>
+            <param name="control">radiobutton</param>
+            <label>$LOCALIZE[31998]</label>
+            <selected>Skin.HasSetting(Background.EnableVisualisation)</selected>
+            <onclick>Skin.ToggleSetting(Background.EnableVisualisation)</onclick>
+        </include>
     </include>
 
     <!-- Details -->
