@@ -14,7 +14,7 @@ Kodi installs the dependencies declared in `addon.xml` with the skin.
 | --- | ---: |
 | `xbmc.gui` | `5.17.0` |
 | `xbmc.python` | `3.0.0` |
-| `script.skinvariables` | `2.2.2` |
+| `script.skinvariables` | `2.3.16.1` |
 | `script.texturemaker` | `0.2.9` |
 | `plugin.video.themoviedb.helper` | `6.14.3` |
 | `resource.images.weathericons.white` | `0.0.1` |

@@ -147,12 +147,14 @@ inside a vertical `grouplist` (`itemgap=0`, `top=-20`, `left=-40`, 20px spacer),
   Until then `Widget_Lazy_Placeholder` keeps one item so 601 still lists it; a widget that loads
   empty shows `Widget_Lazy_Empty`, a self-sustaining marker that keeps it reached and hides it from
   601 (without it the empty widget would drop out, lose its path, come back and reload in a loop).
-- **Generator changes need a rebuild:** script.skinvariables (2.2.x, `update_xml`) rebuilds the
+- **Generator changes need a rebuild:** script.skinvariables (2.3.x, `update_xml`) rebuilds the
   generated includes when a hash changes. The hash covers the call's arguments (build marker),
-  the text of `shortcuts/skinvariables-generator.json`, the profile name **and the current
-  content of the output file** (`script-skinvariables-generator-includes-<skin user>.xml`). The
-  data files under `shortcuts/generator/` are not in it, so bump the JSON's `buildv` with any
-  change there.
+  the generator XML argument, the text of `shortcuts/skinvariables-generator.json`, the Kodi
+  profile name **and the current content of the generated file**. Since 2.3 the generated
+  includes live in a per-Kodi-profile file (`script-skinvariables-generator-includes-<skin
+  user>-kodiprofile-<md5 of profile name>.xml`); the named file becomes a small dispatcher that
+  includes the profile's file. The data files under `shortcuts/generator/` are not in the hash,
+  so bump the JSON's `buildv` with any change there.
 - **Packaged stand-ins:** `script-skinvariables-generator-includes-.xml` ships an empty,
   comment-only stub for every generated include the skin references, so the first load after an
   install or update logs no invalid includes; it differs from the generated output, so that
