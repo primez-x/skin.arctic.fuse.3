@@ -29,7 +29,8 @@
                     <orientation>horizontal</orientation>
                     <itemgap>osd_itemgap</itemgap>
                     <onleft>6008</onleft>
-                    <onright condition="!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) | !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6009</onright>
+                    <onright condition="!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId))">6009</onright>
+                    <onright condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6011</onright>
                     <onright condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6005</onright>
 
                     <ondown condition="!Window.IsVisible(script-cu-lrclyrics-main.xml)">ActivateWindow(1142)</ondown>
@@ -121,9 +122,27 @@
                     <onright>6005</onright>
                     <onup>8200</onup>
                     <ondown condition="!Window.IsVisible(script-cu-lrclyrics-main.xml)">ActivateWindow(1142)</ondown>
-                    <control type="button" id="6009">
+                    <control type="button" id="6011">
+                        <visible>String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))</visible>
                         <onup>8200</onup>
                         <onleft>6004</onleft>
+                        <onright>6009</onright>
+                        <include>Defs_OSD_Button</include>
+                        <onclick>CancelAlarm(osd_timeout,true)</onclick>
+                        <onclick>NotifyAll(plugin.audio.ytm4k,ToggleDislike,true)</onclick>
+                        <onfocus>SetProperty(OSDArtistDetails,1,Home)</onfocus>
+                    </control>
+                    <include content="OSD_Button_Icon_Overlay">
+                        <param name="icon">$VAR[Image_OSD_Dislike]</param>
+                        <param name="id">6011</param>
+                        <param name="groupid">6111</param>
+                        <param name="itemgap">osd_itemgap</param>
+                        <param name="visible">String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))</param>
+                    </include>
+                    <control type="button" id="6009">
+                        <onup>8200</onup>
+                        <onleft condition="!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId))">6004</onleft>
+                        <onleft condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6011</onleft>
                         <onright condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6010</onright>
                         <onright condition="!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) | String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6005</onright>
                         <include>Defs_OSD_Button</include>
@@ -138,37 +157,18 @@
                         <width>0</width>
                         <control type="group">
                             <left>-80</left>
-                            <visible>[!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackLiked))] | [String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId)) + String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackLiked))]</visible>
                             <control type="image">
                                 <bordersize>12</bordersize>
                                 <height>80</height>
                                 <width>80</width>
-                                <texture colordiffuse="panel_fg_70">resource://resource.images.arctic.fuse.3/extras/icons/heart-regular.png</texture>
+                                <texture colordiffuse="panel_fg_70">$VAR[Image_OSD_Like]</texture>
                                 <visible>!Control.HasFocus(6009)</visible>
                             </control>
                             <control type="image">
                                 <bordersize>12</bordersize>
                                 <height>80</height>
                                 <width>80</width>
-                                <texture colordiffuse="$VAR[ColorSelected]">resource://resource.images.arctic.fuse.3/extras/icons/heart-circle-plus.png</texture>
-                                <visible>Control.HasFocus(6009)</visible>
-                            </control>
-                        </control>
-                        <control type="group">
-                            <left>-80</left>
-                            <visible>[!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackLiked))] | [String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackLiked))]</visible>
-                            <control type="image">
-                                <bordersize>12</bordersize>
-                                <height>80</height>
-                                <width>80</width>
-                                <texture colordiffuse="panel_fg_70">resource://resource.images.arctic.fuse.3/extras/icons/heart.png</texture>
-                                <visible>!Control.HasFocus(6009)</visible>
-                            </control>
-                            <control type="image">
-                                <bordersize>12</bordersize>
-                                <height>80</height>
-                                <width>80</width>
-                                <texture colordiffuse="$VAR[ColorSelected]">resource://resource.images.arctic.fuse.3/extras/icons/heart-circle-xmark.png</texture>
+                                <texture colordiffuse="$VAR[ColorSelected]">$VAR[Image_OSD_Like_Focus]</texture>
                                 <visible>Control.HasFocus(6009)</visible>
                             </control>
                         </control>

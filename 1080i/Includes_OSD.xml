@@ -1401,6 +1401,23 @@
         <value condition="!String.IsEmpty(Window(Home).Property(YTM4K.NextTrackAvailable))">$INFO[Window(Home).Property(YTM4K.NextTrackFanart)]</value>
         <value>$INFO[MusicPlayer.offset(1).Cover]</value>
     </variable>
+    <variable name="Image_OSD_Like">
+        <value condition="!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackLiked))">resource://resource.images.arctic.fuse.3/extras/icons/heart.png</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId))">resource://resource.images.arctic.fuse.3/extras/icons/heart-regular.png</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackLiked))">resource://resource.images.arctic.fuse.3/extras/icons/thumbs-up.png</value>
+        <value>resource://resource.images.arctic.fuse.3/extras/icons/thumbs-up-regular.png</value>
+    </variable>
+    <variable name="Image_OSD_Like_Focus">
+        <value condition="!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackLiked))">resource://resource.images.arctic.fuse.3/extras/icons/heart-circle-xmark.png</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId))">resource://resource.images.arctic.fuse.3/extras/icons/heart-circle-plus.png</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackLiked))">resource://resource.images.arctic.fuse.3/extras/icons/thumbs-up.png</value>
+        <value>resource://resource.images.arctic.fuse.3/extras/icons/thumbs-up-regular.png</value>
+    </variable>
+    <variable name="Image_OSD_Dislike">
+        <value condition="!String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackDisliked))">resource://resource.images.arctic.fuse.3/extras/icons/thumbs-down.png</value>
+        <value>resource://resource.images.arctic.fuse.3/extras/icons/thumbs-down-regular.png</value>
+    </variable>
+
     <variable name="Label_OSD_MusicNext_Title">
         <value condition="!String.IsEmpty(Window(Home).Property(Spotify.NextTrackAvailable))">$INFO[Window(Home).Property(Spotify.NextTrackTitle)]</value>
         <value condition="!String.IsEmpty(Window(Home).Property(YTM4K.NextTrackAvailable))">$INFO[Window(Home).Property(YTM4K.NextTrackTitle)]</value>

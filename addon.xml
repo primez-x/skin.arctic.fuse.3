@@ -1,4 +1,4 @@
-<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.9.0">
+<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.10.0">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
         <import addon="xbmc.python" version="3.0.0" />
@@ -37,7 +37,10 @@
         <license>Creative Commons Attribution Non-Commercial Share-Alike 4.0</license>
         <forum />
         <source>https://github.com/primez-x/skin.arctic.fuse.3</source>
-        <news>v4.9.0
+        <news>v4.10.0
+- Show thumbs down and thumbs up instead of the heart in the music player for YouTube Music tracks. A filled thumb shows the rating on YouTube Music. Spotify keeps the heart.
+
+v4.9.0
 - Make menu background music visualisation opt-in (off by default, toggle in Skin settings -> Playback) and guard the visualisation control so browsing menus during audio playback no longer loads and destroys the visualisation add-on, recompiles shaders, or triggers ActiveAE reconfiguration on every window switch. Fullscreen Now Playing visualisation stays unchanged.
 - Skip launching Artist Slideshow on the music visualisation screen when the slideshow is hidden.
 
