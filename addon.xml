@@ -1,4 +1,4 @@
-<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.10.0">
+<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.10.1">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
         <import addon="xbmc.python" version="3.0.0" />
@@ -37,7 +37,10 @@
         <license>Creative Commons Attribution Non-Commercial Share-Alike 4.0</license>
         <forum />
         <source>https://github.com/primez-x/skin.arctic.fuse.3</source>
-        <news>v4.10.0
+        <news>v4.10.1
+- Put thumbs up on the left and thumbs down on the right in the music player.
+
+v4.10.0
 - Show thumbs down and thumbs up instead of the heart in the music player for YouTube Music tracks. A filled thumb shows the rating on YouTube Music. Spotify keeps the heart.
 
 v4.9.0

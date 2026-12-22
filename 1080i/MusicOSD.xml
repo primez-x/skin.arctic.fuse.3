@@ -29,8 +29,7 @@
                     <orientation>horizontal</orientation>
                     <itemgap>osd_itemgap</itemgap>
                     <onleft>6008</onleft>
-                    <onright condition="!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId))">6009</onright>
-                    <onright condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6011</onright>
+                    <onright condition="!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) | !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6009</onright>
                     <onright condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6005</onright>
 
                     <ondown condition="!Window.IsVisible(script-cu-lrclyrics-main.xml)">ActivateWindow(1142)</ondown>
@@ -122,28 +121,10 @@
                     <onright>6005</onright>
                     <onup>8200</onup>
                     <ondown condition="!Window.IsVisible(script-cu-lrclyrics-main.xml)">ActivateWindow(1142)</ondown>
-                    <control type="button" id="6011">
-                        <visible>String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))</visible>
-                        <onup>8200</onup>
-                        <onleft>6004</onleft>
-                        <onright>6009</onright>
-                        <include>Defs_OSD_Button</include>
-                        <onclick>CancelAlarm(osd_timeout,true)</onclick>
-                        <onclick>NotifyAll(plugin.audio.ytm4k,ToggleDislike,true)</onclick>
-                        <onfocus>SetProperty(OSDArtistDetails,1,Home)</onfocus>
-                    </control>
-                    <include content="OSD_Button_Icon_Overlay">
-                        <param name="icon">$VAR[Image_OSD_Dislike]</param>
-                        <param name="id">6011</param>
-                        <param name="groupid">6111</param>
-                        <param name="itemgap">osd_itemgap</param>
-                        <param name="visible">String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))</param>
-                    </include>
                     <control type="button" id="6009">
                         <onup>8200</onup>
-                        <onleft condition="!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId))">6004</onleft>
-                        <onleft condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6011</onleft>
-                        <onright condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6010</onright>
+                        <onleft>6004</onleft>
+                        <onright condition="String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6011</onright>
                         <onright condition="!String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) | String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))">6005</onright>
                         <include>Defs_OSD_Button</include>
                         <onclick>CancelAlarm(osd_timeout,true)</onclick>
@@ -173,10 +154,27 @@
                             </control>
                         </control>
                     </control>
-                    <control type="button" id="6010">
+                    <control type="button" id="6011">
                         <visible>String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))</visible>
                         <onup>8200</onup>
                         <onleft>6009</onleft>
+                        <onright>6010</onright>
+                        <include>Defs_OSD_Button</include>
+                        <onclick>CancelAlarm(osd_timeout,true)</onclick>
+                        <onclick>NotifyAll(plugin.audio.ytm4k,ToggleDislike,true)</onclick>
+                        <onfocus>SetProperty(OSDArtistDetails,1,Home)</onfocus>
+                    </control>
+                    <include content="OSD_Button_Icon_Overlay">
+                        <param name="icon">$VAR[Image_OSD_Dislike]</param>
+                        <param name="id">6011</param>
+                        <param name="groupid">6111</param>
+                        <param name="itemgap">osd_itemgap</param>
+                        <param name="visible">String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))</param>
+                    </include>
+                    <control type="button" id="6010">
+                        <visible>String.IsEmpty(Window(Home).Property(Spotify.CurrentTrackId)) + !String.IsEmpty(Window(Home).Property(YTM4K.CurrentTrackId))</visible>
+                        <onup>8200</onup>
+                        <onleft>6011</onleft>
                         <onright>6005</onright>
                         <include>Defs_OSD_Button</include>
                         <onclick>CancelAlarm(osd_timeout,true)</onclick>
