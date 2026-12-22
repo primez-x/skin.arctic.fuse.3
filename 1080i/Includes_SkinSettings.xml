@@ -1048,6 +1048,20 @@
             <param name="dialog">false</param>
             <param name="window">skinsettings</param>
             <param name="baseid">$PARAM[baseid]</param>
+            <param name="id">021</param>
+            <param name="control">radiobutton</param>
+            <label>script.cu.lrclyrics</label>
+            <label2>$INFO[System.AddonVersion(script.cu.lrclyrics),v,       ]</label2>
+            <onclick condition="!System.HasAddon(script.cu.lrclyrics)">InstallAddon(script.cu.lrclyrics)</onclick>
+            <onclick condition="!System.AddonIsEnabled(script.cu.lrclyrics) + System.HasAddon(script.cu.lrclyrics)">EnableAddon(script.cu.lrclyrics)</onclick>
+            <onclick condition="System.AddonIsEnabled(script.cu.lrclyrics) + System.HasAddon(script.cu.lrclyrics)">Addon.OpenSettings(script.cu.lrclyrics)</onclick>
+            <selected>System.AddonIsEnabled(script.cu.lrclyrics) + System.HasAddon(script.cu.lrclyrics)</selected>
+        </include>
+
+        <include content="Settings_Button">
+            <param name="dialog">false</param>
+            <param name="window">skinsettings</param>
+            <param name="baseid">$PARAM[baseid]</param>
             <param name="id">012</param>
             <param name="control">radiobutton</param>
             <label>script.artistslideshow</label>
@@ -1308,20 +1322,6 @@
             <onclick>ActivateWindow(busydialognocancel)</onclick>
             <onclick>Runscript(script.skinvariables,run_progressdialog,background,heading=Detailed Information Dialog,message=This message is a long notification to be truncated,polling=0.05)</onclick>
             <onclick>AlarmClock(closebusy,Dialog.Close(busydialognocancel),00:03,silent)</onclick>
-        </include>
-
-        <include content="Settings_Button">
-            <param name="dialog">false</param>
-            <param name="window">skinsettings</param>
-            <param name="baseid">$PARAM[baseid]</param>
-            <param name="id">177</param>
-            <param name="control">radiobutton</param>
-            <label>script.cu.lrclyrics</label>
-            <label2>$INFO[System.AddonVersion(script.cu.lrclyrics),v,       ]</label2>
-            <onclick condition="!System.HasAddon(script.cu.lrclyrics)">InstallAddon(script.cu.lrclyrics)</onclick>
-            <onclick condition="!System.AddonIsEnabled(script.cu.lrclyrics) + System.HasAddon(script.cu.lrclyrics)">EnableAddon(script.cu.lrclyrics)</onclick>
-            <onclick condition="System.AddonIsEnabled(script.cu.lrclyrics) + System.HasAddon(script.cu.lrclyrics)">Addon.OpenSettings(script.cu.lrclyrics)</onclick>
-            <selected>System.AddonIsEnabled(script.cu.lrclyrics) + System.HasAddon(script.cu.lrclyrics)</selected>
         </include>
     </include>
 
