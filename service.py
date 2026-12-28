@@ -531,6 +531,12 @@ def _migrate_plex_only():
         _request_menu_build()
     settings, read_ok = _read_migration_settings()
     if settings is not None:
+        # Rating sources in use, for movies and for shows
+        ratings = {}
+        for node in settings.iter("setting"):
+            slot = node.get("id", "").lower().rpartition(".")
+            if slot[0].startswith("customrating."):
+                ratings.setdefault(slot[0], set()).add(node.get("value", node.text or "").lower())
         backup = xbmcvfs.translatePath(SKIN_SETTINGS_FILE) + ".before-plex-only"
         transfers = {name.lower(): name for name in (
             "EnableBlur", "EnableCrop", "DisableRatings", "Blur.Size", "Blur.Radius")}
@@ -562,7 +568,10 @@ def _migrate_plex_only():
                 xbmc.executebuiltin(f"Skin.Reset({name})")
                 changed = True
             elif retired_rating:
-                xbmc.executebuiltin(f"Skin.SetString({name},Plex)")
+                used = ratings[name.lower().rpartition(".")[0]]
+                source = next(s for s in ("RottenTomatoesCritic", "IMDb", "RottenTomatoesUser", "Plex") if s.lower() not in used)
+                used.add(source.lower())
+                xbmc.executebuiltin(f"Skin.SetString({name},{source})")
                 changed = True
             else:
                 if replacement is _REMOVED:

@@ -80,6 +80,14 @@ class PlexSourceMigrationTests(unittest.TestCase):
         self.assertFalse(self.service._migrate_plex_only())
         self.assertEqual([], self.commands)
 
+    def test_plex_only_gives_each_rating_slot_its_own_source(self):
+        self.write_settings({"customrating.movies.item01": "Plex", "customrating.movies.item02": "Metacritic",
+                             "customrating.movies.item03": "TMDb", "customrating.tvshows.item01": "RottenTomatoesCritic",
+                             "customrating.tvshows.item02": "Metacritic"})
+        self.service._migrate_plex_only()
+        self.assertEqual(["Plex", "RottenTomatoesCritic", "IMDb"], [self.values[f"customrating.movies.item0{n}"] for n in (1, 2, 3)])
+        self.assertEqual("IMDb", self.values["customrating.tvshows.item02"])
+
     def test_plex_only_does_not_mark_partial_migration(self):
         (self.nodes / "invalid.json").write_text("[")
         self.service._migrate_plex_only()
