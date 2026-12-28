@@ -20,7 +20,7 @@
                     <param name="scrollbarid">6306</param>
                     <param name="stream_type">audio</param>
                     <param name="header">$LOCALIZE[292]</param>
-                    <param name="nibpos">300</param>
+                    <param name="nibpos">600</param>
                     <param name="method">set_player_audiostream</param>
                     <param name="icon">resource://resource.images.arctic.fuse.3/extras/icons/volume.png</param>
                 </include>

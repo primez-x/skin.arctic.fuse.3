@@ -25,14 +25,14 @@
                 <include>Dimension_Info</include>
                 <control type="group">
                     <top>0</top>
-                    <right>-40</right>
+                    <right>-80</right>
                     <control type="group">
                         <left>0%</left>
-                        <height>760</height>
+                        <height>1520</height>
                         <centertop>50%</centertop>
                         <width>20%</width>
                         <control type="group">
-                            <right>40</right>
+                            <right>80</right>
                             <include content="Weather_Details_HighLow">
                                 <param name="diffuse">diffuse/tall_w320_h720.png</param>
                                 <param name="day">Day0</param>
@@ -41,11 +41,11 @@
                     </control>
                     <control type="group">
                         <left>20%</left>
-                        <height>760</height>
+                        <height>1520</height>
                         <centertop>50%</centertop>
                         <width>20%</width>
                         <control type="group">
-                            <right>40</right>
+                            <right>80</right>
                             <include content="Weather_Details_HighLow">
                                 <param name="diffuse">diffuse/tall_w320_h720.png</param>
                                 <param name="day">Day1</param>
@@ -54,11 +54,11 @@
                     </control>
                     <control type="group">
                         <left>40%</left>
-                        <height>760</height>
+                        <height>1520</height>
                         <centertop>50%</centertop>
                         <width>20%</width>
                         <control type="group">
-                            <right>40</right>
+                            <right>80</right>
                             <include content="Weather_Details_HighLow">
                                 <param name="diffuse">diffuse/tall_w320_h720.png</param>
                                 <param name="day">Day2</param>
@@ -67,11 +67,11 @@
                     </control>
                     <control type="group">
                         <left>60%</left>
-                        <height>760</height>
+                        <height>1520</height>
                         <centertop>50%</centertop>
                         <width>20%</width>
                         <control type="group">
-                            <right>40</right>
+                            <right>80</right>
                             <include content="Weather_Details_HighLow">
                                 <param name="diffuse">diffuse/tall_w320_h720.png</param>
                                 <param name="day">Day3</param>
@@ -80,11 +80,11 @@
                     </control>
                     <control type="group">
                         <left>80%</left>
-                        <height>760</height>
+                        <height>1520</height>
                         <centertop>50%</centertop>
                         <width>20%</width>
                         <control type="group">
-                            <right>40</right>
+                            <right>80</right>
                             <include content="Weather_Details_HighLow">
                                 <param name="diffuse">diffuse/tall_w320_h720.png</param>
                                 <param name="day">Day4</param>

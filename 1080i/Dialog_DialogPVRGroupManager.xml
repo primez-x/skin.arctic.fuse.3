@@ -42,7 +42,7 @@
                         <include content="List_DialogSelect">
                             <param name="id">13</param>
                             <param name="itemlayout_include">Layout_ChannelManager</param>
-                            <param name="item_height">80</param>
+                            <param name="item_height">160</param>
                             <param name="detailed">false</param>
                             <param name="misc">String.IsEqual(Container(13).CurrentItem,ListItem.CurrentItem)</param>
                             <onright>63</onright>
@@ -110,7 +110,7 @@
                                 <include content="List_DialogSelect">
                                     <param name="id">12</param>
                                     <param name="itemlayout_include">Layout_ChannelManager</param>
-                                    <param name="item_height">80</param>
+                                    <param name="item_height">160</param>
                                     <param name="detailed">false</param>
                                     <!-- <param name="misc">String.IsEqual(Container(12).CurrentItem,ListItem.CurrentItem)</param> -->
                                     <onright>62</onright>
@@ -153,7 +153,7 @@
                                 <include content="List_DialogSelect">
                                     <param name="id">11</param>
                                     <param name="itemlayout_include">Layout_ChannelManager</param>
-                                    <param name="item_height">80</param>
+                                    <param name="item_height">160</param>
                                     <param name="detailed">false</param>
                                     <!-- <param name="misc">String.IsEqual(Container(11).CurrentItem,ListItem.CurrentItem)</param> -->
                                     <onleft>62</onleft>

@@ -22,7 +22,7 @@
                             <param name="id">10000</param>
                             <onright>10001</onright>
                             <pagecontrol>61</pagecontrol>
-                            <right>40</right>
+                            <right>80</right>
                             <content>
                                 <item id="0" description="Customise">
                                     <label>$LOCALIZE[31444]</label>
@@ -71,12 +71,12 @@
 
                     <control type="scrollbar" id="60">
                         <centerright>0</centerright>
-                        <bottom>20</bottom>
-                        <top>20</top>
+                        <bottom>40</bottom>
+                        <top>40</top>
                         <width>scrollbar_w</width>
                         <orientation>vertical</orientation>
                         <texturesliderbackground />
-                        <texturesliderbar colordiffuse="main_logo" border="4">scrollbar/scrollv_line.png</texturesliderbar>
+                        <texturesliderbar colordiffuse="main_logo" border="8">scrollbar/scrollv_line.png</texturesliderbar>
                         <include>Texture_Scrollbar_V</include>
                         <showonepage>false</showonepage>
                         <onleft>10001</onleft>

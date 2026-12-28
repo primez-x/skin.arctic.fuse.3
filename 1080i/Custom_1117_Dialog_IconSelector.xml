@@ -25,7 +25,7 @@
                 <include>Size_Dialog_Pad</include>
                 <!-- Left -->
                 <control type="group">
-                    <width>480</width>
+                    <width>960</width>
                     <control type="group">
                         <include>Size_Group_Head</include>
                         <include content="Part_HeadText">
@@ -54,15 +54,15 @@
                                 <param name="dialog">true</param>
                                 <param name="id">8001</param>
                                 <param name="control">edit</param>
-                                <texturenofocus colordiffuse="$VAR[Color_DialogBorder]" border="26">common/pill.png</texturenofocus>
+                                <texturenofocus colordiffuse="$VAR[Color_DialogBorder]" border="52">common/pill.png</texturenofocus>
                             </include>
                             <control type="group" id="8092">
                                 <top>0</top>
-                                <height>40</height>
+                                <height>80</height>
                                 <control type="image">
-                                    <height>1</height>
-                                    <left>20</left>
-                                    <right>20</right>
+                                    <height>2</height>
+                                    <left>40</left>
+                                    <right>40</right>
                                     <centertop>50%</centertop>
                                     <texture colordiffuse="$VAR[Color_DialogBorder]">common/white.png</texture>
                                 </control>
@@ -73,7 +73,7 @@
                                 <param name="groupid">8102</param>
                                 <param name="control">button</param>
                                 <param name="icon">resource://resource.images.arctic.fuse.3/extras/icons/folder.png</param>
-                                <param name="left">20</param>
+                                <param name="left">40</param>
                                 <label>$LOCALIZE[1024]</label>
                                 <onclick condition="!String.IsEmpty(Window.Property(url))">RunPlugin($INFO[Window.Property(url),,&amp;func=do_icon&amp;&amp;icon_dir::])</onclick>
                                 <onclick condition="String.IsEmpty(Window.Property(url)) + !String.IsEmpty(Window.Property(setting))">Skin.SetImage($INFO[Window.Property(setting)])</onclick>
@@ -81,11 +81,11 @@
                             </include>
                             <control type="group" id="8093">
                                 <top>0</top>
-                                <height>40</height>
+                                <height>80</height>
                                 <control type="image">
-                                    <height>1</height>
-                                    <left>20</left>
-                                    <right>20</right>
+                                    <height>2</height>
+                                    <left>40</left>
+                                    <right>40</right>
                                     <centertop>50%</centertop>
                                     <texture colordiffuse="$VAR[Color_DialogBorder]">common/white.png</texture>
                                 </control>
@@ -95,10 +95,10 @@
                             <param name="id">8100</param>
                             <param name="textcolor">dialog_fg</param>
                             <param name="misc">[!String.IsEmpty(Window.Property(SelectionList)) + Integer.IsEqual(ListItem.CurrentItem,Container(8100).CurrentItem)]</param>
-                            <top>260</top>
-                            <left>20</left>
-                            <right>20</right>
-                            <bottom>20</bottom>
+                            <top>520</top>
+                            <left>40</left>
+                            <right>40</right>
+                            <bottom>40</bottom>
                             <onright>450</onright>
                             <ondown>ClearProperty(SelectionList)</ondown>
                             <ondown>8001</ondown>
@@ -248,14 +248,14 @@
 
                 <!-- Right -->
                 <control type="group">
-                    <left>480</left>
+                    <left>960</left>
                     <include>Part_Panel</include>
                     <include content="List_IconBrowser">
                         <param name="id">450</param>
-                        <param name="item_h">150</param>
-                        <param name="itemlayout_h">190</param>
-                        <param name="item_w">210</param>
-                        <param name="itemlayout_w">250</param>
+                        <param name="item_h">300</param>
+                        <param name="itemlayout_h">380</param>
+                        <param name="item_w">420</param>
+                        <param name="itemlayout_w">500</param>
                         <param name="detailed">true</param>
                         <param name="textcolor">dialog_fg</param>
                         <onleft>8100</onleft>
@@ -270,8 +270,8 @@
 
                 <include content="Part_Scrollbar">
                     <onleft>450</onleft>
-                    <top>40</top>
-                    <bottom>40</bottom>
+                    <top>80</top>
+                    <bottom>80</bottom>
                 </include>
             </control>
 

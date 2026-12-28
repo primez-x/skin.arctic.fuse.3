@@ -37,12 +37,12 @@
 
                             <!-- Text Entry -->
                             <control type="group" id="8312">
-                                <height>80</height>
+                                <height>160</height>
                                 <width>keyboard_edit_w</width>
                                 <control type="image">
                                     <centertop>50%</centertop>
                                     <height>pill_h</height>
-                                    <texture colordiffuse="$VAR[Color_DialogBorder]" border="26">common/pill.png</texture>
+                                    <texture colordiffuse="$VAR[Color_DialogBorder]" border="52">common/pill.png</texture>
                                     <visible>!Control.HasFocus(312)</visible>
                                 </control>
                                 <control type="image">
@@ -53,17 +53,17 @@
                                     <texturenofocus />
                                     <texturefocus />
                                     <align>center</align>
-                                    <textoffsetx>40</textoffsetx>
+                                    <textoffsetx>80</textoffsetx>
                                     <width>keyboard_edit_w</width>
                                     <ondown>8001</ondown>
                                     <onright>9000</onright>
                                     <font>font_main</font>
                                 </control>
                                 <control type="image">
-                                    <bottom>-20</bottom>
-                                    <left>20</left>
-                                    <right>20</right>
-                                    <height>1</height>
+                                    <bottom>-40</bottom>
+                                    <left>40</left>
+                                    <right>40</right>
+                                    <height>2</height>
                                     <texture colordiffuse="$VAR[Color_DialogBorder]">common/white.png</texture>
                                 </control>
 
@@ -72,20 +72,20 @@
                                     <param name="control">label</param>
                                     <width>100%</width>
                                     <align>center</align>
-                                    <height>40</height>
+                                    <height>80</height>
                                     <font>font_midi</font>
                                     <textcolor>dialog_fg_90</textcolor>
-                                    <centertop>-20</centertop>
+                                    <centertop>-40</centertop>
                                 </include>
                                 <include content="Object_Control" description="Text Choices (Chinese)">
                                     <param name="id">314</param>
                                     <param name="control">label</param>
                                     <width>100%</width>
                                     <align>center</align>
-                                    <height>80</height>
+                                    <height>160</height>
                                     <font>font_midi</font>
                                     <textcolor>dialog_fg_90</textcolor>
-                                    <centerbottom>-20</centerbottom>
+                                    <centerbottom>-40</centerbottom>
                                 </include>
                             </control>
 
@@ -131,16 +131,16 @@
                     <control type="group">
                         <include>Size_Grouplist_Pad</include>
                         <control type="image">
-                            <top>100</top>
-                            <height>1</height>
+                            <top>200</top>
+                            <height>2</height>
                             <texture colordiffuse="$VAR[Color_DialogBorder]">common/white.png</texture>
                         </control>
                         <include content="List_DialogSelect">
                             <param name="id">3</param>
                             <param name="textcolor">dialog_fg</param>
                             <param name="control">list</param>
-                            <param name="item_w">280</param>
-                            <param name="itemlayout_w">280</param>
+                            <param name="item_w">560</param>
+                            <param name="itemlayout_w">560</param>
                             <param name="itemlayout_include">Layout_DialogSimple</param>
                             <param name="orientation">vertical</param>
                             <content>plugin://plugin.program.autocompletion?info=autocomplete&amp;&amp;id=$INFO[Control.GetLabel(312).index(1)]</content>
@@ -148,7 +148,7 @@
                             <visible>!Control.IsViible(314)</visible>
                             <onup>9000</onup>
                             <onleft>8000</onleft>
-                            <top>120</top>
+                            <top>240</top>
                         </include>
                     </control>
                 </control>
@@ -174,7 +174,7 @@
         <control type="grouplist" id="$PARAM[id]">
             <orientation>horizontal</orientation>
             <itemgap>keyboard_pad</itemgap>
-            <height>80</height>
+            <height>160</height>
             <onright condition="!Integer.IsEqual(Container(3).NumItems,0)">3</onright>
             <onright condition="Integer.IsEqual(Container(3).NumItems,0)">9000</onright>
             <nested />
@@ -183,7 +183,7 @@
 
     <include name="DialogKeyboard_Row_Group">
         <control type="group">
-            <height>80</height>
+            <height>160</height>
             <nested />
         </control>
     </include>
@@ -518,12 +518,12 @@
             <include>Texture_KeyboardButton</include>
             <font>font_main_iconic</font>
             <label>&#xf01b;</label>
-            <radiowidth>16</radiowidth>
-            <radioheight>16</radioheight>
-            <radioposx>32</radioposx>
-            <radioposy>52</radioposy>
+            <radiowidth>32</radiowidth>
+            <radioheight>32</radioheight>
+            <radioposx>64</radioposx>
+            <radioposy>104</radioposy>
             <aligny>top</aligny>
-            <textoffsety>16</textoffsety>
+            <textoffsety>32</textoffsety>
             <onup>162</onup>
         </include>
         <include content="Object_Keyboard_Button" description="Caps">
@@ -532,12 +532,12 @@
             <include>Texture_KeyboardButton</include>
             <font>font_main_iconic</font>
             <label>&#xf13e;</label>
-            <radiowidth>16</radiowidth>
-            <radioheight>16</radioheight>
-            <radioposx>32</radioposx>
-            <radioposy>52</radioposy>
+            <radiowidth>32</radiowidth>
+            <radioheight>32</radioheight>
+            <radioposx>64</radioposx>
+            <radioposy>104</radioposy>
             <aligny>top</aligny>
-            <textoffsety>16</textoffsety>
+            <textoffsety>32</textoffsety>
             <onup>163</onup>
         </include>
         <include content="Object_Keyboard_Button" description="Symbols">
@@ -546,12 +546,12 @@
             <include>Texture_KeyboardButton</include>
             <font>font_main_iconic</font>
             <label>&#xf1ab;</label>
-            <radiowidth>16</radiowidth>
-            <radioheight>16</radioheight>
-            <radioposx>32</radioposx>
-            <radioposy>52</radioposy>
+            <radiowidth>32</radiowidth>
+            <radioheight>32</radioheight>
+            <radioposx>64</radioposx>
+            <radioposy>104</radioposy>
             <aligny>top</aligny>
-            <textoffsety>20</textoffsety>
+            <textoffsety>40</textoffsety>
             <onup>164</onup>
         </include>
 

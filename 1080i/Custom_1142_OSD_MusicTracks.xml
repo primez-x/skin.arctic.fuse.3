@@ -10,20 +10,20 @@
 
             <control type="group">
                 <right>0</right>
-                <width>612</width>
+                <width>1224</width>
                 <include content="View_Line">
                     <param name="label">$LOCALIZE[132]</param>
-                    <param name="top">10</param>
+                    <param name="top">20</param>
                     <param name="left">0</param>
                     <param name="right">0</param>
                 </include>
 
                 <include content="List_Square_Row">
                     <param name="id">9801</param>
-                    <param name="item_w">185</param>
-                    <param name="item_h">185</param>
-                    <param name="itemlayout_w">225</param>
-                    <param name="itemlayout_h">225</param>
+                    <param name="item_w">370</param>
+                    <param name="item_h">370</param>
+                    <param name="itemlayout_w">450</param>
+                    <param name="itemlayout_h">450</param>
                     <param name="use_movement">false</param>
                     <param name="variation">true</param>
                     <param name="offset_x">0</param>
@@ -45,18 +45,18 @@
                     <onup>Close</onup>
                     <ondown>SetFocus(9802,0)</ondown>
                     <top>view_bar</top>
-                    <height>225</height>
+                    <height>450</height>
                     <movement>7</movement>
                     <preloaditems>0</preloaditems>
                     <focusposition>0</focusposition>
                 </include>
             </control>
             <control type="group">
-                <right>692</right>
+                <right>1384</right>
                 <include content="List_DialogSelect">
                     <param name="id">9802</param>
                     <param name="textcolor">main_fg</param>
-                    <param name="item_height">85</param>
+                    <param name="item_height">170</param>
                     <param name="itemlayout_include">Layout_MediaList</param>
                     <param name="control">fixedlist</param>
                     <content>$VAR[Path_MusicOSD_TrackList]</content>
@@ -67,8 +67,8 @@
                     <onright>9801</onright>
                     <onup>Close</onup>
                     <ondown>Close</ondown>
-                    <left>-20</left>
-                    <right>-60</right>
+                    <left>-40</left>
+                    <right>-120</right>
                     <top>0</top>
                     <bottom>0</bottom>
                     <focusposition>1</focusposition>
@@ -80,8 +80,8 @@
 
         <!-- Playing Icon and Details -->
         <control type="group">
-            <height>60</height>
-            <centerbottom>110</centerbottom>
+            <height>120</height>
+            <centerbottom>220</centerbottom>
             <!-- Cast Icon -->
             <include content="OSD_Info_Tray">
                 <param name="icon">$INFO[Container(9801).ListItem.Icon]</param>

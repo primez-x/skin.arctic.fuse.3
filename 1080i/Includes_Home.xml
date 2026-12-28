@@ -184,11 +184,11 @@
 
     <include name="Home_ControlList">
         <control type="list" id="399">
-            <top>-2000</top>
-            <height>10</height>
+            <top>-4000</top>
+            <height>20</height>
             <orientation>horizontal</orientation>
-            <itemlayout width="1" />
-            <focusedlayout width="1" />
+            <itemlayout width="2" />
+            <focusedlayout width="2" />
             <content>
                 <include content="Home_ControlList_Items">
                     <param name="mod" />
@@ -252,8 +252,8 @@
         <definition>
             <include>Home_ControlList</include>
             <control type="button" id="300">
-                <top>-1000</top>
-                <height>10</height>
+                <top>-2000</top>
+                <height>20</height>
                 <texturenofocus />
                 <texturefocus />
 
@@ -334,8 +334,8 @@
         <animation effect="fade" end="0" start="100" time="200" tween="cubic" easing="out">Hidden</animation>
     </include>
     <include name="Home_Slide_Animation">
-        <animation effect="slide" start="0,-200" end="0" time="400" tween="cubic" easing="out" reversible="false" condition="$EXP[Exp_Hubs_SlideInfo]">Conditional</animation>
-        <animation effect="slide" end="0,-200" start="0" delay="100" time="400" tween="cubic" easing="out" reversible="false" condition="!$EXP[Exp_Hubs_SlideInfo]">Conditional</animation>
+        <animation effect="slide" start="0,-400" end="0" time="400" tween="cubic" easing="out" reversible="false" condition="$EXP[Exp_Hubs_SlideInfo]">Conditional</animation>
+        <animation effect="slide" end="0,-400" start="0" delay="100" time="400" tween="cubic" easing="out" reversible="false" condition="!$EXP[Exp_Hubs_SlideInfo]">Conditional</animation>
     </include>
     <include name="Home_Info_Animation">
         <animation effect="fade" start="0" end="100" time="400" delay="200" tween="cubic" easing="in">Visible</animation>
@@ -343,8 +343,8 @@
     </include>
 
     <include name="Home_Reposition">
-        <animation effect="slide" start="0" end="0,-70" condition="Skin.HasSetting(HomeSwitcher.DisableHeader)">Conditional</animation>
-        <animation effect="slide" start="0" end="-90" condition="Skin.HasSetting(HomeSwitcher.DisableSearch)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,-140" condition="Skin.HasSetting(HomeSwitcher.DisableHeader)">Conditional</animation>
+        <animation effect="slide" start="0" end="-180" condition="Skin.HasSetting(HomeSwitcher.DisableSearch)">Conditional</animation>
     </include>
 
 
@@ -381,8 +381,8 @@
                 <include>Home_Reposition</include>
                 <control type="group">
                     <visible>!Skin.HasSetting(HomeSwitcher.DisableSearch)</visible>
-                    <left>-20</left>
-                    <width>80</width>
+                    <left>-40</left>
+                    <width>160</width>
                     <include>Home_Discover_Button</include>
                 </control>
                 <include content="Home_Submenu_Counter"><param name="window">home</param><param name="id">00</param></include>
@@ -392,18 +392,18 @@
                 <include content="Home_Submenu_Counter"><param name="window">1110</param><param name="id">10</param></include>
                 <control type="grouplist">
                     <!-- Room for the name of the selected Discover button -->
-                    <animation effect="slide" start="0" end="140" time="300" tween="cubic" easing="out" condition="Window.IsVisible(1104) + !Skin.HasSetting(HomeSwitcher.EnableIcons)">Conditional</animation>
-                    <top>-100</top>
+                    <animation effect="slide" start="0" end="280" time="300" tween="cubic" easing="out" condition="Window.IsVisible(1104) + !Skin.HasSetting(HomeSwitcher.EnableIcons)">Conditional</animation>
+                    <top>-200</top>
                     <include content="Object_Left" condition="Skin.HasSetting(HomeSwitcher.EnableIcons)">
-                        <param name="left">-10</param>
+                        <param name="left">-20</param>
                     </include>
-                    <left>-20</left>
+                    <left>-40</left>
                     <orientation>horizontal</orientation>
                     <!-- Text tabs abut so their glass segments join -->
                     <include content="Object_ItemGap" condition="!Skin.HasSetting(HomeSwitcher.EnableIcons)">
                         <param name="itemgap">0</param>
                     </include>
-                    <height>1080</height>
+                    <height>2160</height>
                     <include content="Home_Object">
                         <param name="window">home</param>
                         <param name="id">00</param>
@@ -446,21 +446,21 @@
         <control type="button">
             <centertop>50%</centertop>
             <height>pill_h</height>
-            <width max="210">auto</width>
+            <width max="420">auto</width>
             <!-- Text plus 92: 68 before the name for the icon, 24 after the name -->
-            <textoffsetx>46</textoffsetx>
+            <textoffsetx>92</textoffsetx>
             <font>font_mini_bold</font>
             <textcolor>00ffffff</textcolor>
             <focusedcolor>00ffffff</focusedcolor>
             <label>$INFO[Skin.String(HomeSwitcher.1104.Name)]</label>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]" border="26">common/pill.png</texturefocus>
-            <texturenofocus colordiffuse="$VAR[ColorHighlight]" border="26">common/pill.png</texturenofocus>
+            <texturefocus colordiffuse="$VAR[ColorHighlight]" border="52">common/pill.png</texturefocus>
+            <texturenofocus colordiffuse="$VAR[ColorHighlight]" border="52">common/pill.png</texturenofocus>
             <visible>Window.IsVisible(1104) + !Skin.HasSetting(HomeSwitcher.EnableIcons)</visible>
         </control>
         <control type="label">
-            <left>68</left>
-            <width>118</width>
-            <height>80</height>
+            <left>136</left>
+            <width>236</width>
+            <height>160</height>
             <aligny>center</aligny>
             <font>font_mini_bold</font>
             <textcolor>$VAR[ColorSelected]</textcolor>
@@ -499,18 +499,18 @@
         <control type="group">
             <animation type="Conditional" reversible="false" condition="!String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible))">
                 <effect type="fade" start="0" end="100" time="400" delay="200" tween="cubic" easing="out" />
-                <effect type="slide" tween="cubic" start="0" end="100" time="400" />
+                <effect type="slide" tween="cubic" start="0" end="200" time="400" />
             </animation>
             <animation type="Conditional" reversible="false" condition="String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible))">
                 <effect type="fade" end="0" start="100" time="200" tween="cubic" easing="out" />
-                <effect type="slide" tween="cubic" start="100" end="0" time="400" />
+                <effect type="slide" tween="cubic" start="200" end="0" time="400" />
             </animation>
             <control type="group">
                 <control type="grouplist">
                     <orientation>vertical</orientation>
                     <centerleft>0</centerleft>
-                    <width>80</width>
-                    <itemgap>20</itemgap>
+                    <width>160</width>
+                    <itemgap>40</itemgap>
                     <align>center</align>
                     <include content="Home_Object_VertIcon" condition="!Skin.HasSetting(HomeSwitcher.DisableSearch)">
                         <param name="icon">$VAR[Home_Icon_1104]</param>
@@ -559,8 +559,8 @@
         <definition>
             <control type="group">
                 <visible>$PARAM[visible]</visible>
-                <height>80</height>
-                <width>80</width>
+                <height>160</height>
+                <width>160</width>
                 <control type="group">
                     <visible>Window.IsVisible($PARAM[window])</visible>
                     <control type="image">
@@ -591,15 +591,15 @@
     <include name="Home_Switcher_Right_Buttons">
         <control type="grouplist">
             <include content="Object_Right" condition="Skin.HasSetting(HomeSwitcher.DisableSearch)">
-                <param name="right">-40</param>
+                <param name="right">-80</param>
             </include>
-            <right>-30</right>
+            <right>-60</right>
             <align>right</align>
-            <height>80</height>
-            <width>400</width>
+            <height>160</height>
+            <width>800</width>
             <centertop>50%</centertop>
             <orientation>horizontal</orientation>
-            <itemgap>20</itemgap>
+            <itemgap>40</itemgap>
             <include content="Home_Settings_Button" condition="!String.IsEmpty(Skin.String(HomeSwitcher.1106.Toggle))">
                 <param name="icon">$VAR[Home_Switcher_Right_Buttons_Calendar]</param>
                 <param name="window">1106</param>
@@ -630,8 +630,8 @@
         <param name="visible">true</param>
         <definition>
             <control type="group">
-                <width>80</width>
-                <height>80</height>
+                <width>160</width>
+                <height>160</height>
                 <visible>$PARAM[visible]</visible>
                 <include content="Home_Grouplist_Icon">
                     <param name="id">$PARAM[id]</param>
@@ -644,16 +644,16 @@
 
     <include name="Home_Submenu_Panel_VertReposition">
         <!-- Centre the panel: (880 - 100 - 64 x rows - 60) / 2 -->
-        <animation effect="slide" start="0" end="0,40" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,10)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,72" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,9)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,104" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,8)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,136" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,7)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,168" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,6)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,200" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,5)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,232" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,4)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,264" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,3)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,296" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,2)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,328" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,1)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,80" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,10)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,144" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,9)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,208" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,8)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,272" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,7)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,336" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,6)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,400" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,5)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,464" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,4)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,528" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,3)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,592" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,2)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,656" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,1)">Conditional</animation>
     </include>
 
     <include name="Home_Submenu_Panel">
@@ -664,15 +664,15 @@
                     <param name="id">$PARAM[id]</param>
                 </include>
 
-                <top>100</top>
-                <width>560</width>
-                <height>880</height>
+                <top>200</top>
+                <width>1120</width>
+                <height>1760</height>
                 <control type="group">
                     <visible>Window.IsVisible($PARAM[window])</visible>
                     <include>Animation_SlideIn_Dialog</include>
                     <!-- The panel starts below the glass tab bar, clear of the other tab names -->
                     <control type="group">
-                        <top>40</top>
+                        <top>80</top>
                         <!-- The panel ends 60 below the last menu_row_h row: 100 + rows x 64 + 60 of its 880 -->
                         <control type="group">
                             <include>Part_Background_Panel</include>
@@ -681,58 +681,58 @@
                         <control type="group">
                             <include>Part_Background_Panel</include>
                             <visible>Integer.IsEqual(Container(80$PARAM[id]).NumItems,10)</visible>
-                            <bottom>80</bottom>
+                            <bottom>160</bottom>
                         </control>
                         <control type="group">
                             <include>Part_Background_Panel</include>
                             <visible>Integer.IsEqual(Container(80$PARAM[id]).NumItems,9)</visible>
-                            <bottom>144</bottom>
+                            <bottom>288</bottom>
                         </control>
                         <control type="group">
                             <include>Part_Background_Panel</include>
                             <visible>Integer.IsEqual(Container(80$PARAM[id]).NumItems,8)</visible>
-                            <bottom>208</bottom>
+                            <bottom>416</bottom>
                         </control>
                         <control type="group">
                             <include>Part_Background_Panel</include>
                             <visible>Integer.IsEqual(Container(80$PARAM[id]).NumItems,7)</visible>
-                            <bottom>272</bottom>
+                            <bottom>544</bottom>
                         </control>
                         <control type="group">
                             <include>Part_Background_Panel</include>
                             <visible>Integer.IsEqual(Container(80$PARAM[id]).NumItems,6)</visible>
-                            <bottom>336</bottom>
+                            <bottom>672</bottom>
                         </control>
                         <control type="group">
                             <include>Part_Background_Panel</include>
                             <visible>Integer.IsEqual(Container(80$PARAM[id]).NumItems,5)</visible>
-                            <bottom>400</bottom>
+                            <bottom>800</bottom>
                         </control>
                         <control type="group">
                             <include>Part_Background_Panel</include>
                             <visible>Integer.IsEqual(Container(80$PARAM[id]).NumItems,4)</visible>
-                            <bottom>464</bottom>
+                            <bottom>928</bottom>
                         </control>
                         <control type="group">
                             <include>Part_Background_Panel</include>
                             <visible>Integer.IsEqual(Container(80$PARAM[id]).NumItems,3)</visible>
-                            <bottom>528</bottom>
+                            <bottom>1056</bottom>
                         </control>
                         <control type="group">
                             <include>Part_Background_Panel</include>
                             <visible>Integer.IsEqual(Container(80$PARAM[id]).NumItems,2)</visible>
-                            <bottom>592</bottom>
+                            <bottom>1184</bottom>
                         </control>
                         <control type="group">
                             <include>Part_Background_Panel</include>
                             <visible>Integer.IsEqual(Container(80$PARAM[id]).NumItems,1)</visible>
-                            <bottom>656</bottom>
+                            <bottom>1312</bottom>
                         </control>
                         <include content="Part_Scrollbar">
                             <param name="id">61$PARAM[id]</param>
-                            <centerright>40</centerright>
-                            <top>60</top>
-                            <bottom>60</bottom>
+                            <centerright>80</centerright>
+                            <top>120</top>
+                            <bottom>120</bottom>
                             <onleft>80$PARAM[id]</onleft>
                             <onright>PreviousMenu</onright>
                         </include>
@@ -740,10 +740,10 @@
                     <include content="List_DialogSelect">
                         <param name="id">80$PARAM[id]</param>
                         <param name="itemlayout_include">Layout_MenuList</param>
-                        <top>100</top>
-                        <bottom>60</bottom>
-                        <left>60</left>
-                        <right>60</right>
+                        <top>200</top>
+                        <bottom>120</bottom>
+                        <left>120</left>
+                        <right>120</right>
                         <oninfo>PreviousMenu</oninfo>
                         <onup condition="!Skin.HasSetting(HomeSwitcher.Vertical)">PreviousMenu</onup>
                         <ondown condition="!Skin.HasSetting(HomeSwitcher.Vertical)">noop</ondown>
@@ -770,15 +770,15 @@
         <param name="use_icons">Skin.HasSetting(HomeSwitcher.EnableIcons)</param>
         <definition>
             <control type="group">
-                <top>100</top>
-                <width>560</width>
-                <height>80</height>
+                <top>200</top>
+                <width>1120</width>
+                <height>160</height>
                 <control type="group">
                     <left>view_pad</left>
                     <control type="grouplist">
-                        <left>24</left>
+                        <left>48</left>
                         <orientation>horizontal</orientation>
-                        <itemgap>8</itemgap>
+                        <itemgap>16</itemgap>
                         <usecontrolcoords>true</usecontrolcoords>
                         <visible>![$PARAM[use_icons]]</visible>
                         <include content="Home_Tab_Label">
@@ -788,8 +788,8 @@
                         </include>
                     </control>
                     <control type="group">
-                        <left>10</left>
-                        <width>80</width>
+                        <left>20</left>
+                        <width>160</width>
                         <visible>$PARAM[use_icons]</visible>
                         <control type="image">
                             <include>Home_Grouplist_Icon_Definition</include>
@@ -812,11 +812,11 @@
     <include name="Home_Submenu_Counter">
         <definition>
             <control type="list" id="87$PARAM[id]">
-                <left>-4000</left>
-                <width>1</width>
-                <height>1</height>
-                <itemlayout width="1" height="1" />
-                <focusedlayout width="1" height="1" />
+                <left>-8000</left>
+                <width>2</width>
+                <height>2</height>
+                <itemlayout width="2" height="2" />
+                <focusedlayout width="2" height="2" />
                 <content>
                     <include>skinvariables-$PARAM[window]submenu-staticitems</include>
                 </content>
@@ -835,10 +835,10 @@
             </control>
             <!-- The chevron glyph fills under half of its icon, so a 32 box with -8 left draws a 15px chevron 8px after the label -->
             <control type="image">
-                <left>-8</left>
-                <top>24</top>
-                <width>32</width>
-                <height>32</height>
+                <left>-16</left>
+                <top>48</top>
+                <width>64</width>
+                <height>64</height>
                 <aspectratio>keep</aspectratio>
                 <texture colordiffuse="$PARAM[color]">resource://resource.images.arctic.fuse.3/extras/icons/chevron-down.png</texture>
                 <visible>$PARAM[submenu]</visible>
@@ -873,10 +873,10 @@
         <param name="use_icons">Skin.HasSetting(HomeSwitcher.EnableIcons)</param>
         <definition>
             <control type="group">
-                <left>-480</left>
-                <width>480</width>
-                <top>100</top>
-                <height>80</height>
+                <left>-960</left>
+                <width>960</width>
+                <top>200</top>
+                <height>160</height>
                 <!-- Glass segment, with rounded ends on the first and the last shown tab -->
                 <control type="group">
                     <visible>![$PARAM[use_icons]]</visible>
@@ -917,9 +917,9 @@
                         <param name="pill">true</param>
                     </include>
                     <control type="grouplist">
-                        <left>24</left>
+                        <left>48</left>
                         <orientation>horizontal</orientation>
-                        <itemgap>8</itemgap>
+                        <itemgap>16</itemgap>
                         <usecontrolcoords>true</usecontrolcoords>
                         <include content="Home_Tab_Label">
                             <param name="window">$PARAM[window]</param>
@@ -931,8 +931,8 @@
                 <control type="group">
                     <visible>Window.IsVisible($PARAM[window])</visible>
                     <control type="group">
-                        <left>10</left>
-                        <width>80</width>
+                        <left>20</left>
+                        <width>160</width>
                         <visible>$PARAM[use_icons]</visible>
                         <control type="image">
                             <centerleft>50%</centerleft>
@@ -959,21 +959,21 @@
                 <param name="submenu">$PARAM[submenu]</param>
                 <param name="texture">$PARAM[texture]</param>
                 <param name="left">0</param>
-                <param name="height">64</param>
-                <param name="offset">24</param>
-                <param name="offset_submenu">36</param>
-                <param name="border">32,0,32,0</param>
+                <param name="height">128</param>
+                <param name="offset">48</param>
+                <param name="offset_submenu">72</param>
+                <param name="border">64,0,64,0</param>
                 <param name="colordiffuse">main_fg_12</param>
             </include>
             <include content="Home_Tab_Button" condition="$PARAM[pill]">
                 <param name="window">$PARAM[window]</param>
                 <param name="submenu">$PARAM[submenu]</param>
                 <param name="texture">$PARAM[texture]</param>
-                <param name="left">6</param>
-                <param name="height">52</param>
-                <param name="offset">18</param>
-                <param name="offset_submenu">30</param>
-                <param name="border">26</param>
+                <param name="left">12</param>
+                <param name="height">104</param>
+                <param name="offset">36</param>
+                <param name="offset_submenu">60</param>
+                <param name="border">52</param>
                 <param name="colordiffuse">$VAR[ColorHighlight]</param>
             </include>
         </definition>
@@ -1034,18 +1034,18 @@
             <control type="group">
                 <include>Home_Group_Definition</include>
                 <control type="grouplist">
-                    <top>-100</top>
+                    <top>-200</top>
                     <include>Home_Reposition</include>
                     <include content="Object_Left" condition="Skin.HasSetting(HomeSwitcher.EnableIcons)">
-                        <param name="left">-10</param>
+                        <param name="left">-20</param>
                     </include>
-                    <left>-20</left>
+                    <left>-40</left>
                     <orientation>horizontal</orientation>
                     <!-- Text tabs abut so their glass segments join -->
                     <include content="Object_ItemGap" condition="!Skin.HasSetting(HomeSwitcher.EnableIcons)">
                         <param name="itemgap">0</param>
                     </include>
-                    <height>1080</height>
+                    <height>2160</height>
                     <include content="Home_Submenu_Panel">
                         <param name="window">home</param>
                         <param name="id">00</param>
@@ -1079,8 +1079,8 @@
             <include content="Home_Submenu_Start"><param name="id">03</param></include>
             <include content="Home_Submenu_Start"><param name="id">10</param></include>
             <control type="group">
-                <top>-20</top>
-                <left>120</left>
+                <top>-40</top>
+                <left>240</left>
                 <include content="Home_Submenu_Panel">
                     <param name="window">home</param>
                     <param name="id">00</param>
@@ -1108,16 +1108,16 @@
     <include name="Home_Group_Definition">
         <left>view_pad</left>
         <right>view_pad</right>
-        <centertop>170</centertop>
-        <height>80</height>
+        <centertop>340</centertop>
+        <height>160</height>
     </include>
 
 
     <include name="Home_Grouplist_Icon">
         <definition>
             <control type="group">
-                <width>80</width>
-                <height>80</height>
+                <width>160</width>
+                <height>160</height>
                 <centertop>50%</centertop>
                 <control type="button" id="$PARAM[id]">
                     <onclick>ReplaceWindow($PARAM[window])</onclick>
@@ -1156,31 +1156,31 @@
         <param name="use_icons">Skin.HasSetting(HomeSwitcher.EnableIcons)</param>
         <definition>
             <control type="button">
-                <left>-560</left>
+                <left>-1120</left>
                 <font>font_mini_bold</font>
                 <textcolor>00ffffff</textcolor>
                 <focusedcolor>00ffffff</focusedcolor>
                 <label>$PARAM[name]</label>
-                <height>80</height>
+                <height>160</height>
                 <include content="Object_Width" condition="$PARAM[use_icons]">
-                    <param name="width">100</param>
+                    <param name="width">200</param>
                 </include>
                 <width>auto</width>
-                <textoffsetx>24</textoffsetx>
+                <textoffsetx>48</textoffsetx>
                 <centertop>50%</centertop>
                 <texturenofocus />
                 <texturefocus />
                 <visible>$PARAM[use_icons] | !$PARAM[submenu]</visible>
             </control>
             <control type="button">
-                <left>-560</left>
+                <left>-1120</left>
                 <font>font_mini_bold</font>
                 <textcolor>00ffffff</textcolor>
                 <focusedcolor>00ffffff</focusedcolor>
                 <label>$PARAM[name]</label>
-                <height>80</height>
+                <height>160</height>
                 <width>auto</width>
-                <textoffsetx>36</textoffsetx>
+                <textoffsetx>72</textoffsetx>
                 <centertop>50%</centertop>
                 <texturenofocus />
                 <texturefocus />
@@ -1193,8 +1193,8 @@
     <include name="Home_Grouplist_Icon_Definition">
         <centerleft>50%</centerleft>
         <centertop>50%</centertop>
-        <width>40</width>
-        <height>40</height>
+        <width>80</width>
+        <height>80</height>
         <bordersize>icon_home_bordersize</bordersize>
     </include>
 </includes>

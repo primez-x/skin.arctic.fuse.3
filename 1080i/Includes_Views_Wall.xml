@@ -161,7 +161,7 @@
             <param name="hide_labels">Skin.HasSetting(View.HideWidgetLabels)</param>
             <param name="labels_align">$PARAM[labels_align]</param>
             <preloaditems>0</preloaditems>
-            <top>290</top>
+            <top>580</top>
             <bottom>-view_bar</bottom>
             <onright>611</onright>
             <onleft>ActivateWindow(1171)</onleft>
@@ -186,21 +186,21 @@
             <left>view_pad</left>
             <top>view_pad</top>
             <width>view_poster_wall_details_w</width>
-            <height>920</height>
+            <height>1840</height>
 
             <!-- Composed from the canonical Info_* blocks (same components as Info_Panel /
                  View_Row_Info), re-laid-out for the narrow side panel. The vertical grouplist
                  mirrors Info_Panel exactly so spacing/typography stay consistent skin-wide.
                  Height budget (920): title 140 + quality 56 + meta 56 + genre 56 + plot 440 = 748. -->
             <control type="grouplist">
-                <top>-20</top>
-                <left>-40</left>
+                <top>-40</top>
+                <left>-80</left>
                 <hitrect x="0" y="0" w="0" h="0" />
                 <orientation>vertical</orientation>
                 <itemgap>0</itemgap>
 
                 <control type="group" description="Avoid grouplist chop with spacer">
-                    <height>20</height>
+                    <height>40</height>
                 </control>
 
                 <!-- Title: text only (TVShowTitle -> Artist -> Title -> Label), no clearlogo,
@@ -217,7 +217,7 @@
                     <param name="colordiffuse">main_fg</param>
                     <param name="listitem">ListItem</param>
                     <param name="show_meta">false</param>
-                    <param name="height">56</param>
+                    <param name="height">112</param>
                 </include>
 
                 <!-- Row 2: meta labels (Premiered / MPAA / Duration / ...).
@@ -228,26 +228,26 @@
                     <param name="listitem">ListItem</param>
                     <param name="show_quality">false</param>
                     <param name="leading_divider">false</param>
-                    <param name="height">56</param>
-                    <param name="top">-16</param>
+                    <param name="height">112</param>
+                    <param name="top">-32</param>
                 </include>
 
                 <!-- Row 3: genre, a bare Info_Line_Label in the Info_Line horizontal-grouplist
                      idiom (font_main, _70). A static label (no fadelabel), capped at the panel
                      width, so a long genre list never scrolls and keeps the GPU redrawing. -->
                 <control type="group">
-                    <left>40</left>
+                    <left>80</left>
                     <width>view_poster_wall_details_w</width>
-                    <height>56</height>
+                    <height>112</height>
                     <visible>!String.IsEmpty(ListItem.Genre)</visible>
                     <control type="grouplist">
                         <hitrect x="0" y="0" w="0" h="0" />
                         <orientation>horizontal</orientation>
-                        <itemgap>10</itemgap>
-                        <left>-20</left>
+                        <itemgap>20</itemgap>
+                        <left>-40</left>
                         <control type="group" description="Avoid grouplist chop with spacer">
-                            <left>-10</left>
-                            <width>20</width>
+                            <left>-20</left>
+                            <width>40</width>
                         </control>
                         <include content="Info_Line_Label">
                             <param name="colordiffuse">main_fg</param>
@@ -265,8 +265,8 @@
                     <param name="colordiffuse">main_fg</param>
                     <param name="listitem">ListItem</param>
                     <param name="width">view_poster_wall_details_w</param>
-                    <param name="height">440</param>
-                    <param name="plotline_height">400</param>
+                    <param name="height">880</param>
+                    <param name="plotline_height">800</param>
                     <param name="use_textbox">true</param>
                 </include>
             </control>

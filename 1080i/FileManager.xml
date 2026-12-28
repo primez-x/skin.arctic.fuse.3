@@ -15,7 +15,7 @@
                         <include content="Settings_Category_List">
                             <param name="id">3</param>
                             <onright>5</onright>
-                            <right>40</right>
+                            <right>80</right>
                             <content>
                                 <item id="1">
                                     <label>$LOCALIZE[744]</label>
@@ -49,18 +49,18 @@
                                     <onleft>3</onleft>
                                     <!-- <right>0</right> -->
                                     <include content="Dimension_Padding">
-                                        <param name="pad">20</param>
+                                        <param name="pad">40</param>
                                     </include>
                                 </include>
 
                                 <control type="group">
                                     <centerright>0</centerright>
-                                    <bottom>20</bottom>
-                                    <top>20</top>
+                                    <bottom>40</bottom>
+                                    <top>40</top>
                                     <width>scrollbar_w</width>
 
                                     <control type="image">
-                                        <width>1</width>
+                                        <width>2</width>
                                         <centerleft>50%</centerleft>
                                         <texture colordiffuse="main_fg_12">common/white.png</texture>
                                     </control>
@@ -69,7 +69,7 @@
                                         <orientation>vertical</orientation>
                                         <showonepage>false</showonepage>
                                         <texturesliderbackground />
-                                        <texturesliderbar colordiffuse="main_logo" border="4">scrollbar/scrollv_line.png</texturesliderbar>
+                                        <texturesliderbar colordiffuse="main_logo" border="8">scrollbar/scrollv_line.png</texturesliderbar>
                                         <include>Texture_Scrollbar_V</include>
                                         <onleft>20</onleft>
                                         <onright>21</onright>
@@ -77,22 +77,22 @@
                                 </control>
 
                                 <control type="group">
-                                    <left>40</left>
-                                    <right>40</right>
+                                    <left>80</left>
+                                    <right>80</right>
                                     <control type="label" id="101">
                                         <font>font_hint_bold</font>
                                         <wrapmultiline>false</wrapmultiline>
                                         <haspath>true</haspath>
-                                        <height>10</height>
-                                        <centertop>-20</centertop>
+                                        <height>20</height>
+                                        <centertop>-40</centertop>
                                     </control>
 
                                     <control type="label" id="12">
                                         <font>font_hint_bold</font>
                                         <wrapmultiline>false</wrapmultiline>
                                         <haspath>true</haspath>
-                                        <height>10</height>
-                                        <centerbottom>-20</centerbottom>
+                                        <height>20</height>
+                                        <centerbottom>-40</centerbottom>
                                         <align>right</align>
                                     </control>
                                 </control>
@@ -113,18 +113,18 @@
                                     <onright>61</onright>
                                     <!-- <left>0</left> -->
                                     <include content="Dimension_Padding">
-                                        <param name="pad">20</param>
+                                        <param name="pad">40</param>
                                     </include>
                                 </include>
                                 <control type="group">
                                     <centerright>0</centerright>
-                                    <bottom>20</bottom>
-                                    <top>20</top>
+                                    <bottom>40</bottom>
+                                    <top>40</top>
                                     <width>scrollbar_w</width>
                                     <control type="scrollbar" id="61">
                                         <orientation>vertical</orientation>
                                         <texturesliderbackground />
-                                        <texturesliderbar colordiffuse="main_logo" border="4">scrollbar/scrollv_line.png</texturesliderbar>
+                                        <texturesliderbar colordiffuse="main_logo" border="8">scrollbar/scrollv_line.png</texturesliderbar>
                                         <include>Texture_Scrollbar_V</include>
                                         <showonepage>false</showonepage>
                                         <onleft>21</onleft>
@@ -133,22 +133,22 @@
 
 
                                 <control type="group">
-                                    <left>40</left>
-                                    <right>40</right>
+                                    <left>80</left>
+                                    <right>80</right>
                                     <control type="label" id="102">
                                         <font>font_hint_bold</font>
                                         <wrapmultiline>false</wrapmultiline>
                                         <haspath>true</haspath>
-                                        <height>10</height>
-                                        <centertop>-20</centertop>
+                                        <height>20</height>
+                                        <centertop>-40</centertop>
                                     </control>
 
                                     <control type="label" id="13">
                                         <font>font_hint_bold</font>
                                         <wrapmultiline>false</wrapmultiline>
                                         <haspath>true</haspath>
-                                        <height>10</height>
-                                        <centerbottom>-20</centerbottom>
+                                        <height>20</height>
+                                        <centerbottom>-40</centerbottom>
                                         <align>right</align>
                                     </control>
                                 </control>
@@ -172,7 +172,7 @@
                                     <onleft>3</onleft>
                                     <onright>8001</onright>
                                     <include content="Dimension_Padding">
-                                        <param name="pad">20</param>
+                                        <param name="pad">40</param>
                                     </include>
 
                                     <content>
@@ -213,14 +213,14 @@
                                 </include>
 
                                 <control type="group">
-                                    <height>40</height>
-                                    <centerbottom>-60</centerbottom>
-                                    <left>40</left>
-                                    <right>20</right>
+                                    <height>80</height>
+                                    <centerbottom>-120</centerbottom>
+                                    <left>80</left>
+                                    <right>40</right>
 
                                     <control type="label">
                                         <font>font_hint_bold</font>
-                                        <height>10</height>
+                                        <height>20</height>
                                         <textcolor>main_fg_30</textcolor>
                                         <label>$INFO[Container(8000).NumItems,, $LOCALIZE[127]]</label>
                                     </control>
@@ -235,12 +235,12 @@
 
                                 <control type="group">
                                     <centerright>0</centerright>
-                                    <bottom>20</bottom>
-                                    <top>20</top>
+                                    <bottom>40</bottom>
+                                    <top>40</top>
                                     <width>scrollbar_w</width>
 
                                     <control type="image">
-                                        <texture colordiffuse="main_fg_12" border="4">scrollbar/scrollv_line.png</texture>
+                                        <texture colordiffuse="main_fg_12" border="8">scrollbar/scrollv_line.png</texture>
                                     </control>
                                 </control>
                             </control>
@@ -257,7 +257,7 @@
                                     <pagecontrol>62</pagecontrol>
                                     <onright>62</onright>
                                     <include content="Dimension_Padding">
-                                        <param name="pad">20</param>
+                                        <param name="pad">40</param>
                                     </include>
 
                                     <content target="$INFO[Container(8000).ListItem.Property(target)]">$INFO[Container(8000).ListItem.Property(path)]</content>
@@ -265,14 +265,14 @@
 
                                 </include>
                                 <control type="group">
-                                    <centerright>-20</centerright>
-                                    <bottom>20</bottom>
-                                    <top>20</top>
+                                    <centerright>-40</centerright>
+                                    <bottom>40</bottom>
+                                    <top>40</top>
                                     <width>scrollbar_w</width>
                                     <control type="scrollbar" id="62">
                                         <orientation>vertical</orientation>
-                                        <texturesliderbackground colordiffuse="main_fg_12" border="4">scrollbar/scrollv_line.png</texturesliderbackground>
-                                        <texturesliderbar colordiffuse="main_logo" border="4">scrollbar/scrollv.png</texturesliderbar>
+                                        <texturesliderbackground colordiffuse="main_fg_12" border="8">scrollbar/scrollv_line.png</texturesliderbackground>
+                                        <texturesliderbar colordiffuse="main_logo" border="8">scrollbar/scrollv.png</texturesliderbar>
                                         <showonepage>false</showonepage>
                                         <include>Texture_Scrollbar_V</include>
                                         <onleft>8001</onleft>
@@ -280,14 +280,14 @@
                                 </control>
 
                                 <control type="group">
-                                    <height>40</height>
-                                    <centerbottom>-60</centerbottom>
-                                    <left>40</left>
-                                    <right>20</right>
+                                    <height>80</height>
+                                    <centerbottom>-120</centerbottom>
+                                    <left>80</left>
+                                    <right>40</right>
 
                                     <control type="label">
                                         <font>font_hint_bold</font>
-                                        <height>10</height>
+                                        <height>20</height>
                                         <textcolor>main_fg_30</textcolor>
                                         <label>$INFO[Container(8001).NumItems,, $LOCALIZE[127]]</label>
                                     </control>

@@ -48,7 +48,7 @@
                         </include>
                         <include content="List_Dialog" condition="![[Window.IsVisible(gamevideofilter) | Window.IsVisible(gamestretchmode) | Window.IsVisible(gamesaves) | Window.IsVisible(gamevideorotation) | Window.IsVisible(ingamesaves)]]">
                             <param name="id">6</param>
-                            <param name="item_height">128</param>
+                            <param name="item_height">256</param>
                             <param name="itemlayout_include">List_Layout_Dialog_DetailedCheckmark</param>
                             <param name="detailed">true</param>
                             <pagecontrol>62</pagecontrol>
@@ -59,7 +59,7 @@
                         <include content="List_DialogSelect" condition="[Window.IsVisible(gamevideofilter) | Window.IsVisible(gamestretchmode) | Window.IsVisible(gamesaves) | Window.IsVisible(gamevideorotation) | Window.IsVisible(ingamesaves)]">
                             <param name="id">10811</param>
                             <param name="itemlayout_include">Layout_GameFilter</param>
-                            <param name="item_height">128</param>
+                            <param name="item_height">256</param>
                             <param name="textcolor">dialog_fg</param>
                             <pagecontrol>63</pagecontrol>
                             <onright>63</onright>
@@ -180,8 +180,8 @@
                         <control type="group">
                             <left>0</left>
                             <right>0</right>
-                            <top>20</top>
-                            <bottom>20</bottom>
+                            <top>40</top>
+                            <bottom>40</bottom>
                             <!-- <control type="grouplist">
                                 <orientation>horizontal</orientation>
                                 <itemgap>0</itemgap>
@@ -224,13 +224,13 @@
                                 <preloaditems>2</preloaditems>
                                 <!-- <scrolltime>0</scrolltime> -->
 
-                                <itemlayout width="1000" height="580">
+                                <itemlayout width="2000" height="1160">
                                     <include content="Layout_ViewType">
                                         <param name="selected">false</param>
                                     </include>
                                 </itemlayout>
 
-                                <focusedlayout width="1000" height="580">
+                                <focusedlayout width="2000" height="1160">
                                     <include content="Layout_ViewType">
                                         <param name="selected">false</param>
                                     </include>
@@ -243,11 +243,11 @@
                                 <orientation>horizontal</orientation>
                                 <itemgap>0</itemgap>
                                 <control type="group">
-                                    <width>1000</width>
+                                    <width>2000</width>
                                 </control>
                                 <control type="group">
-                                    <width>1000</width>
-                                    <height>580</height>
+                                    <width>2000</width>
+                                    <height>1160</height>
                                     <include content="Layout_ViewType">
                                         <param name="selected">true</param>
                                         <param name="icon">$INFO[Container(3).ListItem.Icon]</param>
@@ -258,19 +258,19 @@
                         </control>
 
                         <control type="group">
-                            <height>105</height>
-                            <bottom>-5</bottom>
-                            <left>40</left>
-                            <right>40</right>
+                            <height>210</height>
+                            <bottom>-10</bottom>
+                            <left>80</left>
+                            <right>80</right>
 
                             <control type="button">
                                 <texturenofocus />
                                 <texturefocus />
-                                <width>400</width>
+                                <width>800</width>
                                 <onclick>Control.Move(3,-1)</onclick>
                             </control>
                             <control type="label">
-                                <left>40</left>
+                                <left>80</left>
                                 <textcolor>dialog_fg_70</textcolor>
                                 <align>left</align>
                                 <font>font_mini</font>
@@ -279,15 +279,15 @@
                             <control type="image">
                                 <centerleft>0</centerleft>
                                 <centertop>50%</centertop>
-                                <width>40</width>
-                                <height>40</height>
-                                <bordersize>-12</bordersize>
+                                <width>80</width>
+                                <height>80</height>
+                                <bordersize>-24</bordersize>
                                 <texture background="true" colordiffuse="dialog_fg_90">resource://resource.images.arctic.fuse.3/extras/icons/circle-arrow-left.png</texture>
                             </control>
 
                             <control type="label">
-                                <left>400</left>
-                                <right>400</right>
+                                <left>800</left>
+                                <right>800</right>
                                 <textcolor>dialog_fg_90</textcolor>
                                 <align>center</align>
                                 <font>font_main_bold</font>
@@ -298,11 +298,11 @@
                                 <texturenofocus />
                                 <texturefocus />
                                 <right>0</right>
-                                <width>400</width>
+                                <width>800</width>
                                 <onclick>Control.Move(3,1)</onclick>
                             </control>
                             <control type="label">
-                                <right>40</right>
+                                <right>80</right>
                                 <textcolor>dialog_fg_70</textcolor>
                                 <align>right</align>
                                 <font>font_mini</font>
@@ -311,9 +311,9 @@
                             <control type="image">
                                 <centerright>0</centerright>
                                 <centertop>50%</centertop>
-                                <width>40</width>
-                                <height>40</height>
-                                <bordersize>-12</bordersize>
+                                <width>80</width>
+                                <height>80</height>
+                                <bordersize>-24</bordersize>
                                 <texture background="true" colordiffuse="dialog_fg_90">resource://resource.images.arctic.fuse.3/extras/icons/circle-arrow-right.png</texture>
                             </control>
                         </control>
@@ -343,7 +343,7 @@
             <control type="group" id="8000">
                 <include>Size_Dialog_Pad</include>
                 <control type="group">
-                    <width>480</width>
+                    <width>960</width>
                     <right>0</right>
                     <include>Part_Panel</include>
                     <control type="group">
@@ -372,21 +372,21 @@
                     </include>
                 </control>
                 <control type="group">
-                    <right>480</right>
+                    <right>960</right>
                     <control type="group">
                         <include>Size_Dialog_Pad</include>
                         <control type="image">
-                            <texture border="20" colordiffuse="black">common/dialog.png</texture>
+                            <texture border="40" colordiffuse="black">common/dialog.png</texture>
                         </control>
                         <control type="image">
                             <aspectratio>scale</aspectratio>
-                            <texture border="4">$INFO[Container(10811).ListItem.Icon]</texture>
-                            <bordertexture colordiffuse="black" border="20">common/dialog.png</bordertexture>
-                            <bordersize>20</bordersize>
+                            <texture border="8">$INFO[Container(10811).ListItem.Icon]</texture>
+                            <bordertexture colordiffuse="black" border="40">common/dialog.png</bordertexture>
+                            <bordersize>40</bordersize>
                         </control>
                         <control type="group">
-                            <left>20</left>
-                            <right>20</right>
+                            <left>40</left>
+                            <right>40</right>
                             <control type="gamewindow">
                                 <videofilter>$INFO[Container(10811).ListItem.Property(game.videofilter)]</videofilter>
                                 <stretchmode>$INFO[Container(10811).ListItem.Property(game.stretchmode)]</stretchmode>
@@ -396,9 +396,9 @@
                         </control>
                         <control type="image">
                             <aspectratio>scale</aspectratio>
-                            <texture border="4">$INFO[Container(10811).ListItem.Art(screenshot)]</texture>
-                            <bordertexture colordiffuse="black" border="20">common/dialog.png</bordertexture>
-                            <bordersize>20</bordersize>
+                            <texture border="8">$INFO[Container(10811).ListItem.Art(screenshot)]</texture>
+                            <bordertexture colordiffuse="black" border="40">common/dialog.png</bordertexture>
+                            <bordersize>40</bordersize>
                         </control>
                     </control>
                 </control>
@@ -458,17 +458,17 @@
                                 <pagecontrol>61</pagecontrol>
                                 <onright>61</onright>
                                 <include>Size_Grouplist_Pad</include>
-                                <itemlayout height="160">
+                                <itemlayout height="320">
                                     <include content="List_Layout_Dialog_VideoVersions">
                                         <param name="selected">false</param>
-                                        <param name="item_h">160</param>
+                                        <param name="item_h">320</param>
                                         <param name="id">$PARAM[listid]</param>
                                     </include>
                                 </itemlayout>
-                                <focusedlayout height="160">
+                                <focusedlayout height="320">
                                     <include content="List_Layout_Dialog_VideoVersions">
                                         <param name="selected">true</param>
-                                        <param name="item_h">160</param>
+                                        <param name="item_h">320</param>
                                         <param name="id">$PARAM[listid]</param>
                                     </include>
                                 </focusedlayout>

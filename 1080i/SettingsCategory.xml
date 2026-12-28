@@ -15,11 +15,11 @@
                         <control type="grouplist" id="3">
                             <onright>5</onright>
                             <!-- pill_h category buttons on the menu_row_h pitch -->
-                            <itemgap>12</itemgap>
+                            <itemgap>24</itemgap>
 
                             <onup>20</onup>
                             <ondown>20</ondown>
-                            <bottom>160</bottom>
+                            <bottom>320</bottom>
                         </control>
                         <include content="Settings_Button">
                             <param name="id">20</param>
@@ -27,7 +27,7 @@
                             <param name="dialog">false</param>
                             <description>Default Setting Button</description>
                             <width>settings_category_w</width>
-                            <bottom>80</bottom>
+                            <bottom>160</bottom>
                             <left>0</left>
                             <onup>3</onup>
                             <onup>SetFocus(-200)</onup>
@@ -48,18 +48,18 @@
                         </include>
 
                         <control type="group">
-                            <height>80</height>
-                            <width>80</width>
-                            <right>50</right>
-                            <bottom>80</bottom>
+                            <height>160</height>
+                            <width>160</width>
+                            <right>100</right>
+                            <bottom>160</bottom>
                             <control type="image">
                                 <texture colordiffuse="main_fg_70">$VAR[Image_Settings_Level]</texture>
-                                <bordersize>10</bordersize>
+                                <bordersize>20</bordersize>
                                 <visible>!Control.HasFocus(20)</visible>
                             </control>
                             <control type="image">
                                 <texture colordiffuse="$VAR[ColorSelected]">$VAR[Image_Settings_Level]</texture>
-                                <bordersize>10</bordersize>
+                                <bordersize>20</bordersize>
                                 <visible>Control.HasFocus(20)</visible>
                             </control>
                         </control>
@@ -72,12 +72,12 @@
 
                     <control type="scrollbar" id="60">
                         <centerright>0</centerright>
-                        <bottom>20</bottom>
-                        <top>20</top>
+                        <bottom>40</bottom>
+                        <top>40</top>
                         <width>scrollbar_w</width>
                         <orientation>vertical</orientation>
                         <texturesliderbackground />
-                        <texturesliderbar colordiffuse="main_logo" border="4">scrollbar/scrollv_line.png</texturesliderbar>
+                        <texturesliderbar colordiffuse="main_logo" border="8">scrollbar/scrollv_line.png</texturesliderbar>
                         <include>Texture_Scrollbar_V</include>
                         <showonepage>false</showonepage>
                         <onleft>5</onleft>
@@ -86,7 +86,7 @@
                     <include content="Settings_Right_Grouplist">
                         <param name="id">5</param>
                         <onleft>3</onleft>
-                        <bottom>100</bottom>
+                        <bottom>200</bottom>
                     </include>
 
                     <include content="Part_InfoText">

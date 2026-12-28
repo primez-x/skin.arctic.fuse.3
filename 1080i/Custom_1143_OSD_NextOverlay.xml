@@ -7,11 +7,11 @@
         <control type="group">
             <include>OSD_HideControls</include>
             <control type="list" id="450">
-                <left>-1920</left>
-                <width>1</width>
-                <height>1</height>
-                <itemlayout width="1" height="1" />
-                <focusedlayout width="1" height="1" />
+                <left>-3840</left>
+                <width>2</width>
+                <height>2</height>
+                <itemlayout width="2" height="2" />
+                <focusedlayout width="2" height="2" />
                 <content target="videos">$VAR[Path_OSD_NextRecommendation]</content>
             </control>
 
@@ -27,46 +27,46 @@
                 <visible>Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength) | Integer.IsLess(Player.TimeRemaining(mins),10)</visible>
                 <animation type="WindowOpen" reversible="true">
                     <effect type="fade" start="0" end="100" time="300" delay="600"/>
-                    <effect type="slide" start="0,-48" end="0" center="auto" tween="back" easing="out" time="400" delay="600"/>
+                    <effect type="slide" start="0,-96" end="0" center="auto" tween="back" easing="out" time="400" delay="600"/>
                 </animation>
                 <animation type="Visible" reversible="true">
                     <effect type="fade" start="0" end="100" time="300" delay="600"/>
-                    <effect type="slide" start="0,-48" end="0" center="auto" tween="back" easing="out" time="400" delay="600"/>
+                    <effect type="slide" start="0,-96" end="0" center="auto" tween="back" easing="out" time="400" delay="600"/>
                 </animation>
             </include>
 
             <control type="group">
                 <right>view_pad</right>
-                <bottom>230</bottom>
-                <width>450</width>
-                <height>92</height>
+                <bottom>460</bottom>
+                <width>900</width>
+                <height>184</height>
                 <visible>!String.IsEmpty(Window(10000).Property(plugin.video.plexkodiconnect.skip_marker.available))</visible>
                 <visible>!Window.IsActive(DialogPlayerProcessInfo.xml)</visible>
                 <visible>!Window.IsVisible(DialogSlider.xml)</visible>
                 <animation type="WindowOpen" reversible="true">
                     <effect type="fade" start="0" end="100" time="220" delay="120"/>
-                    <effect type="slide" start="0,28" end="0" center="auto" tween="cubic" easing="out" time="260" delay="120"/>
+                    <effect type="slide" start="0,56" end="0" center="auto" tween="cubic" easing="out" time="260" delay="120"/>
                 </animation>
                 <animation type="Visible" reversible="true">
                     <effect type="fade" start="0" end="100" time="220"/>
-                    <effect type="slide" start="0,28" end="0" center="auto" tween="cubic" easing="out" time="260"/>
+                    <effect type="slide" start="0,56" end="0" center="auto" tween="cubic" easing="out" time="260"/>
                 </animation>
                 <control type="image">
-                    <width>450</width>
-                    <height>82</height>
-                    <texture border="12" colordiffuse="panel_bg_90">pkc-skip-marker/pill.png</texture>
+                    <width>900</width>
+                    <height>164</height>
+                    <texture border="24" colordiffuse="panel_bg_90">pkc-skip-marker/pill.png</texture>
                 </control>
                 <control type="image">
-                    <width>450</width>
-                    <height>82</height>
+                    <width>900</width>
+                    <height>164</height>
                     <texture colordiffuse="$VAR[ColorHighlight]">$INFO[Window(10000).Property(plugin.video.plexkodiconnect.skip_marker.hide_progress_frame),pkc-skip-marker/progress/,.png]</texture>
                     <visible>!String.IsEmpty(Window(10000).Property(plugin.video.plexkodiconnect.skip_marker.hide_progress_frame))</visible>
                 </control>
                 <control type="label">
-                    <left>30</left>
-                    <top>13</top>
-                    <width>308</width>
-                    <height>48</height>
+                    <left>60</left>
+                    <top>26</top>
+                    <width>616</width>
+                    <height>96</height>
                     <label>$VAR[Label_OSD_PKC_SkipMarker]</label>
                     <font>font_main_bold</font>
                     <textcolor>panel_fg_100</textcolor>
@@ -74,10 +74,10 @@
                     <aligny>center</aligny>
                 </control>
                 <control type="label">
-                    <right>28</right>
-                    <top>22</top>
-                    <width>60</width>
-                    <height>38</height>
+                    <right>56</right>
+                    <top>44</top>
+                    <width>120</width>
+                    <height>76</height>
                     <label>$INFO[Window(10000).Property(plugin.video.plexkodiconnect.skip_marker.hide_remaining),,s]</label>
                     <font>font_tiny</font>
                     <textcolor>$VAR[ColorHighlight]</textcolor>

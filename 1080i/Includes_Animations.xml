@@ -38,12 +38,12 @@
 
     <!-- Slide Expansions for Seekbar -->
     <include name="Animation_OSD_Seekbar_Slide">
-        <animation effect="slide" start="0" end="0,120" time="300" tween="sine" easing="inout" condition="Window.IsVisible(1142)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,80" time="300" tween="sine" easing="inout" condition="![Window.IsVisible(videoosd) | Window.IsVisible(musicosd) | $EXP[Exp_OSD_HideControls]]">Conditional</animation>
+        <animation effect="slide" start="0" end="0,240" time="300" tween="sine" easing="inout" condition="Window.IsVisible(1142)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,160" time="300" tween="sine" easing="inout" condition="![Window.IsVisible(videoosd) | Window.IsVisible(musicosd) | $EXP[Exp_OSD_HideControls]]">Conditional</animation>
     </include>
     <include name="Animation_OSD_MusicArtwork_Slide">
-        <animation effect="slide" start="0" end="0,160" time="300" tween="sine" easing="inout" condition="![Window.IsVisible(DialogSeekBar.xml)]">Conditional</animation>
-        <animation effect="slide" start="0" end="0,80" time="300" tween="sine" easing="inout" condition="![Window.IsVisible(musicosd) | Window.IsVisible(script-cu-lrclyrics-main.xml)]">Conditional</animation>
+        <animation effect="slide" start="0" end="0,320" time="300" tween="sine" easing="inout" condition="![Window.IsVisible(DialogSeekBar.xml)]">Conditional</animation>
+        <animation effect="slide" start="0" end="0,160" time="300" tween="sine" easing="inout" condition="![Window.IsVisible(musicosd) | Window.IsVisible(script-cu-lrclyrics-main.xml)]">Conditional</animation>
     </include>
 
     <!-- Fullscreen Window Changes -->
@@ -198,7 +198,7 @@
             <include content="Animation_Direction_Delay">
                 <param name="windowopen_condition">$PARAM[windowopen_condition]</param>
                 <param name="windowclose_condition">$PARAM[windowclose_condition]</param>
-                <param name="posx">320</param>
+                <param name="posx">640</param>
             </include>
         </definition>
     </include>
@@ -293,7 +293,7 @@
         <param name="visible_condition">true</param>
         <param name="windowopen_delay">200</param>
         <param name="windowopen_condition">true</param>
-        <param name="posy">-80</param>
+        <param name="posy">-160</param>
         <definition>
             <animation type="Visible" reversible="false" condition="$PARAM[visible_condition]">
                 <effect type="fade" start="0" end="100" time="300" delay="$PARAM[visible_delay]"/>
@@ -319,7 +319,7 @@
         <param name="visible_condition">true</param>
         <param name="windowopen_delay">400</param>
         <param name="windowopen_condition">true</param>
-        <param name="posy">-48</param>
+        <param name="posy">-96</param>
         <definition>
             <animation type="Visible" reversible="false" condition="$PARAM[visible_condition]">
                 <effect type="fade" start="0" end="100" time="300" delay="$PARAM[visible_delay]"/>
@@ -336,26 +336,26 @@
     <include name="Animation_Group_Bumper">
         <!-- Up (for ondown) -->
         <animation type="Conditional" condition="Window.IsVisible(1180) + [String.IsEmpty(Window(Home).Property(Bumper.Direction)) | String.IsEqual(Window(Home).Property(Bumper.Direction),Down)]" reversible="false">
-            <effect type="slide" end="0,-20" time="60" tween="sine" />
-            <effect type="slide" end="0,20" time="180" tween="sine" delay="80" />
+            <effect type="slide" end="0,-40" time="60" tween="sine" />
+            <effect type="slide" end="0,40" time="180" tween="sine" delay="80" />
         </animation>
 
         <!-- Right (for onleft) -->
         <animation type="Conditional" condition="Window.IsVisible(1180) + String.IsEqual(Window(Home).Property(Bumper.Direction),Left)" reversible="false">
-            <effect type="slide" end="20" time="60" tween="sine" />
-            <effect type="slide" end="-20" time="180" tween="sine" delay="80" />
+            <effect type="slide" end="40" time="60" tween="sine" />
+            <effect type="slide" end="-40" time="180" tween="sine" delay="80" />
         </animation>
 
         <!-- Left (for onright) -->
         <animation type="Conditional" condition="Window.IsVisible(1180) + String.IsEqual(Window(Home).Property(Bumper.Direction),Right)" reversible="false">
-            <effect type="slide" end="-20" time="60" tween="sine" />
-            <effect type="slide" end="20" time="180" tween="sine" delay="80" />
+            <effect type="slide" end="-40" time="60" tween="sine" />
+            <effect type="slide" end="40" time="180" tween="sine" delay="80" />
         </animation>
 
         <!-- Down (for onup) -->
         <animation type="Conditional" condition="Window.IsVisible(1180) + String.IsEqual(Window(Home).Property(Bumper.Direction),Up)" reversible="false">
-            <effect type="slide" end="0,20" time="60" tween="sine" />
-            <effect type="slide" end="0,-20" time="180" tween="sine" delay="80" />
+            <effect type="slide" end="0,40" time="60" tween="sine" />
+            <effect type="slide" end="0,-40" time="180" tween="sine" delay="80" />
         </animation>
     </include>
 

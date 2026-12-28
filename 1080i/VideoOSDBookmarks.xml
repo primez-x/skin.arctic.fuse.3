@@ -43,8 +43,8 @@
                         <height>view_landscape_item_h</height>
                         <include>Object_ItemBack</include>
                         <control type="image">
-                            <width>128</width>
-                            <height>128</height>
+                            <width>256</width>
+                            <height>256</height>
                             <centerleft>50%</centerleft>
                             <centertop>50%</centertop>
                             <texture colordiffuse="panel_fg_70">resource://resource.images.arctic.fuse.3/extras/icons/image.png</texture>
@@ -58,10 +58,10 @@
                 </control>
 
                 <control type="grouplist" id="4000">
-                    <top>-290</top>
+                    <top>-580</top>
                     <itemgap>0</itemgap>
                     <orientation>horizontal</orientation>
-                    <left>10</left>
+                    <left>20</left>
 
                     <onup>Close</onup>
 

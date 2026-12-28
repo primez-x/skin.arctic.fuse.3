@@ -39,7 +39,7 @@
         <textcolor>dialog_fg_70</textcolor>
         <selectedcolor>dialog_fg_70</selectedcolor>
         <disabledcolor>dialog_fg_30</disabledcolor>
-        <texturenofocus colordiffuse="$VAR[Color_DialogBorder]" border="26">common/pill.png</texturenofocus>
+        <texturenofocus colordiffuse="$VAR[Color_DialogBorder]" border="52">common/pill.png</texturenofocus>
     </include>
 
     <default type="colorbutton">
@@ -52,8 +52,8 @@
         <focusedcolor>$VAR[ColorSelected]</focusedcolor>
         <disabledcolor>main_fg_30</disabledcolor>
         <include>Texture_Button</include>
-        <colorwidth>84</colorwidth>
-        <colorheight>24</colorheight>
+        <colorwidth>168</colorwidth>
+        <colorheight>48</colorheight>
         <texturecolormask>buttons/colorpicker.png</texturecolormask>
         <texturecolordisabledmask colordiffuse="main_fg_30">buttons/colorpicker.png</texturecolordisabledmask>
         <pulseonselect>false</pulseonselect>
@@ -84,9 +84,9 @@
     </include>
 
     <default type="progress">
-        <texturebg colordiffuse="2f5f5f5f" border="12,0,12,0">progress/progress-nib.png</texturebg>
+        <texturebg colordiffuse="2f5f5f5f" border="24,0,24,0">progress/progress-nib.png</texturebg>
         <lefttexture />
-        <midtexture colordiffuse="$VAR[ColorHighlight]" border="12,0,12,0">progress/progress-nib.png</midtexture>
+        <midtexture colordiffuse="$VAR[ColorHighlight]" border="24,0,24,0">progress/progress-nib.png</midtexture>
         <righttexture />
         <overlaytexture/>
     </default>
@@ -101,8 +101,8 @@
         <disabledcolor>main_fg_30</disabledcolor>
         <include>Texture_Button</include>
         <pulseonselect>false</pulseonselect>
-        <radiowidth>86</radiowidth>
-        <radioheight>28</radioheight>
+        <radiowidth>172</radiowidth>
+        <radioheight>56</radioheight>
         <texturenofocus/>
         <textureradioondisabled colordiffuse="main_fg_12">buttons/check-on.png</textureradioondisabled>
         <textureradiooffdisabled colordiffuse="main_fg_12">buttons/check-off.png</textureradiooffdisabled>
@@ -137,8 +137,8 @@
         <texturedownfocus colordiffuse="$VAR[ColorSelected]">buttons/triangle-down.png</texturedownfocus>
         <textureupdisabled flipy="true" colordiffuse="main_soft">buttons/triangle-down.png</textureupdisabled>
         <texturedowndisabled colordiffuse="main_soft">buttons/triangle-down.png</texturedowndisabled>
-        <spinwidth>30</spinwidth>
-        <spinheight>30</spinheight>
+        <spinwidth>60</spinwidth>
+        <spinheight>60</spinheight>
         <reverse>yes</reverse>
         <include>Defs_ScrollSuffix</include>
     </default>
@@ -159,8 +159,8 @@
         <textureupdisabled flipy="true" colordiffuse="main_soft">buttons/triangle-down.png</textureupdisabled>
         <texturedowndisabled colordiffuse="main_soft">buttons/triangle-down.png</texturedowndisabled>
         <reverse>yes</reverse>
-        <spinwidth>30</spinwidth>
-        <spinheight>30</spinheight>
+        <spinwidth>60</spinwidth>
+        <spinheight>60</spinheight>
         <include>Defs_ScrollSuffix</include>
     </default>
     <include name="defs_dialog_spincontrolex">
@@ -181,12 +181,12 @@
         <disabledcolor>main_fg_30</disabledcolor>
         <include>Texture_Button</include>
         <pulseonselect>false</pulseonselect>
-        <sliderwidth>192</sliderwidth>
-        <sliderheight>12</sliderheight>
+        <sliderwidth>384</sliderwidth>
+        <sliderheight>24</sliderheight>
         <pulseonselect>false</pulseonselect>
-        <texturesliderbar colordiffuse="main_soft" border="6">slider/slider_bg.png</texturesliderbar>
-        <textureslidernib colordiffuse="main_hard" border="6">slider/slider_nib.png</textureslidernib>
-        <textureslidernibfocus colordiffuse="$VAR[ColorHighlight]" border="6">slider/slider_nib.png</textureslidernibfocus>
+        <texturesliderbar colordiffuse="main_soft" border="12">slider/slider_bg.png</texturesliderbar>
+        <textureslidernib colordiffuse="main_hard" border="12">slider/slider_nib.png</textureslidernib>
+        <textureslidernibfocus colordiffuse="$VAR[ColorHighlight]" border="12">slider/slider_nib.png</textureslidernibfocus>
         <orientation>horizontal</orientation>
         <include>Defs_ScrollSuffix</include>
     </default>
@@ -200,19 +200,19 @@
         <disabledcolor>main_fg_30</disabledcolor>
         <include>Texture_Button</include>
         <pulseonselect>false</pulseonselect>
-        <sliderwidth>120</sliderwidth>
-        <sliderheight>12</sliderheight>
+        <sliderwidth>240</sliderwidth>
+        <sliderheight>24</sliderheight>
         <pulseonselect>false</pulseonselect>
-        <texturesliderbar colordiffuse="main_soft" border="6">slider/slider_bg.png</texturesliderbar>
-        <textureslidernib colordiffuse="main_hard" border="6">slider/slider_nib.png</textureslidernib>
-        <textureslidernibfocus colordiffuse="$VAR[ColorSelected]" border="6">slider/slider_nib.png</textureslidernibfocus>
+        <texturesliderbar colordiffuse="main_soft" border="12">slider/slider_bg.png</texturesliderbar>
+        <textureslidernib colordiffuse="main_hard" border="12">slider/slider_nib.png</textureslidernib>
+        <textureslidernibfocus colordiffuse="$VAR[ColorSelected]" border="12">slider/slider_nib.png</textureslidernibfocus>
         <orientation>horizontal</orientation>
         <include>Defs_ScrollSuffix</include>
     </default>
     <include name="defs_dialog_sliderex">
         <include>defs_dialog_button</include>
-        <texturesliderbar colordiffuse="main_soft" border="6">slider/slider_bg.png</texturesliderbar>
-        <textureslidernib colordiffuse="main_hard" border="6">slider/slider_nib.png</textureslidernib>
+        <texturesliderbar colordiffuse="main_soft" border="12">slider/slider_bg.png</texturesliderbar>
+        <textureslidernib colordiffuse="main_hard" border="12">slider/slider_nib.png</textureslidernib>
     </include>
 
     <default type="togglebutton">
@@ -240,8 +240,8 @@
     </default>
 
     <default type="scrollbar">
-        <texturesliderbackground colordiffuse="00ffffff" border="4">scrollbar/scrollv.png</texturesliderbackground>
-        <texturesliderbar colordiffuse="main_back" border="4">scrollbar/scrollv.png</texturesliderbar>
+        <texturesliderbackground colordiffuse="00ffffff" border="8">scrollbar/scrollv.png</texturesliderbackground>
+        <texturesliderbar colordiffuse="main_back" border="8">scrollbar/scrollv.png</texturesliderbar>
         <include>Texture_Scrollbar_V</include>
         <textureslidernib/>
         <textureslidernibfocus/>
@@ -325,10 +325,10 @@
     </variable>
 
     <include name="Defs_Label_FooterItem">
-        <top>25</top>
+        <top>50</top>
         <width>auto</width>
         <aligny>center</aligny>
-        <height>20</height>
+        <height>40</height>
         <textcolor>main_fg_70</textcolor>
         <font>font_tiny</font>
         <textoffsetx>0</textoffsetx>
@@ -338,8 +338,8 @@
         <param name="autoclose">true</param>
         <param name="back_colordiffuse">00ffffff</param>
         <definition>
-            <height>80</height>
-            <width>80</width>
+            <height>160</height>
+            <width>160</width>
             <include>Texture_Circle_Highlight_Focus_V</include>
             <texturenofocus colordiffuse="$PARAM[back_colordiffuse]">common/circle.png</texturenofocus>
             <include condition="$PARAM[autoclose]">Action_OSD_Button</include>
@@ -348,7 +348,7 @@
             <font>font_hint</font>
             <align>center</align>
             <aligny>top</aligny>
-            <textoffsety>45</textoffsety>
+            <textoffsety>90</textoffsety>
             <textoffsetx>0</textoffsetx>
         </definition>
     </include>

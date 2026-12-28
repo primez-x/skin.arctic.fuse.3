@@ -5,29 +5,29 @@
         <param name="selected">false</param>
         <definition>
             <control type="group">
-                <left>40</left>
-                <right>40</right>
+                <left>80</left>
+                <right>80</right>
                 <control type="group">
                     <centertop>50%</centertop>
-                    <height>50</height>
+                    <height>100</height>
                     <control type="image">
-                        <centerleft>-20</centerleft>
+                        <centerleft>-40</centerleft>
                         <centertop>50%</centertop>
-                        <width>10</width>
-                        <height>10</height>
-                        <texture border="4" colordiffuse="$VAR[ColorHighlight]">common/scrollv.png</texture>
+                        <width>20</width>
+                        <height>20</height>
+                        <texture border="8" colordiffuse="$VAR[ColorHighlight]">common/scrollv.png</texture>
                         <visible>$PARAM[selected]</visible>
                     </control>
                     <control type="label">
                         <top>0</top>
-                        <height>20</height>
+                        <height>40</height>
                         <font>font_main_bold</font>
                         <label>$INFO[ListItem.Label]</label>
                         <textcolor>dialog_fg_90</textcolor>
                     </control>
                     <control type="label">
                         <bottom>0</bottom>
-                        <height>20</height>
+                        <height>40</height>
                         <font>font_mini</font>
                         <textcolor>dialog_fg_70</textcolor>
                         <label>$INFO[ListItem.Label2]</label>
@@ -35,8 +35,8 @@
                     </control>
                 </control>
                 <control type="group">
-                    <left>-40</left>
-                    <right>-40</right>
+                    <left>-80</left>
+                    <right>-80</right>
                     <include>Part_Line</include>
                 </control>
             </control>
@@ -49,11 +49,11 @@
         <param name="icon">$INFO[ListItem.Icon]</param>
         <definition>
             <control type="group">
-                <left>-740</left>
-                <right>740</right>
+                <left>-1480</left>
+                <right>1480</right>
                 <control type="group">
                     <include content="Dimension_Padding">
-                        <param name="pad">20</param>
+                        <param name="pad">40</param>
                     </include>
                     <control type="image">
                         <aspectratio>scale</aspectratio>
@@ -68,9 +68,9 @@
                         <param name="control">group</param>
                         <visible>$PARAM[current]</visible>
                         <centerbottom>0</centerbottom>
-                        <right>25</right>
-                        <width>64</width>
-                        <height>64</height>
+                        <right>50</right>
+                        <width>128</width>
+                        <height>128</height>
 
                         <!-- Focused Item -->
                         <include content="Object_Indicator_Selected">
@@ -87,7 +87,7 @@
                             <aspectratio align="center" aligny="center">keep</aspectratio>
                         </control>
                         <control type="image">
-                            <bordersize>20</bordersize>
+                            <bordersize>40</bordersize>
                             <texture colordiffuse="$VAR[ColorWatchedProgress]">indicator/checkmark.png</texture>
                         </control>
                     </include>
@@ -101,7 +101,7 @@
             <control type="label">
                 <font>font_mini</font>
                 <include condition="$PARAM[selected]">Color_SelectedText</include>
-                <textoffsetx>40</textoffsetx>
+                <textoffsetx>80</textoffsetx>
                 <textcolor>$PARAM[textcolor]_70</textcolor>
                 <selectedcolor>$PARAM[textcolor]_70</selectedcolor>
                 <label>$INFO[ListItem.Label]</label>
@@ -111,7 +111,7 @@
                 <font>font_mini</font>
                 <include condition="$PARAM[selected]">Color_SelectedText</include>
                 <align>right</align>
-                <textoffsetx>40</textoffsetx>
+                <textoffsetx>80</textoffsetx>
                 <textcolor>$PARAM[textcolor]_70</textcolor>
                 <selectedcolor>$PARAM[textcolor]_70</selectedcolor>
                 <label>$INFO[ListItem.Label2]</label>
@@ -122,22 +122,22 @@
             <control type="label">
                 <font>font_mini</font>
                 <include condition="$PARAM[selected]">Color_SelectedText</include>
-                <textoffsetx>40</textoffsetx>
+                <textoffsetx>80</textoffsetx>
                 <textcolor>$PARAM[textcolor]_70</textcolor>
                 <selectedcolor>$PARAM[textcolor]_70</selectedcolor>
                 <label>$INFO[ListItem.Label]</label>
                 <visible>!$PARAM[detailed]</visible>
-                <left>40</left>
+                <left>80</left>
             </control>
         </control>
     </include>
 
     <include name="Layout_MenuList_Icon">
         <control type="group">
-            <centerleft>40</centerleft>
+            <centerleft>80</centerleft>
             <centertop>50%</centertop>
-            <width>40</width>
-            <height>40</height>
+            <width>80</width>
+            <height>80</height>
             <visible>![$PARAM[detailed]]</visible>
             <control type="image">
                 <bordersize>icon_home_bordersize</bordersize>
@@ -186,10 +186,10 @@
                 <control type="group">
                     <visible>![$PARAM[detailed]]</visible>
                     <visible>!String.IsEmpty(ListItem.Property(subgroup_guid))</visible>
-                    <centerleft>40</centerleft>
+                    <centerleft>80</centerleft>
                     <centertop>50%</centertop>
-                    <width>40</width>
-                    <height>40</height>
+                    <width>80</width>
+                    <height>80</height>
                     <control type="image">
                         <!-- <bordersize>icon_home_bordersize</bordersize> -->
                         <aspectratio scalediffuse="false">scale</aspectratio>
@@ -202,7 +202,7 @@
                 </control>
 
                 <control type="group">
-                    <animation effect="slide" start="0" end="40" condition="!String.IsEmpty(ListItem.Property(subgroup_guid))">Conditional</animation>
+                    <animation effect="slide" start="0" end="80" condition="!String.IsEmpty(ListItem.Property(subgroup_guid))">Conditional</animation>
 
                     <include content="Layout_MenuList_Labels">
                         <param name="detailed">$PARAM[detailed]</param>
@@ -220,10 +220,10 @@
                 <control type="group">
                     <visible>![$PARAM[detailed]]</visible>
                     <visible>String.IsEqual(ListItem.Property(path),Custom_Submenu)</visible>
-                    <centerright>40</centerright>
+                    <centerright>80</centerright>
                     <centertop>50%</centertop>
-                    <width>40</width>
-                    <height>40</height>
+                    <width>80</width>
+                    <height>80</height>
                     <control type="image">
                         <bordersize>icon_home_bordersize</bordersize>
                         <aspectratio scalediffuse="false">scale</aspectratio>
@@ -264,7 +264,7 @@
             </include>
 
             <control type="group">
-                <left>15</left>
+                <left>30</left>
 
                 <include content="Layout_MenuList_Labels">
                     <param name="detailed">$PARAM[detailed]</param>
@@ -279,8 +279,8 @@
                 </include>
 
                 <control type="group">
-                    <width>40</width>
-                    <right>30</right>
+                    <width>80</width>
+                    <right>60</right>
                     <visible>$PARAM[variation]</visible>
                     <include condition="!$PARAM[selected]" content="Object_IsSelected_Checkmark">
                         <param name="selected">$PARAM[misc]</param>
@@ -305,22 +305,22 @@
         <param name="include_hintlabel">false</param>
         <definition>
             <control type="group">
-                <right>20</right>
+                <right>40</right>
                 <control type="group">
-                    <width>40</width>
-                    <height>40</height>
+                    <width>80</width>
+                    <height>80</height>
                     <centertop>$PARAM[centertop]</centertop>
                     <centerleft>50%</centerleft>
                     <include content="Object_Control" condition="$PARAM[selected]">
                         <param name="control">image</param>
-                        <bordersize>-20</bordersize>
+                        <bordersize>-40</bordersize>
                         <include>Texture_Circle_Highlight_H</include>
                     </include>
                     <control type="image">
                         <include content="Object_Top" condition="$PARAM[selected] + $PARAM[include_hintlabel]">
-                            <param name="top">-10</param>
+                            <param name="top">-20</param>
                         </include>
-                        <height>40</height>
+                        <height>80</height>
                         <bordersize>icon_home_bordersize</bordersize>
                         <include content="Object_ColorDiffuse" condition="$PARAM[selected]">
                             <param name="colordiffuse">$VAR[ColorSelected]</param>
@@ -334,10 +334,10 @@
                         <font>font_hint</font>
                         <align>center</align>
                         <aligny>top</aligny>
-                        <height>10</height>
-                        <centerbottom>11</centerbottom>
-                        <left>-8</left>
-                        <right>-8</right>
+                        <height>20</height>
+                        <centerbottom>22</centerbottom>
+                        <left>-16</left>
+                        <right>-16</right>
                         <label>$INFO[ListItem.Label]</label>
                     </include>
                 </control>
@@ -358,15 +358,15 @@
                 <left>0</left>
                 <width>$PARAM[item_h]</width>
                 <control type="group">
-                    <left>40</left>
-                    <top>20</top>
-                    <bottom>20</bottom>
-                    <width>100</width>
+                    <left>80</left>
+                    <top>40</top>
+                    <bottom>40</bottom>
+                    <width>200</width>
                     <control type="image">
                         <aspectratio>scale</aspectratio>
-                        <texture border="4">$INFO[ListItem.Icon]</texture>
+                        <texture border="8">$INFO[ListItem.Icon]</texture>
                         <bordertexture colordiffuse="black">common/white.png</bordertexture>
-                        <bordersize>4</bordersize>
+                        <bordersize>8</bordersize>
                     </control>
                     <control type="gamewindow">
                         <videofilter>$INFO[ListItem.Property(game.videofilter)]</videofilter>
@@ -376,17 +376,17 @@
                     </control>
                     <control type="image">
                         <aspectratio>scale</aspectratio>
-                        <texture border="4">$INFO[ListItem.Art(screenshot)]</texture>
+                        <texture border="8">$INFO[ListItem.Art(screenshot)]</texture>
                         <bordertexture colordiffuse="black">common/white.png</bordertexture>
-                        <bordersize>4</bordersize>
+                        <bordersize>8</bordersize>
                     </control>
                 </control>
             </control>
             <control type="group">
-                <left>140</left>
+                <left>280</left>
                 <control type="label">
                     <include condition="$PARAM[selected]">Color_SelectedText</include>
-                    <textoffsetx>40</textoffsetx>
+                    <textoffsetx>80</textoffsetx>
                     <textcolor>dialog_fg_70</textcolor>
                     <selectedcolor>dialog_fg_70</selectedcolor>
                     <label>$INFO[ListItem.Label]</label>
@@ -394,29 +394,29 @@
                 </control>
 
                 <control type="group">
-                    <height>80</height>
+                    <height>160</height>
                     <centertop>50%</centertop>
                     <control type="label">
                         <include condition="$PARAM[selected]">Color_SelectedText</include>
-                        <textoffsetx>40</textoffsetx>
+                        <textoffsetx>80</textoffsetx>
                         <font>font_main_bold</font>
                         <textcolor>dialog_fg_70</textcolor>
                         <selectedcolor>dialog_fg_70</selectedcolor>
                         <label>$INFO[ListItem.Label]</label>
                         <visible>!String.IsEmpty(ListItem.Label2)</visible>
-                        <top>10</top>
-                        <height>30</height>
+                        <top>20</top>
+                        <height>60</height>
                     </control>
                     <control type="label">
                         <include condition="$PARAM[selected]">Color_SelectedText</include>
-                        <textoffsetx>40</textoffsetx>
+                        <textoffsetx>80</textoffsetx>
                         <font>font_tiny</font>
                         <textcolor>dialog_fg_70</textcolor>
                         <selectedcolor>dialog_fg_70</selectedcolor>
                         <label>$INFO[ListItem.Label2]</label>
                         <visible>!String.IsEmpty(ListItem.Label2)</visible>
-                        <bottom>10</bottom>
-                        <height>30</height>
+                        <bottom>20</bottom>
+                        <height>60</height>
                     </control>
                 </control>
             </control>
@@ -425,18 +425,18 @@
 
     <include name="Layout_PVRGuide_Ruler">
         <control type="group">
-            <left>30</left>
-            <bottom>5</bottom>
-            <top>-10</top>
+            <left>60</left>
+            <bottom>10</bottom>
+            <top>-20</top>
             <control type="image">
-                <width>1</width>
+                <width>2</width>
                 <texture colordiffuse="main_fg_30">common/white.png</texture>
-                <bottom>15</bottom>
-                <top>15</top>
+                <bottom>30</bottom>
+                <top>30</top>
             </control>
             <control type="label">
-                <bottom>5</bottom>
-                <left>10</left>
+                <bottom>10</bottom>
+                <left>20</left>
                 <align>left</align>
                 <aligny>center</aligny>
                 <font>font_tiny</font>
@@ -450,13 +450,13 @@
     <include name="Layout_PVRGuide_Ruler_Horizontal">
         <control type="group">
             <control type="image">
-                <top>6</top>
-                <height>1</height>
+                <top>12</top>
+                <height>2</height>
                 <right>0</right>
                 <texture colordiffuse="main_fg_30">common/white.png</texture>
             </control>
             <control type="label">
-                <top>15</top>
+                <top>30</top>
                 <aligny>top</aligny>
                 <font>font_tiny</font>
                 <label>$INFO[ListItem.Label]</label>
@@ -471,21 +471,21 @@
         <param name="selected">false</param>
         <param name="include_detailed_labels">Skin.HasSetting(View.UseDetailedListLabels)</param>
         <param name="bottom">0</param>
-        <param name="right">20</param>
+        <param name="right">40</param>
         <definition>
             <control type="group">
                 <right>$PARAM[right]</right>
-                <left>20</left>
+                <left>40</left>
                 <bottom>$PARAM[bottom]</bottom>
                 <include content="Object_Control" condition="$PARAM[selected]">
                     <param name="control">image</param>
                     <include>Texture_Menu_Highlight_H</include>
                 </include>
                 <control type="group">
-                    <height>80</height>
+                    <height>160</height>
                     <centertop>50%</centertop>
-                    <left>-20</left>
-                    <right>40</right>
+                    <left>-40</left>
+                    <right>80</right>
                     <control type="group">
                         <include content="Object_InfoCircle" condition="!$PARAM[selected]">
                             <param name="name">$INFO[ListItem.ChannelNumberLabel,$LOCALIZE[19029] ,]</param>
@@ -495,7 +495,7 @@
                                 <font>font_mini</font>
                                 <label>$INFO[ListItem.Label]</label>
                                 <align>left</align>
-                                <left>80</left>
+                                <left>160</left>
                                 <textcolor>main_fg_70</textcolor>
                                 <visible>![$PARAM[include_detailed_labels]]</visible>
                             </control>
@@ -507,7 +507,7 @@
                                 <param name="colordiffuse">white</param>
                                 <param name="icon">$VAR[Image_Poster]</param>
                                 <param name="aspectratio">keep</param>
-                                <param name="bordersize">5</param>
+                                <param name="bordersize">10</param>
                             </include>
                         </include>
                         <include content="Object_InfoCircle" condition="$PARAM[selected]">
@@ -520,7 +520,7 @@
                                 <font>font_mini</font>
                                 <label>$INFO[ListItem.Label]</label>
                                 <align>left</align>
-                                <left>80</left>
+                                <left>160</left>
                                 <include>Color_SelectedText</include>
                                 <visible>![$PARAM[include_detailed_labels]]</visible>
                             </control>
@@ -532,7 +532,7 @@
                                 <param name="colordiffuse">white</param>
                                 <param name="icon">$VAR[Image_Poster]</param>
                                 <param name="aspectratio">keep</param>
-                                <param name="bordersize">5</param>
+                                <param name="bordersize">10</param>
                             </include>
                         </include>
                     </control>
@@ -544,7 +544,7 @@
     <include name="Layout_PVRChannel">
         <param name="detailed">false</param>
         <param name="selected">false</param>
-        <param name="channelwidth">480</param>
+        <param name="channelwidth">960</param>
         <definition>
             <control type="group">
                 <width>$PARAM[channelwidth]</width>
@@ -553,24 +553,24 @@
                     <param name="selected">$PARAM[selected]</param>
                 </include>
                 <control type="image">
-                    <right>50</right>
+                    <right>100</right>
                     <centertop>50%</centertop>
                     <aspectratio align="right">keep</aspectratio>
-                    <height>32</height>
+                    <height>64</height>
                     <texture>$VAR[Image_PVRGuide_Indicator]</texture>
                 </control>
             </control>
             <control type="group">
                 <left>$PARAM[channelwidth]</left>
                 <control type="group">
-                    <left>20</left>
-                    <right>20</right>
+                    <left>40</left>
+                    <right>40</right>
                     <include content="Object_Control" condition="$PARAM[selected]">
                         <param name="control">image</param>
                         <include content="Texture_Menu_Highlight_H">
-                            <param name="border">40,0,40,0</param>
+                            <param name="border">80,0,80,0</param>
                         </include>
-                        <include content="Dimension_Padding"><param name="pad">1</param></include>
+                        <include content="Dimension_Padding"><param name="pad">2</param></include>
                     </include>
                     <control type="group">
                         <width>50%</width>
@@ -578,14 +578,14 @@
                             <param name="control">progress</param>
 
                             <include content="Dimension_Padding" condition="$PARAM[selected]">
-                                <param name="pad">1</param>
+                                <param name="pad">2</param>
                             </include>
-                            <include content="Dimension_Padding"><param name="pad">3</param></include>
+                            <include content="Dimension_Padding"><param name="pad">6</param></include>
 
                             <texturebg colordiffuse="00ffffff">pvr/progressline-back3.png</texturebg>
-                            <lefttexture border="40,0,0,0" colordiffuse="$VAR[ColorPVRProgress]">pvr/progressline-left3.png</lefttexture>
+                            <lefttexture border="80,0,0,0" colordiffuse="$VAR[ColorPVRProgress]">pvr/progressline-left3.png</lefttexture>
                             <midtexture border="0" colordiffuse="$VAR[ColorPVRProgress]">pvr/progressline-mid3.png</midtexture>
-                            <righttexture border="0,0,40,0" colordiffuse="$VAR[ColorPVRProgress]">pvr/progressline-right3.png</righttexture>
+                            <righttexture border="0,0,80,0" colordiffuse="$VAR[ColorPVRProgress]">pvr/progressline-right3.png</righttexture>
                             <info>ListItem.Progress</info>
                             <visible>Integer.IsGreater(ListItem.Progress,1)</visible>
                         </include>
@@ -617,7 +617,7 @@
 
             <include content="Object_Control" condition="!$PARAM[selected]">
                 <param name="control">image</param>
-                <texture colordiffuse="main_fg_30" border="40">pvr/progressline-programs.png</texture>
+                <texture colordiffuse="main_fg_30" border="80">pvr/progressline-programs.png</texture>
             </include>
 
             <include content="Object_InfoCircle_Text_Top" condition="$PARAM[include_detailed_labels]">
@@ -625,8 +625,8 @@
                 <label>$INFO[ListItem.$PARAM[affix]Title]</label>
                 <textcolor>main_fg_90</textcolor>
                 <selectedcolor>main_fg_90</selectedcolor>
-                <left>40</left>
-                <right>40</right>
+                <left>80</left>
+                <right>80</right>
             </include>
 
             <include content="Object_InfoCircle_Text_Sub" condition="$PARAM[include_detailed_labels]">
@@ -634,16 +634,16 @@
                 <label>$INFO[ListItem.$PARAM[affix]Genre]</label>
                 <textcolor>main_fg_70</textcolor>
                 <selectedcolor>main_fg_70</selectedcolor>
-                <left>40</left>
-                <right>40</right>
+                <left>80</left>
+                <right>80</right>
             </include>
 
             <control type="label">
                 <font>font_mini</font>
                 <label>$INFO[ListItem.$PARAM[affix]Title]</label>
                 <align>left</align>
-                <left>40</left>
-                <right>40</right>
+                <left>80</left>
+                <right>80</right>
                 <include condition="$PARAM[selected]">Color_SelectedText</include>
                 <textcolor>main_fg_70</textcolor>
                 <visible>![$PARAM[include_detailed_labels]]</visible>
@@ -655,11 +655,11 @@
         <param name="detailed">false</param>
         <param name="selected">false</param>
         <param name="include_detailed_labels">Skin.HasSetting(View.UseDetailedListLabels)</param>
-        <param name="border">40,0,40,0</param>
-        <param name="border_genre">40,0,40,0</param>
+        <param name="border">80,0,80,0</param>
+        <param name="border_genre">80,0,80,0</param>
         <param name="left">0</param>
-        <param name="left_text">40</param>
-        <param name="left_text_slide">70</param>
+        <param name="left_text">80</param>
+        <param name="left_text_slide">140</param>
         <definition>
             <include content="Object_Control" condition="$PARAM[selected]">
                 <param name="control">image</param>
@@ -674,7 +674,7 @@
             <include content="Object_Control" condition="$PARAM[selected]">
                 <param name="control">image</param>
                 <param name="id">1</param>
-                <bordersize>3</bordersize>
+                <bordersize>6</bordersize>
                 <left>$PARAM[left]</left>
                 <texture colordiffuse="cd808080" border="$PARAM[border_genre]" fallback="pvr/genre/0.png">$VAR[PVR_GenreType,pvr/genre/,.png]</texture>
             </include>
@@ -682,7 +682,7 @@
             <include content="Object_Control" condition="!$PARAM[selected]">
                 <param name="control">image</param>
                 <param name="id">1</param>
-                <bordersize>3</bordersize>
+                <bordersize>6</bordersize>
                 <left>$PARAM[left]</left>
                 <texture colordiffuse="55808080" border="$PARAM[border_genre]" fallback="pvr/genre/0.png">$VAR[PVR_GenreType,pvr/genre/,.png]</texture>
             </include>
@@ -690,7 +690,7 @@
             <include content="Object_Control" condition="!$PARAM[selected]">
                 <param name="control">image</param>
                 <param name="id">1</param>
-                <texture colordiffuse="main_fg_30" border="40">pvr/progressline-programs.png</texture>
+                <texture colordiffuse="main_fg_30" border="80">pvr/progressline-programs.png</texture>
                 <left>$PARAM[left]</left>
             </include>
 
@@ -702,7 +702,7 @@
                 <textcolor>main_fg_90</textcolor>
                 <selectedcolor>main_fg_90</selectedcolor>
                 <left>$PARAM[left_text]</left>
-                <right>40</right>
+                <right>80</right>
                 <visible>![ListItem.IsRecording | ListItem.HasTimer | [ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]]</visible>
             </include>
             <include content="Object_InfoCircle_Text_Sub" condition="$PARAM[include_detailed_labels]">
@@ -712,7 +712,7 @@
                 <textcolor>main_fg_70</textcolor>
                 <selectedcolor>main_fg_70</selectedcolor>
                 <left>$PARAM[left_text]</left>
-                <right>40</right>
+                <right>80</right>
                 <visible>![ListItem.IsRecording | ListItem.HasTimer | [ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]]</visible>
             </include>
             <control type="label" id="1">
@@ -720,7 +720,7 @@
                 <label>$INFO[ListItem.Label]</label>
                 <align>left</align>
                 <left>$PARAM[left_text]</left>
-                <right>40</right>
+                <right>80</right>
                 <include condition="$PARAM[selected] + false">Color_SelectedText</include>
                 <textcolor>main_fg_70</textcolor>
                 <visible>![$PARAM[include_detailed_labels]]</visible>
@@ -735,7 +735,7 @@
                 <textcolor>main_fg_90</textcolor>
                 <selectedcolor>main_fg_90</selectedcolor>
                 <left>$PARAM[left_text_slide]</left>
-                <right>40</right>
+                <right>80</right>
                 <visible>[ListItem.IsRecording | ListItem.HasTimer | [ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]]</visible>
             </include>
             <include content="Object_InfoCircle_Text_Sub" condition="$PARAM[include_detailed_labels]">
@@ -745,7 +745,7 @@
                 <textcolor>main_fg_70</textcolor>
                 <selectedcolor>main_fg_70</selectedcolor>
                 <left>$PARAM[left_text_slide]</left>
-                <right>40</right>
+                <right>80</right>
                 <visible>[ListItem.IsRecording | ListItem.HasTimer | [ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]]</visible>
             </include>
             <control type="label" id="1">
@@ -753,7 +753,7 @@
                 <label>$INFO[ListItem.Label]</label>
                 <align>left</align>
                 <left>$PARAM[left_text_slide]</left>
-                <right>40</right>
+                <right>80</right>
                 <include condition="$PARAM[selected] + false">Color_SelectedText</include>
                 <textcolor>main_fg_70</textcolor>
                 <visible>![$PARAM[include_detailed_labels]]</visible>
@@ -764,10 +764,10 @@
                 <left>$PARAM[left_text]</left>
                 <control type="image">
                     <centerleft>0</centerleft>
-                    <centertop>40</centertop>
+                    <centertop>80</centertop>
                     <aspectratio align="center" aligny="center">keep</aspectratio>
-                    <width>24</width>
-                    <height>24</height>
+                    <width>48</width>
+                    <height>48</height>
                     <include content="Object_ColorDiffuse" condition="$PARAM[selected] + false">
                         <param name="colordiffuse">$VAR[ColorSelected]</param>
                     </include>
@@ -793,7 +793,7 @@
             </include>
             <include content="Object_Control" condition="![$PARAM[selected]]">
                 <param name="control">image</param>
-                <texture border="40" colordiffuse="$VAR[Color_DialogBorder]">common/menu.png</texture>
+                <texture border="80" colordiffuse="$VAR[Color_DialogBorder]">common/menu.png</texture>
                 <animation effect="fade" start="100" end="0" condition="![$PARAM[altfocus]]">Conditional</animation>
             </include>
             <control type="group">
@@ -806,10 +806,10 @@
                 <animation effect="fadediffuse" start="ffffffff" end="$PARAM[textcolor]" condition="!String.IsEqual(ListItem.Property(disabled),True) + ![$PARAM[selected]]">Conditional</animation>
 
                 <control type="group">
-                    <centerleft>60</centerleft>
+                    <centerleft>120</centerleft>
                     <centertop>50%</centertop>
-                    <width>64</width>
-                    <height>64</height>
+                    <width>128</width>
+                    <height>128</height>
                     <control type="image">
                         <bordersize>icon_home_bordersize</bordersize>
                         <aspectratio scalediffuse="false">scale</aspectratio>
@@ -830,35 +830,35 @@
                     </control>
                 </control>
                 <control type="group">
-                    <left>120</left>
+                    <left>240</left>
                     <right>0</right>
                     <visible>![$PARAM[detailed]]</visible>
                     <control type="textbox">
                         <textcolor>white</textcolor>
                         <selectedcolor>white</selectedcolor>
-                        <right>120</right>
+                        <right>240</right>
                         <font>font_main</font>
                         <aligny>center</aligny>
-                        <top>8</top>
-                        <bottom>12</bottom>
+                        <top>16</top>
+                        <bottom>24</bottom>
                         <autoscroll>false</autoscroll>
                         <label>$INFO[ListItem.Label]</label>
                         <visible>String.IsEmpty(ListItem.Property(path))</visible>
                     </control>
                     <control type="group">
-                        <height>60</height>
+                        <height>120</height>
                         <centertop>50%</centertop>
-                        <right>120</right>
+                        <right>240</right>
                         <visible>![String.IsEmpty(ListItem.Property(path))]</visible>
                         <control type="label">
-                            <height>30</height>
+                            <height>60</height>
                             <textcolor>white</textcolor>
                             <selectedcolor>white</selectedcolor>
                             <font>font_main_bold</font>
                             <label>$INFO[ListItem.Label]</label>
                         </control>
                         <control type="label">
-                            <height>30</height>
+                            <height>60</height>
                             <font>font_tiny</font>
                             <bottom>0</bottom>
                             <textcolor>white</textcolor>
@@ -868,35 +868,35 @@
                     </control>
                 </control>
                 <control type="group">
-                    <left>120</left>
-                    <right>200</right>
+                    <left>240</left>
+                    <right>400</right>
                     <visible>$PARAM[detailed]</visible>
                     <control type="textbox">
                         <textcolor>white</textcolor>
                         <selectedcolor>white</selectedcolor>
-                        <right>80</right>
+                        <right>160</right>
                         <font>font_main</font>
                         <aligny>center</aligny>
-                        <top>8</top>
-                        <bottom>12</bottom>
+                        <top>16</top>
+                        <bottom>24</bottom>
                         <autoscroll>false</autoscroll>
                         <label>$INFO[ListItem.Label]</label>
                         <visible>String.IsEmpty(ListItem.Property(path))</visible>
                     </control>
                     <control type="group">
-                        <height>60</height>
+                        <height>120</height>
                         <centertop>50%</centertop>
-                        <right>80</right>
+                        <right>160</right>
                         <visible>![String.IsEmpty(ListItem.Property(path))]</visible>
                         <control type="label">
-                            <height>30</height>
+                            <height>60</height>
                             <textcolor>white</textcolor>
                             <selectedcolor>white</selectedcolor>
                             <font>font_main_bold</font>
                             <label>$INFO[ListItem.Label]</label>
                         </control>
                         <control type="label">
-                            <height>30</height>
+                            <height>60</height>
                             <font>font_tiny</font>
                             <bottom>0</bottom>
                             <textcolor>white</textcolor>
@@ -908,34 +908,34 @@
                 <control type="group">
                     <visible>$PARAM[detailed]</visible>
 
-                    <right>20</right>
+                    <right>40</right>
 
                     <!-- Order -->
                     <control type="group">
                         <right>0</right>
                         <width>$PARAM[item_h]</width>
                         <centertop>50%</centertop>
-                        <height>80</height>
+                        <height>160</height>
                         <control type="image">
-                            <height>40</height>
-                            <top>4</top>
-                            <bordersize>-8</bordersize>
+                            <height>80</height>
+                            <top>8</top>
+                            <bordersize>-16</bordersize>
                             <aspectratio scalediffuse="false">keep</aspectratio>
                             <texture background="true">resource://resource.images.arctic.fuse.3/extras/icons/arrow-down-wide-short.png</texture>
                             <visible>String.IsEmpty(ListItem.Property(widget_sortorder))</visible>
                         </control>
                         <control type="image">
-                            <height>40</height>
-                            <top>4</top>
-                            <bordersize>-8</bordersize>
+                            <height>80</height>
+                            <top>8</top>
+                            <bordersize>-16</bordersize>
                             <aspectratio scalediffuse="false">keep</aspectratio>
                             <texture background="true">resource://resource.images.arctic.fuse.3/extras/icons/arrow-up-wide-short.png</texture>
                             <visible>!String.IsEmpty(ListItem.Property(widget_sortorder))</visible>
                         </control>
                         <control type="label">
-                            <height>40</height>
+                            <height>80</height>
                             <font>font_tiny</font>
-                            <bottom>4</bottom>
+                            <bottom>8</bottom>
                             <textcolor>white</textcolor>
                             <selectedcolor>white</selectedcolor>
                             <label fallback="Default">$INFO[ListItem.Property(widget_sortby),[CAPITALIZE],[/CAPITALIZE]]</label>
@@ -945,23 +945,23 @@
 
                     <!-- Style -->
                     <control type="group">
-                        <right>140</right>
+                        <right>280</right>
                         <width>$PARAM[item_h]</width>
                         <centertop>50%</centertop>
-                        <height>80</height>
+                        <height>160</height>
                         <control type="image">
-                            <height>40</height>
-                            <top>4</top>
-                            <bordersize>-8</bordersize>
+                            <height>80</height>
+                            <top>8</top>
+                            <bordersize>-16</bordersize>
                             <aspectratio scalediffuse="false">keep</aspectratio>
                             <texture background="true" fallback="resource://resource.images.arctic.fuse.3/extras/icons/shapes.png">$VAR[Image_Widget_Style]</texture>
                         </control>
                         <control type="label">
-                            <left>-20</left>
-                            <right>-20</right>
-                            <height>40</height>
+                            <left>-40</left>
+                            <right>-40</right>
+                            <height>80</height>
                             <font>font_tiny</font>
-                            <bottom>4</bottom>
+                            <bottom>8</bottom>
                             <textcolor>white</textcolor>
                             <selectedcolor>white</selectedcolor>
                             <label>$VAR[Label_Widget_Style]</label>
@@ -983,12 +983,12 @@
                 <include>Texture_Menu_Highlight_Row</include>
             </include>
             <control type="group">
-                <left>40</left>
+                <left>80</left>
                 <right>$PARAM[misc]</right>
                 <include content="Object_Control">
                     <param name="control">label</param>
                     <include condition="$PARAM[selected]">Color_SelectedText</include>
-                    <right>40</right>
+                    <right>80</right>
                     <textcolor>main_fg_70</textcolor>
                     <selectedcolor>main_fg_70</selectedcolor>
                     <label>$INFO[ListItem.Label]</label>
@@ -996,7 +996,7 @@
                 <include content="Object_Control">
                     <param name="control">label</param>
                     <include condition="$PARAM[selected]">Color_SelectedText</include>
-                    <right>40</right>
+                    <right>80</right>
                     <align>right</align>
                     <textcolor>main_fg_70</textcolor>
                     <selectedcolor>main_fg_70</selectedcolor>
@@ -1020,20 +1020,20 @@
                 <include content="Object_Control" condition="$PARAM[selected]">
                     <param name="control">image</param>
                     <include>Texture_Menu_Highlight_H</include>
-                    <right>20</right>
-                    <height>80</height>
+                    <right>40</right>
+                    <height>160</height>
                     <!-- <centertop>50%</centertop> -->
                 </include>
 
 
                 <control type="group">
-                    <height>80</height>
+                    <height>160</height>
                     <!-- <centertop>50%</centertop> -->
-                    <left>-20</left>
+                    <left>-40</left>
                     <include content="Object_Right" condition="$PARAM[variation] + ![$PARAM[indicator]]">
                         <param name="right">0</param>
                     </include>
-                    <right>60</right>
+                    <right>120</right>
                     <control type="group">
                         <visible>![$EXP[Exp_IsGenre] | $EXP[Exp_IsStudio] | $EXP[Exp_IsCountry]]</visible>
                         <include content="Object_InfoCircle" condition="!$PARAM[selected]">
@@ -1045,7 +1045,7 @@
                             <param name="colorbacking">main_fg_12</param>
                             <param name="colordiffuse">main_fg_90</param>
                             <include content="Object_Right" condition="$PARAM[variation]">
-                                <param name="right">60</param>
+                                <param name="right">120</param>
                             </include>
                             <include content="Object_InfoCircle_Image">
                                 <param name="colordiffuse">white</param>
@@ -1055,12 +1055,12 @@
                                 <font>font_mini</font>
                                 <label>$VAR[Label_ListItem_Simple]</label>
                                 <align>left</align>
-                                <left>80</left>
+                                <left>160</left>
                                 <textcolor>main_fg_70</textcolor>
                                 <visible>![$PARAM[include_detailed_labels]]</visible>
                             </control>
                             <control type="label">
-                                <right>120</right>
+                                <right>240</right>
                                 <font>font_mini</font>
                                 <include content="Object_Label" condition="$PARAM[include_detailed_labels]">
                                     <param name="label">$VAR[Label_MediaList_Year_DetailedLabels]</param>
@@ -1072,7 +1072,7 @@
                                 <visible>String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,artist) | String.IsEqual(ListItem.DBType,album) | String.IsEqual(ListItem.DBType,video) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,song) | String.IsEqual(ListItem.DBType,musicvideo)</visible>
                             </control>
                             <control type="label">
-                                <left>80</left>
+                                <left>160</left>
                                 <right>0</right>
                                 <font>font_mini</font>
                                 <visible>![$PARAM[variation]]</visible>
@@ -1090,7 +1090,7 @@
                             <param name="spotify_status">true</param>
                             <param name="include_labels">$PARAM[include_detailed_labels]</param>
                             <include content="Object_Right" condition="$PARAM[variation]">
-                                <param name="right">60</param>
+                                <param name="right">120</param>
                             </include>
                             <include content="Object_InfoCircle_Image">
                                 <param name="colordiffuse">white</param>
@@ -1100,13 +1100,13 @@
                                 <font>font_mini</font>
                                 <label>$VAR[Label_ListItem_Simple]</label>
                                 <align>left</align>
-                                <left>80</left>
+                                <left>160</left>
                                 <include>Color_SelectedText</include>
                                 <visible>![$PARAM[include_detailed_labels]]</visible>
                             </control>
                             <control type="label">
                                 <include>Color_SelectedText</include>
-                                <right>120</right>
+                                <right>240</right>
                                 <include content="Object_Label" condition="$PARAM[include_detailed_labels]">
                                     <param name="label">$VAR[Label_MediaList_Year_DetailedLabels]</param>
                                 </include>
@@ -1119,7 +1119,7 @@
                             </control>
                             <control type="label">
                                 <include>Color_SelectedText</include>
-                                <left>80</left>
+                                <left>160</left>
                                 <right>0</right>
                                 <label>$VAR[Label_MediaList_Rating,            ,]</label>
                                 <align>right</align>
@@ -1133,7 +1133,7 @@
                             <param name="listitem">$PARAM[listitem]</param>
                             <param name="selected">$PARAM[selected]</param>
                             <centertop>50%</centertop>
-                            <centerright>80</centerright>
+                            <centerright>160</centerright>
                             <visible>![$PARAM[variation]]</visible>
                             <visible>String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,artist) | String.IsEqual(ListItem.DBType,album) | String.IsEqual(ListItem.DBType,video) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,song) | String.IsEqual(ListItem.DBType,musicvideo)</visible>
                         </include>
@@ -1142,7 +1142,7 @@
                             <param name="listitem">$PARAM[listitem]</param>
                             <param name="selected">$PARAM[selected]</param>
                             <centertop>50%</centertop>
-                            <centerright>15</centerright>
+                            <centerright>30</centerright>
                             <visible>![String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,artist) | String.IsEqual(ListItem.DBType,album) | String.IsEqual(ListItem.DBType,video) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,song) | String.IsEqual(ListItem.DBType,musicvideo)] | $PARAM[variation]</visible>
                         </include>
                     </control>
@@ -1151,7 +1151,7 @@
                         <visible>$EXP[Exp_IsGenre] | $EXP[Exp_IsStudio] | $EXP[Exp_IsCountry]</visible>
                         <include content="Object_InfoCircle" condition="!$PARAM[selected]">
                             <param name="icon">$VAR[Image_ResourceIcon]</param>
-                            <param name="bordersize">11</param>
+                            <param name="bordersize">22</param>
                             <param name="diffuse">-</param>
                             <param name="fallback">folder.png</param>
                             <param name="role">$VAR[Label_MediaList_Title]</param>
@@ -1159,19 +1159,19 @@
                             <param name="colorbacking">main_fg_12</param>
                             <param name="colordiffuse">main_fg_90</param>
                             <param name="include_labels">$PARAM[include_detailed_labels]</param>
-                            <right>60</right>
+                            <right>120</right>
                             <control type="label">
                                 <font>font_mini_bold</font>
                                 <label>$VAR[Label_ListItem_Simple]</label>
                                 <align>left</align>
-                                <left>80</left>
+                                <left>160</left>
                                 <textcolor>main_fg_90</textcolor>
                                 <visible>![$PARAM[include_detailed_labels]]</visible>
                             </control>
                         </include>
                         <include content="Object_InfoCircle" condition="$PARAM[selected]">
                             <param name="icon">$VAR[Image_ResourceIcon]</param>
-                            <param name="bordersize">11</param>
+                            <param name="bordersize">22</param>
                             <param name="diffuse">-</param>
                             <param name="fallback">folder.png</param>
                             <param name="role">$VAR[Label_MediaList_Title]</param>
@@ -1179,12 +1179,12 @@
                             <param name="textcolor_top">$VAR[ColorSelected]</param>
                             <param name="textcolor_sub">$VAR[ColorSelected]</param>
                             <param name="include_labels">$PARAM[include_detailed_labels]</param>
-                            <right>60</right>
+                            <right>120</right>
                             <control type="label">
                                 <font>font_mini_bold</font>
                                 <label>$VAR[Label_ListItem_Simple]</label>
                                 <align>left</align>
-                                <left>80</left>
+                                <left>160</left>
                                 <include>Color_SelectedText</include>
                                 <visible>![$PARAM[include_detailed_labels]]</visible>
                             </control>
@@ -1194,7 +1194,7 @@
                             <param name="listitem">$PARAM[listitem]</param>
                             <param name="selected">$PARAM[selected]</param>
                             <centertop>50%</centertop>
-                            <centerright>15</centerright>
+                            <centerright>30</centerright>
                         </include>
                     </control>
                 </control>
@@ -1218,10 +1218,10 @@
                 <height>$PARAM[item_h]</height>
 
                 <control type="group">
-                    <left>40</left>
-                    <right>60</right>
+                    <left>80</left>
+                    <right>120</right>
 
-                    <bottom>25</bottom>
+                    <bottom>50</bottom>
 
                     <control type="image">
                         <include>Texture_Menu_Highlight_H</include>
@@ -1229,9 +1229,9 @@
                     </control>
                     <control type="group">
                         <width>$PARAM[misc]</width>
-                        <top>20</top>
-                        <bottom>20</bottom>
-                        <left>20</left>
+                        <top>40</top>
+                        <bottom>40</bottom>
+                        <left>40</left>
                         <include content="Object_ItemBack">
                             <param name="selected">$PARAM[selected]</param>
                             <param name="shadow_colordiffuse">$PARAM[shadow_colordiffuse]</param>
@@ -1253,24 +1253,24 @@
                     </control>
 
                     <control type="group">
-                        <top>-5</top>
-                        <bottom>25</bottom>
+                        <top>-10</top>
+                        <bottom>50</bottom>
                         <left>$PARAM[misc]</left>
                         <control type="group">
                             <top>$PARAM[variation]</top>
                             <bottom>$PARAM[variation]</bottom>
                             <control type="group">
-                                <left>60</left>
-                                <right>40</right>
-                                <top>10</top>
-                                <height>80</height>
+                                <left>120</left>
+                                <right>80</right>
+                                <top>20</top>
+                                <height>160</height>
 
                                 <control type="label">
                                     <label>$VAR[Label_ListItem_Simple]</label>
                                     <font>font_main_bold</font>
                                     <include condition="$PARAM[selected]">Color_SelectedText</include>
                                     <textcolor>main_fg_90</textcolor>
-                                    <right>320</right>
+                                    <right>640</right>
                                 </control>
 
                                 <control type="group">
@@ -1279,7 +1279,7 @@
                                     <control type="group">
                                         <visible>String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,video) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)</visible>
                                         <control type="label">
-                                            <right>150</right>
+                                            <right>300</right>
                                             <font>font_mini</font>
                                             <include condition="$PARAM[selected]">Color_SelectedText</include>
                                             <textcolor>main_fg_70</textcolor>
@@ -1291,11 +1291,11 @@
                                             <param name="listitem">$PARAM[listitem]</param>
                                             <param name="selected">$PARAM[selected]</param>
                                             <centertop>50%</centertop>
-                                            <centerright>120</centerright>
+                                            <centerright>240</centerright>
                                         </include>
                                         <control type="label">
                                             <right>0</right>
-                                            <width>90</width>
+                                            <width>180</width>
                                             <font>font_mini</font>
                                             <include condition="$PARAM[selected]">Color_SelectedText</include>
                                             <textcolor>main_fg_70</textcolor>
@@ -1307,7 +1307,7 @@
                                     <control type="group">
                                         <visible>![String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,video) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)]</visible>
                                         <control type="label">
-                                            <right>60</right>
+                                            <right>120</right>
                                             <font>font_mini</font>
                                             <include condition="$PARAM[selected]">Color_SelectedText</include>
                                             <textcolor>main_fg_70</textcolor>
@@ -1319,7 +1319,7 @@
                                             <param name="listitem">$PARAM[listitem]</param>
                                             <param name="selected">$PARAM[selected]</param>
                                             <centertop>50%</centertop>
-                                            <centerright>15</centerright>
+                                            <centerright>30</centerright>
                                         </include>
                                     </control>
                                 </control>
@@ -1331,10 +1331,10 @@
                                 <label fallback="19055">$VAR[Label_Landscape_Plot]</label>
                                 <font>font_mini_plot</font>
                                 <textcolor>main_fg_70</textcolor>
-                                <top>80</top>
+                                <top>160</top>
                                 <bottom>0</bottom>
-                                <right>40</right>
-                                <left>60</left>
+                                <right>80</right>
+                                <left>120</left>
                                 <autoscroll delay="6000" time="3000" repeat="10000">!Skin.HasSetting(Textboxes.DisableAutoscroll) + $PARAM[selected]</autoscroll>
                             </control>
                         </control>
@@ -1355,8 +1355,8 @@
             </include>
             <control type="label">
                 <include condition="$PARAM[selected]">Color_SelectedText</include>
-                <left>30</left>
-                <right>30</right>
+                <left>60</left>
+                <right>60</right>
                 <textcolor>main_fg_70</textcolor>
                 <selectedcolor>main_fg_70</selectedcolor>
                 <label>$INFO[ListItem.Label]</label>
@@ -1378,68 +1378,68 @@
             </include>
             <control type="group">
                 <control type="group">
-                    <width>140</width>
+                    <width>280</width>
                     <control type="image">
                         <centerleft>50%</centerleft>
-                        <top>10</top>
-                        <height>60</height>
+                        <top>20</top>
+                        <height>120</height>
                         <texture>$INFO[ListItem.Thumb,flags/color/language/,.png]</texture>
                         <aspectratio>keep</aspectratio>
                     </control>
                     <control type="label">
                         <include condition="$PARAM[selected]">Color_SelectedText</include>
                         <align>center</align>
-                        <textoffsetx>20</textoffsetx>
+                        <textoffsetx>40</textoffsetx>
                         <centertop>50%</centertop>
-                        <height>10</height>
+                        <height>20</height>
                         <font>font_hint</font>
                         <textcolor>dialog_fg_70</textcolor>
                         <selectedcolor>dialog_fg_70</selectedcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="group">
-                        <right>12</right>
-                        <centertop>92</centertop>
-                        <height>32</height>
+                        <right>24</right>
+                        <centertop>184</centertop>
+                        <height>64</height>
                         <include content="Object_StarRating">
-                            <width>32</width>
-                            <height>32</height>
+                            <width>64</width>
+                            <height>64</height>
                             <param name="selected">$PARAM[selected]</param>
                             <animation effect="fade" start="100" end="25" condition="Integer.IsLess(ListItem.ActualIcon,5)">Conditional</animation>
                             <right>0</right>
                         </include>
                         <include content="Object_StarRating">
-                            <width>32</width>
-                            <height>32</height>
+                            <width>64</width>
+                            <height>64</height>
                             <param name="selected">$PARAM[selected]</param>
                             <animation effect="fade" start="100" end="25" condition="Integer.IsLess(ListItem.ActualIcon,4)">Conditional</animation>
-                            <right>20</right>
-                        </include>
-                        <include content="Object_StarRating">
-                            <width>32</width>
-                            <height>32</height>
-                            <param name="selected">$PARAM[selected]</param>
-                            <animation effect="fade" start="100" end="25" condition="Integer.IsLess(ListItem.ActualIcon,3)">Conditional</animation>
                             <right>40</right>
                         </include>
                         <include content="Object_StarRating">
-                            <width>32</width>
-                            <height>32</height>
+                            <width>64</width>
+                            <height>64</height>
                             <param name="selected">$PARAM[selected]</param>
-                            <animation effect="fade" start="100" end="25" condition="Integer.IsLess(ListItem.ActualIcon,2)">Conditional</animation>
-                            <right>60</right>
+                            <animation effect="fade" start="100" end="25" condition="Integer.IsLess(ListItem.ActualIcon,3)">Conditional</animation>
+                            <right>80</right>
                         </include>
                         <include content="Object_StarRating">
-                            <width>32</width>
-                            <height>32</height>
+                            <width>64</width>
+                            <height>64</height>
+                            <param name="selected">$PARAM[selected]</param>
+                            <animation effect="fade" start="100" end="25" condition="Integer.IsLess(ListItem.ActualIcon,2)">Conditional</animation>
+                            <right>120</right>
+                        </include>
+                        <include content="Object_StarRating">
+                            <width>64</width>
+                            <height>64</height>
                             <param name="selected">$PARAM[selected]</param>
                             <animation effect="fade" start="100" end="25" condition="Integer.IsLess(ListItem.ActualIcon,1)">Conditional</animation>
-                            <right>80</right>
+                            <right>160</right>
                         </include>
                     </control>
                     <control type="group">
-                        <centerbottom>24</centerbottom>
-                        <height>20</height>
+                        <centerbottom>48</centerbottom>
+                        <height>40</height>
                         <visible>$PARAM[selected]</visible>
                         <control type="label">
                             <font>font_hint_bold</font>
@@ -1471,8 +1471,8 @@
                         </control>
                     </control>
                     <control type="group">
-                        <centerbottom>24</centerbottom>
-                        <height>20</height>
+                        <centerbottom>48</centerbottom>
+                        <height>40</height>
                         <visible>![$PARAM[selected]]</visible>
                         <control type="label">
                             <font>font_hint_bold</font>
@@ -1508,10 +1508,10 @@
                 <include content="Object_Control">
                     <param name="control">textbox</param>
                     <include condition="$PARAM[selected]">Color_SelectedText</include>
-                    <left>150</left>
-                    <right>30</right>
+                    <left>300</left>
+                    <right>60</right>
                     <aligny>center</aligny>
-                    <height>100</height>
+                    <height>200</height>
                     <centertop>50%</centertop>
                     <font>font_mini</font>
                     <textcolor>dialog_fg_70</textcolor>
@@ -1529,18 +1529,18 @@
         <param name="textcolor">dialog_fg</param>
         <definition>
             <control type="group">
-                <right>40</right>
-                <bottom>40</bottom>
+                <right>80</right>
+                <bottom>80</bottom>
                 <control type="image">
-                    <texture border="40" colordiffuse="main_fg_12">common/menu.png</texture>
+                    <texture border="80" colordiffuse="main_fg_12">common/menu.png</texture>
                 </control>
                 <include content="Object_Control" condition="$PARAM[selected]">
                     <param name="control">image</param>
                     <include>Texture_Menu_Highlight_H</include>
                 </include>
                 <control type="group">
-                    <left>40</left>
-                    <right>-40</right>
+                    <left>80</left>
+                    <right>-80</right>
                     <include content="Object_ListItem_Iconic" condition="!$PARAM[selected]">
                         <param name="color">$PARAM[textcolor]_90</param>
                         <param name="item_h">$PARAM[item_h]</param>
@@ -1568,8 +1568,8 @@
                 <include content="Texture_Menu_Highlight_H" condition="$PARAM[detailed]" />
             </include>
             <control type="group">
-                <left>40</left>
-                <right>40</right>
+                <left>80</left>
+                <right>80</right>
                 <control type="group">
                     <visible>!$PARAM[variation]</visible>
                     <include condition="!$PARAM[selected]" content="Object_IsSelected_Checkmark">
@@ -1582,10 +1582,10 @@
                     </include>
                 </control>
                 <control type="group">
-                    <centerright>20</centerright>
+                    <centerright>40</centerright>
                     <centertop>50%</centertop>
-                    <width>56</width>
-                    <height>56</height>
+                    <width>112</width>
+                    <height>112</height>
                     <control type="group">
                         <visible>$PARAM[variation]</visible>
                         <control type="image">
@@ -1593,11 +1593,11 @@
                                 <param name="colordiffuse">$VAR[ColorSelected]</param>
                             </include>
                             <colordiffuse>$PARAM[textcolor]_70</colordiffuse>
-                            <centerright>20</centerright>
+                            <centerright>40</centerright>
                             <centertop>50%</centertop>
                             <texture>$PARAM[icon]</texture>
-                            <width>32</width>
-                            <height>32</height>
+                            <width>64</width>
+                            <height>64</height>
                         </control>
                     </control>
                 </control>
@@ -1610,7 +1610,7 @@
                         <selectedcolor>$PARAM[textcolor]_70</selectedcolor>
                         <disabledcolor>$PARAM[textcolor]_30</disabledcolor>
                         <label>$INFO[ListItem.Label]</label>
-                        <right>60</right>
+                        <right>120</right>
                         <visible>!$PARAM[variation]</visible>
                     </include>
                     <include content="Object_ListItem_Iconic" condition="$PARAM[detailed] + !$PARAM[selected]">
@@ -1663,7 +1663,7 @@
         <param name="misc">false</param>
         <definition>
             <control type="group">
-                <left>-20</left>
+                <left>-40</left>
                 <include content="Object_InfoCircle" condition="$PARAM[detailed]">
                     <param name="include_labels">false</param>
                     <include content="Object_InfoCircle_Image">
@@ -1674,7 +1674,7 @@
                         <param name="colordiffuse">white</param>
                         <param name="icon">$INFO[ListItem.Property(Icon)]</param>
                         <param name="aspectratio">keep</param>
-                        <param name="bordersize">5</param>
+                        <param name="bordersize">10</param>
                     </include>
                 </include>
                 <include content="Object_InfoCircle" condition="!$PARAM[detailed]">
@@ -1687,15 +1687,15 @@
                         <param name="colordiffuse">white</param>
                         <param name="icon">$INFO[ListItem.Icon]</param>
                         <param name="aspectratio">keep</param>
-                        <param name="bordersize">5</param>
+                        <param name="bordersize">10</param>
                     </include>
                 </include>
             </control>
             <control type="group">
                 <left>$PARAM[item_h]</left>
-                <right>40</right>
+                <right>80</right>
                 <control type="group">
-                    <left>10</left>
+                    <left>20</left>
                     <include content="Object_Control" condition="!$PARAM[detailed]">
                         <param name="control">label</param>
                         <include condition="$PARAM[selected]">Color_SelectedText</include>
@@ -1706,10 +1706,10 @@
                     </include>
                     <include content="Object_Control" condition="$PARAM[detailed]">
                         <param name="control">group</param>
-                        <height>60</height>
+                        <height>120</height>
                         <centertop>50%</centertop>
                         <control type="label">
-                            <height>40</height>
+                            <height>80</height>
                             <include condition="$PARAM[selected]">Color_SelectedText</include>
                             <textcolor>dialog_fg_70</textcolor>
                             <selectedcolor>dialog_fg_70</selectedcolor>
@@ -1717,18 +1717,18 @@
                             <label>$INFO[ListItem.Property(Name)]$INFO[ListItem.Property(Number), (,)]</label>
                         </control>
                         <control type="label">
-                            <bottom>5</bottom>
+                            <bottom>10</bottom>
                             <font>font_hint_bold</font>
-                            <height>20</height>
+                            <height>40</height>
                             <include condition="$PARAM[selected]">Color_SelectedText</include>
                             <textcolor>dialog_fg_30</textcolor>
                             <selectedcolor>dialog_fg_30</selectedcolor>
                             <label>$LOCALIZE[19210]: $INFO[ListItem.Property(ClientName)] </label>
                         </control>
                         <control type="image">
-                            <right>-20</right>
-                            <width>64</width>
-                            <height>64</height>
+                            <right>-40</right>
+                            <width>128</width>
+                            <height>128</height>
                             <centertop>50%</centertop>
                             <include condition="$PARAM[selected]" content="Object_ColorDiffuse">
                                 <param name="colordiffuse">$VAR[ColorSelected]</param>
@@ -1753,13 +1753,13 @@
                 <height>$PARAM[item_h]</height>
                 <include content="Object_Control" condition="$PARAM[selected]">
                     <param name="control">image</param>
-                    <include content="Dimension_Padding"><param name="pad">-1</param></include>
+                    <include content="Dimension_Padding"><param name="pad">-2</param></include>
                     <include>Texture_Box_Highlight_V</include>
                 </include>
                 <include condition="!$PARAM[selected]">Part_Box</include>
                 <control type="group">
                     <include content="Object_Bottom" condition="$PARAM[detailed]">
-                        <param name="bottom">40</param>
+                        <param name="bottom">80</param>
                     </include>
                     <control type="image">
                         <texture background="true">$INFO[ListItem.Icon]</texture>
@@ -1782,11 +1782,11 @@
                         <include condition="$PARAM[selected]">Color_SelectedText</include>
                         <textcolor>dialog_fg_90</textcolor>
                         <label>$INFO[ListItem.Label]</label>
-                        <left>20</left>
-                        <right>20</right>
-                        <bottom>10</bottom>
+                        <left>40</left>
+                        <right>40</right>
+                        <bottom>20</bottom>
                         <align>center</align>
-                        <height>20</height>
+                        <height>40</height>
                         <font>font_tiny</font>
                         <aligny>center</aligny>
                     </control>
@@ -1799,7 +1799,7 @@
         </definition>
     </include>
 
-    <include name="Layout_Iconic_Pad"><right>40</right></include>
+    <include name="Layout_Iconic_Pad"><right>80</right></include>
     <include name="Layout_Iconic">
         <param name="selected">false</param>
         <param name="misc">false</param>
@@ -1822,12 +1822,12 @@
                 <control type="group">
                     <include condition="$PARAM[detailed]">Layout_Iconic_Pad</include>
                     <control type="group">
-                        <left>20</left>
+                        <left>40</left>
                         <width>$PARAM[item_h]</width>
                         <control type="image">
                             <texture background="true" fallback="DefaultFolder.png" diffuse="diffuse/circle/provider_circle.png">$INFO[ListItem.Icon]</texture>
                             <aspectratio>keep</aspectratio>
-                            <bordersize>20</bordersize>
+                            <bordersize>40</bordersize>
                             <visible>![String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)]</visible>
                         </control>
                         <control type="group">
@@ -1856,8 +1856,8 @@
                             <selectedcolor>$PARAM[textcolor]_70</selectedcolor>
                             <label>$INFO[ListItem.Label]</label>
                             <textoffsetx>0</textoffsetx>
-                            <left>20</left>
-                            <right>40</right>
+                            <left>40</left>
+                            <right>80</right>
                             <align>left</align>
                             <font>font_main</font>
                         </control>
@@ -1868,8 +1868,8 @@
                             <selectedcolor>$PARAM[textcolor]_70</selectedcolor>
                             <label>$INFO[ListItem.Label2]</label>
                             <textoffsetx>0</textoffsetx>
-                            <left>100</left>
-                            <right>40</right>
+                            <left>200</left>
+                            <right>80</right>
                             <align>right</align>
                             <font>font_main</font>
                         </control>
@@ -1877,8 +1877,8 @@
                 </control>
                 <include content="Object_Control" condition="$PARAM[detailed] + !$PARAM[misc]">
                     <param name="control">group</param>
-                    <right>40</right>
-                    <width>24</width>
+                    <right>80</right>
+                    <width>48</width>
                     <include condition="!$PARAM[selected]" content="Object_IsSelected_Checkmark">
                         <param name="color_off">$PARAM[textcolor]_30</param>
                         <param name="color_on">$PARAM[textcolor]_70</param>
@@ -1956,7 +1956,7 @@
                     <param name="control">group</param>
                     <visible>!String.IsEqual($PARAM[listitem].DBType,actor) + !String.IsEqual($PARAM[listitem].DBType,video) + String.IsEmpty($PARAM[listitem].Property(role)) + ![$PARAM[detailed]]</visible>
                     <include content="Layout_Labels">
-                        <param name="top">10</param>
+                        <param name="top">20</param>
                         <param name="item_h">$PARAM[item_h]</param>
                         <param name="affix">$PARAM[affix]</param>
                         <param name="listitem">$PARAM[listitem]</param>
@@ -2021,12 +2021,12 @@
                     <control type="image">
                         <texture background="true" diffuse="$PARAM[diffuse]">$VAR[Image_Clearlogo$PARAM[affix]]</texture>
                         <aspectratio scalediffuse="false" align="left">keep</aspectratio>
-                        <bordersize>20</bordersize>
+                        <bordersize>40</bordersize>
                         <visible>String.IsEmpty($PARAM[listitem].Art(banner)) + String.IsEmpty($PARAM[listitem].Art(tvshow.banner)) + String.IsEmpty($PARAM[listitem].Art(season.banner))</visible>
                     </control>
                 </control>
                 <include content="Layout_Labels" condition="$PARAM[show_labels] + ![$PARAM[hide_labels]]">
-                    <param name="top">10</param>
+                    <param name="top">20</param>
                     <param name="item_h">$PARAM[item_h]</param>
                     <param name="affix">$PARAM[affix]</param>
                     <param name="listitem">$PARAM[listitem]</param>
@@ -2066,11 +2066,11 @@
                 <control type="group">
                     <control type="image">
                         <include>Texture_Shadow_40</include>
-                        <texture colordiffuse="black" border="20">common/box.png</texture>
+                        <texture colordiffuse="black" border="40">common/box.png</texture>
                     </control>
                     <control type="image">
                         <include content="Dimension_Padding">
-                            <param name="pad">40</param>
+                            <param name="pad">80</param>
                         </include>
                         <aspectratio scalediffuse="false">keep</aspectratio>
                         <texture background="true" diffuse="diffuse/landscape_w1140_h680.png">$INFO[ListItem.Icon]</texture>
@@ -2129,7 +2129,7 @@
                         <textcolor>main_fg_70</textcolor>
                         <label>$INFO[$PARAM[listitem].$PARAM[listitem_label]]</label>
                         <include content="Dimension_Padding">
-                            <param name="pad">20</param>
+                            <param name="pad">40</param>
                         </include>
                         <align>center</align>
                         <aligny>center</aligny>
@@ -2159,7 +2159,7 @@
                     <param name="control">group</param>
                     <visible>!String.IsEqual($PARAM[listitem].DBType,actor) + !String.IsEqual($PARAM[listitem].DBType,video) + String.IsEmpty($PARAM[listitem].Property(role)) + ![$PARAM[detailed]]</visible>
                     <include content="Layout_Labels">
-                        <param name="top">10</param>
+                        <param name="top">20</param>
                         <param name="item_h">$PARAM[item_h]</param>
                         <param name="affix">$PARAM[affix]</param>
                         <param name="listitem">$PARAM[listitem]</param>
@@ -2171,9 +2171,9 @@
                 <control type="group">
                     <visible>String.IsEqual($PARAM[listitem].DBType,actor) | String.IsEqual($PARAM[listitem].DBType,video) | !String.IsEmpty($PARAM[listitem].Property(role)) | $PARAM[detailed]</visible>
                     <include content="Layout_Labels">
-                        <param name="top">-85</param>
-                        <param name="left">20</param>
-                        <param name="right">20</param>
+                        <param name="top">-170</param>
+                        <param name="left">40</param>
+                        <param name="right">40</param>
                         <param name="item_h">$PARAM[item_h]</param>
                         <param name="affix">$PARAM[affix]</param>
                         <param name="listitem">$PARAM[listitem]</param>
@@ -2221,17 +2221,17 @@
                 <width>$PARAM[item_w]</width>
                 <height>$PARAM[item_h]</height>
                 <control type="group">
-                    <top>-11</top>
-                    <height>80</height>
-                    <width>400</width>
+                    <top>-22</top>
+                    <height>160</height>
+                    <width>800</width>
                     <include content="Object_Control" condition="$PARAM[selected]">
                         <param name="control">image</param>
                         <include>Texture_Menu_Highlight_H</include>
-                        <left>-20</left>
-                        <right>-20</right>
+                        <left>-40</left>
+                        <right>-40</right>
                     </include>
                     <control type="group">
-                        <left>-40</left>
+                        <left>-80</left>
                         <include content="Object_InfoCircle" condition="$PARAM[selected]">
                             <param name="icon">$PARAM[icon]</param>
                             <param name="role">$INFO[ListItem.Label]</param>
@@ -2252,8 +2252,8 @@
                     <label>$INFO[ListItem.Plot]$INFO[ListItem.Property(plotlabel)]</label>
                     <autoscroll delay="6000" time="3000" repeat="10000">!Skin.HasSetting(Textboxes.DisableAutoscroll) + $PARAM[selected]</autoscroll>
                     <aligny>top</aligny>
-                    <top>90</top>
-                    <bottom>-5</bottom>
+                    <top>180</top>
+                    <bottom>-10</bottom>
                 </control>
             </control>
         </definition>
@@ -2326,7 +2326,7 @@
                     </include>
                 </control>
                 <include content="Layout_Labels" condition="![$PARAM[variation]] + ![$PARAM[hide_labels]]">
-                    <param name="top">10</param>
+                    <param name="top">20</param>
                     <param name="item_h">$PARAM[item_h]</param>
                     <param name="affix">$PARAM[affix]</param>
                     <param name="listitem">$PARAM[listitem]</param>
@@ -2363,8 +2363,8 @@
                     <width>$PARAM[item_h]</width>
                     <height>$PARAM[item_h]</height>
                     <control type="image">
-                        <include content="Dimension_Padding"><param name="pad">-40</param></include>
-                        <bordersize>40</bordersize>
+                        <include content="Dimension_Padding"><param name="pad">-80</param></include>
+                        <bordersize>80</bordersize>
                         <bordertexture colordiffuse="shadow_hard">shadows/$PARAM[diffuse]-shadow-40.png</bordertexture>
                         <texture colordiffuse="main_fg_12">diffuse/circle/$PARAM[diffuse].png</texture>
                     </control>
@@ -2372,7 +2372,7 @@
 
                     <include content="Object_Control" condition="[$PARAM[selected] | $PARAM[focus_dynamic]]">
                         <param name="control">image</param>
-                        <bordersize>-6</bordersize>
+                        <bordersize>-12</bordersize>
                         <include>Texture_Circle_Highlight_V</include>
                         <include content="Object_Visible_Focused" condition="$PARAM[focus_dynamic]">
                             <param name="focus_condition">$PARAM[focus_condition]</param>
@@ -2393,8 +2393,8 @@
                     <control type="group">
                         <centertop>15%</centertop>
                         <centerright>15%</centerright>
-                        <height>64</height>
-                        <width>64</width>
+                        <height>128</height>
+                        <width>128</width>
                         <include content="Object_Indicator">
                             <param name="top">0</param>
                             <param name="right">0</param>
@@ -2410,7 +2410,7 @@
 
                 <!-- Labels below the circle, centred under it -->
                 <include content="Layout_Labels" condition="$PARAM[show_labels] + ![$PARAM[hide_labels]]">
-                    <param name="top">10</param>
+                    <param name="top">20</param>
                     <param name="item_h">$PARAM[item_h]</param>
                     <param name="affix">$PARAM[affix]</param>
                     <param name="listitem">$PARAM[listitem]</param>
@@ -2429,10 +2429,10 @@
         <param name="use_label2">false</param>
         <param name="align">left</param>
         <param name="aligny">top</param>
-        <param name="textbox_offset_y">7</param>
+        <param name="textbox_offset_y">14</param>
         <definition>
             <control type="image">
-                <texture border="20" colordiffuse="e7ffffff">common/poster_fade.png</texture>
+                <texture border="40" colordiffuse="e7ffffff">common/poster_fade.png</texture>
                 <visible>$PARAM[fade]</visible>
                 <height>$PARAM[item_h]</height>
             </control>
@@ -2443,13 +2443,13 @@
                     <top>$PARAM[top]</top>
                     <left>$PARAM[left]</left>
                     <right>$PARAM[right]</right>
-                    <height>80</height>
+                    <height>160</height>
 
                     <!-- Simple: the title (wraps to a second line when long) -->
                     <include content="Object_Control" condition="![$PARAM[include_detailed_labels]] + ![$PARAM[use_label2]] + ![$PARAM[use_label]] + String.IsEqual(Skin.Font,Readable (Large Text))">
                         <param name="control">textbox</param>
-                        <top>3</top>
-                        <bottom>3</bottom>
+                        <top>6</top>
+                        <bottom>6</bottom>
                         <aligny>$PARAM[aligny]</aligny>
                         <font>font_mini</font>
                         <label>$VAR[Label_ListItem_Simple$PARAM[affix]]</label>
@@ -2608,7 +2608,7 @@
 
                 <!-- Detailed (scaled art) rows skip the labels unless the row asks for them (Board) -->
                 <include content="Layout_Labels" condition="[![$PARAM[detailed]] | $PARAM[show_labels]] + ![$PARAM[hide_labels]]">
-                    <param name="top">10</param>
+                    <param name="top">20</param>
                     <param name="item_h">$PARAM[item_h]</param>
                     <param name="affix">$PARAM[affix]</param>
                     <param name="listitem">$PARAM[listitem]</param>

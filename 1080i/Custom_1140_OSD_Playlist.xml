@@ -55,7 +55,7 @@
                     <param name="visible">Container(7000).IsUpdating</param>
                     <param name="include">List_Landscape_Row</param>
                     <left>view_pad</left>
-                    <top>-150</top>
+                    <top>-300</top>
                 </include>
 
             </control>

@@ -64,7 +64,7 @@ class PosterWidgetLabelTests(unittest.TestCase):
         self.assertIn("![$PARAM[detailed]]", block.findtext("visible"))
         self.assertIn("!String.IsEqual($PARAM[listitem].DBType,actor)", block.findtext("visible"))
         labels = block.find("include[@content='Layout_Labels']")
-        self.assertEqual("10", labels.findtext("param[@name='top']"))
+        self.assertEqual("20", labels.findtext("param[@name='top']"))
         # Layout_Labels switches between title and title + subtitle on Text labels.
         shared = _include("Includes_Layouts.xml", "Layout_Labels")
         self.assertEqual(

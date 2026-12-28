@@ -12,8 +12,8 @@ from pathlib import Path
 SKIN_ROOT = Path(__file__).resolve().parents[1]
 SKIN = SKIN_ROOT / "1080i"
 DATA = SKIN_ROOT / "shortcuts" / "generator" / "data"
-SCREEN_H = 1080
-SCREEN_W = 1920
+SCREEN_H = 2160
+SCREEN_W = 3840
 
 
 def _root(path):
@@ -256,14 +256,14 @@ class HubWallLabelTests(unittest.TestCase):
         self.assertEqual(off, row.findtext("param[@name='hide_labels']"))
         self.assertIsNone(row.find("param[@name='itemlayout_h']"))
         busy = [b for b in _include("Includes_Hubs.xml", "Hub_Wall_Grid").findall("include") if b.get("content") == "Widget_Busy"]
-        self.assertEqual(["250", "600"], [b.findtext("top") for b in busy])
+        self.assertEqual(["500", "1200"], [b.findtext("top") for b in busy])
         self.assertTrue(all(b.findtext("param[@name='include']") == "$PARAM[busy_include]" for b in busy))
 
     def test_two_whole_rows_with_labels_on_and_off(self):
         c = _constants()
         cell = float(c["view_poster_itemlayout_h"])
-        top, inset = 290, float(c["view_bar"])
-        label_end = 10 + 80 - 7  # Layout_Labels: block top 10, height 80, textbox inset 7
+        top, inset = 580, float(c["view_bar"])
+        label_end = 20 + 160 - 14  # Layout_Labels: block top 10, height 80, textbox inset 7
         for tile in (float(c["view_poster_item_h"]), float(c["view_poster_labelled_item_h"])):
             self.assertLessEqual(top + inset + cell + tile + label_end, SCREEN_H, tile)
         # Off keeps the 3.8.0 geometry; on, the tile gives one rhythm step to the labels:
@@ -277,7 +277,7 @@ class PosterWallDetailsMathsTests(unittest.TestCase):
         c = _constants()
         top, height = float(c["view_poster_wall_grid_t"]), float(c["view_poster_wall_grid_h"])
         cell, inset = float(c["view_poster_wall_itemlayout_h"]), float(c["view_poster_wall_offset_y"])
-        label_end = 10 + 80 - 7
+        label_end = 20 + 160 - 14
         self.assertLessEqual(top + height, SCREEN_H)
         self.assertEqual(3, math.floor(height / cell))
         # Fourth row starts exactly where the grid clips
@@ -310,7 +310,7 @@ class RowScrollbarTests(unittest.TestCase):
         self.assertEqual("view_pad", group.findtext("bottom"))
         self.assertEqual("scrollbar_w", group.findtext("height"))
         bar_top = SCREEN_H - float(c["view_pad"]) - float(c["scrollbar_w"])
-        label_block_end = float(c["view_row"]) + float(c["view_pad"]) + float(c["view_poster_item_h"]) + 10 + 80
+        label_block_end = float(c["view_row"]) + float(c["view_pad"]) + float(c["view_poster_item_h"]) + 20 + 160
         self.assertGreaterEqual(bar_top, label_block_end)
         sub = _include("Includes_Views.xml", "View_Line_SubLabel").find("control")
         # Footer bar spans 960-1000; the sublabel is centred on the bar (990-1000)

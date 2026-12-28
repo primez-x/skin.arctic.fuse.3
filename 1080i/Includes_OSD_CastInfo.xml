@@ -2,17 +2,17 @@
 <includes>
 
     <include name="OSD_Info_Dimensions">
-        <height>400</height>
+        <height>800</height>
         <bottom>view_pad</bottom>
     </include>
 
     <include name="OSD_List_Dimensions">
-        <height>450</height>
-        <bottom>100</bottom>
+        <height>900</height>
+        <bottom>200</bottom>
     </include>
 
     <include name="OSD_View_Line">
-        <param name="top">-140</param>
+        <param name="top">-280</param>
         <definition>
             <include content="View_Line">
                 <param name="label">$PARAM[label]</param>
@@ -33,8 +33,8 @@
         <param name="visible">true</param>
         <definition>
             <control type="group">
-                <height>60</height>
-                <centerbottom>20</centerbottom>
+                <height>120</height>
+                <centerbottom>40</centerbottom>
                 <left>view_pad</left>
                 <right>view_pad</right>
 
@@ -42,9 +42,9 @@
 
                 <control type="group">
                     <centertop>50%</centertop>
-                    <height>80</height>
-                    <left>-40</left>
-                    <width>460</width>
+                    <height>160</height>
+                    <left>-80</left>
+                    <width>920</width>
                     <include content="Object_InfoCircle">
                         <param name="icon">$PARAM[fallback_icon]</param>
                         <param name="role">$PARAM[role]</param>
@@ -63,8 +63,8 @@
                 <control type="label">
                     <wrapmultiline>true</wrapmultiline>
                     <top>0</top>
-                    <bottom>4</bottom>
-                    <left>460</left>
+                    <bottom>8</bottom>
+                    <left>920</left>
                     <right>0</right>
                     <label>$PARAM[text]</label>
                     <font>font_mini</font>

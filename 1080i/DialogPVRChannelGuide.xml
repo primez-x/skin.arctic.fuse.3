@@ -17,7 +17,7 @@
                     <include condition="!Window.IsMedia">Animation_OSD_Dialog_VisibleChange</include>
 
                     <include content="Object_Bottom" condition="Window.IsMedia">
-                        <param name="bottom">20</param>
+                        <param name="bottom">40</param>
                     </include>
 
                     <include>OSD_Info_Dimensions</include>
@@ -30,8 +30,8 @@
                         <visible>Integer.IsEqual(Container(11).NumItems,0)</visible>
                         <include>Object_ItemBack</include>
                         <control type="image">
-                            <width>128</width>
-                            <height>128</height>
+                            <width>256</width>
+                            <height>256</height>
                             <centerleft>50%</centerleft>
                             <centertop>50%</centertop>
                             <texture colordiffuse="panel_fg_70">resource://resource.images.arctic.fuse.3/extras/icons/image.png</texture>
@@ -75,14 +75,14 @@
                     </include>
                 </control>
                 <control type="group">
-                    <height>80</height>
+                    <height>160</height>
                     <left>view_pad</left>
-                    <centerbottom>100</centerbottom>
+                    <centerbottom>200</centerbottom>
                     <control type="group">
                         <animation effect="fade" start="100" end="30" condition="true">Conditional</animation>
                         <include content="View_Line">
                             <param name="label">$VAR[Label_Channel_C11]</param>
-                            <param name="top">20</param>
+                            <param name="top">40</param>
                             <param name="left">0</param>
                         </include>
                     </control>

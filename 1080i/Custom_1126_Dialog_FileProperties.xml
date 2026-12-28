@@ -6,7 +6,7 @@
 
         <include content="DialogPictureInfo">
             <param name="dialog_size">Dimension_DialogMainMenu</param>
-            <param name="dialog_right">693</param>
+            <param name="dialog_right">1386</param>
             <param name="include_items">DialogProcessInfo_FileDetails_Items</param>
             <param name="icon">$INFO[Window.Property(icon)]</param>
             <param name="header">$INFO[Window.Property(header)]</param>

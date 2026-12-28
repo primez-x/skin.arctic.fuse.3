@@ -4,33 +4,33 @@
     <include name="Texture_Shadow_20">
         <param name="colordiffuse">shadow_hard</param>
         <definition>
-            <include content="Dimension_Padding"><param name="pad">-20</param></include>
-            <bordersize>20</bordersize>
-            <bordertexture border="40" colordiffuse="$PARAM[colordiffuse]">shadows/shadow-20.png</bordertexture>
+            <include content="Dimension_Padding"><param name="pad">-40</param></include>
+            <bordersize>40</bordersize>
+            <bordertexture border="80" colordiffuse="$PARAM[colordiffuse]">shadows/shadow-20.png</bordertexture>
         </definition>
     </include>
 
     <include name="Texture_Shadow_40">
         <param name="colordiffuse">shadow_hard</param>
         <definition>
-            <include content="Dimension_Padding"><param name="pad">-40</param></include>
-            <bordersize>40</bordersize>
-            <bordertexture border="60" colordiffuse="$PARAM[colordiffuse]">shadows/shadow-40.png</bordertexture>
+            <include content="Dimension_Padding"><param name="pad">-80</param></include>
+            <bordersize>80</bordersize>
+            <bordertexture border="120" colordiffuse="$PARAM[colordiffuse]">shadows/shadow-40.png</bordertexture>
         </definition>
     </include>
 
     <include name="Texture_Shadow_80">
         <param name="colordiffuse">shadow_hard</param>
         <definition>
-            <include content="Dimension_Padding"><param name="pad">-80</param></include>
-            <bordersize>80</bordersize>
-            <bordertexture border="100" colordiffuse="$PARAM[colordiffuse]">shadows/shadow-80.png</bordertexture>
+            <include content="Dimension_Padding"><param name="pad">-160</param></include>
+            <bordersize>160</bordersize>
+            <bordertexture border="200" colordiffuse="$PARAM[colordiffuse]">shadows/shadow-80.png</bordertexture>
         </definition>
     </include>
 
     <include name="Texture_Shadow_Provider">
-        <include content="Dimension_Padding"><param name="pad">-40</param></include>
-        <bordersize>40</bordersize>
+        <include content="Dimension_Padding"><param name="pad">-80</param></include>
+        <bordersize>80</bordersize>
         <bordertexture colordiffuse="shadow_soft">shadows/circle_provider.png</bordertexture>
     </include>
 
@@ -39,47 +39,47 @@
     </include>
     <!-- Detail page action pills share the fill of the action circles in both states. -->
     <include name="Texture_DialogInfo_Action">
-        <texturenofocus colordiffuse="dialog_fg_12" border="26">common/pill.png</texturenofocus>
-        <texturefocus colordiffuse="$VAR[ColorHighlight]" border="26">common/pill.png</texturefocus>
+        <texturenofocus colordiffuse="dialog_fg_12" border="52">common/pill.png</texturenofocus>
+        <texturefocus colordiffuse="$VAR[ColorHighlight]" border="52">common/pill.png</texturefocus>
     </include>
     <include name="Texture_Highlight_ToggleButton_Settings">
-        <texturefocus colordiffuse="$VAR[ColorSettingsToggleButtonHighlight]" border="26">common/pill.png</texturefocus>
-        <alttexturefocus colordiffuse="$VAR[ColorSettingsToggleButtonHighlight]" border="26">common/pill.png</alttexturefocus>
+        <texturefocus colordiffuse="$VAR[ColorSettingsToggleButtonHighlight]" border="52">common/pill.png</texturefocus>
+        <alttexturefocus colordiffuse="$VAR[ColorSettingsToggleButtonHighlight]" border="52">common/pill.png</alttexturefocus>
     </include>
     <include name="Texture_Highlight_Underline_H">
-        <texturefocus border="10" colordiffuse="$VAR[ColorHighlight]">common/underline.png</texturefocus>
-        <alttexturefocus border="10" colordiffuse="$VAR[ColorHighlight]">common/underline.png</alttexturefocus>
-        <alttexturenofocus border="10" colordiffuse="main_back">common/underline.png</alttexturenofocus>
+        <texturefocus border="20" colordiffuse="$VAR[ColorHighlight]">common/underline.png</texturefocus>
+        <alttexturefocus border="20" colordiffuse="$VAR[ColorHighlight]">common/underline.png</alttexturefocus>
+        <alttexturenofocus border="20" colordiffuse="main_back">common/underline.png</alttexturenofocus>
         <texturenofocus />
     </include>
     <include name="Texture_Highlight_Underline_FakeFocus_H">
-        <texturefocus border="10" colordiffuse="$VAR[ColorHighlight]">common/underline.png</texturefocus>
-        <alttexturefocus border="10" colordiffuse="$VAR[ColorHighlight]">common/underline.png</alttexturefocus>
-        <texturenofocus border="10" colordiffuse="$VAR[ColorHighlight]">common/underline.png</texturenofocus>
-        <alttexturenofocus border="10" colordiffuse="$VAR[ColorHighlight]">common/underline.png</alttexturenofocus>
+        <texturefocus border="20" colordiffuse="$VAR[ColorHighlight]">common/underline.png</texturefocus>
+        <alttexturefocus border="20" colordiffuse="$VAR[ColorHighlight]">common/underline.png</alttexturefocus>
+        <texturenofocus border="20" colordiffuse="$VAR[ColorHighlight]">common/underline.png</texturenofocus>
+        <alttexturenofocus border="20" colordiffuse="$VAR[ColorHighlight]">common/underline.png</alttexturenofocus>
     </include>
 
 
     <include name="Texture_Highlight_Scrollbar_V">
-        <texture border="4" colordiffuse="$VAR[ColorHighlight]">common/scrollh.png</texture>
+        <texture border="8" colordiffuse="$VAR[ColorHighlight]">common/scrollh.png</texture>
     </include>
     <include name="Texture_Scrollbar_H">
-        <texturesliderbarfocus border="4" colordiffuse="$VAR[ColorHighlight]">common/scrollh.png</texturesliderbarfocus>
+        <texturesliderbarfocus border="8" colordiffuse="$VAR[ColorHighlight]">common/scrollh.png</texturesliderbarfocus>
     </include>
     <include name="Texture_Scrollbar_SliderBar_H">
-        <texturesliderbar border="4" colordiffuse="$VAR[ColorHighlight]">common/scrollh.png</texturesliderbar>
+        <texturesliderbar border="8" colordiffuse="$VAR[ColorHighlight]">common/scrollh.png</texturesliderbar>
     </include>
     <include name="Texture_Scrollbar_V">
-        <texturesliderbarfocus border="4" colordiffuse="$VAR[ColorHighlight]">common/scrollv.png</texturesliderbarfocus>
+        <texturesliderbarfocus border="8" colordiffuse="$VAR[ColorHighlight]">common/scrollv.png</texturesliderbarfocus>
     </include>
     <include name="Texture_Scrollbar_SliderBar_V">
-        <texturesliderbar border="4" colordiffuse="$VAR[ColorHighlight]">common/scrollv.png</texturesliderbar>
+        <texturesliderbar border="8" colordiffuse="$VAR[ColorHighlight]">common/scrollv.png</texturesliderbar>
     </include>
     <include name="Texture_Box_Highlight_V">
-        <texture border="20" colordiffuse="$VAR[ColorHighlight]">common/box.png</texture>
+        <texture border="40" colordiffuse="$VAR[ColorHighlight]">common/box.png</texture>
     </include>
     <include name="Texture_Menu_Highlight_H">
-        <param name="border">40</param>
+        <param name="border">80</param>
         <definition>
             <texture border="$PARAM[border]" colordiffuse="$VAR[ColorHighlight]">common/menu.png</texture>
         </definition>
@@ -88,7 +88,7 @@
     <include name="Texture_Menu_Highlight_Row">
         <centertop>50%</centertop>
         <height>pill_h</height>
-        <texture border="26" colordiffuse="$VAR[ColorHighlight]">common/pill.png</texture>
+        <texture border="52" colordiffuse="$VAR[ColorHighlight]">common/pill.png</texture>
     </include>
     <include name="Texture_Circle_Highlight_H">
         <texture colordiffuse="$VAR[ColorHighlight]">common/circle.png</texture>
@@ -100,21 +100,21 @@
         <texturefocus colordiffuse="$VAR[ColorHighlight]">common/circle.png</texturefocus>
     </include>
     <include name="Texture_CircleButtonDialog_Highlight_Focus_V">
-        <texturefocus colordiffuse="$VAR[ColorHighlight]" border="80">common/circlebutton.png</texturefocus>
+        <texturefocus colordiffuse="$VAR[ColorHighlight]" border="160">common/circlebutton.png</texturefocus>
     </include>
     <include name="Texture_SelectBox_Thin">
-        <texture border="20" colordiffuse="$VAR[ColorHighlight]">common/selectbox_thin.png</texture>
+        <texture border="40" colordiffuse="$VAR[ColorHighlight]">common/selectbox_thin.png</texture>
     </include>
     <include name="Texture_KeyboardButton">
         <texturefocus colordiffuse="$VAR[ColorHighlight]">common/circle.png</texturefocus>
     </include>
     <include name="Texture_Button">
-        <texturenofocus colordiffuse="$VAR[Color_DialogBorder]" border="26">common/pill.png</texturenofocus>
-        <texturefocus border="26" colordiffuse="$VAR[ColorHighlight]">common/pill.png</texturefocus>
+        <texturenofocus colordiffuse="$VAR[Color_DialogBorder]" border="52">common/pill.png</texturenofocus>
+        <texturefocus border="52" colordiffuse="$VAR[ColorHighlight]">common/pill.png</texturefocus>
     </include>
     <include name="Texture_ToggleButton">
-        <alttexturenofocus colordiffuse="main_bg_12" border="26">common/pill.png</alttexturenofocus>
-        <alttexturefocus border="26" colordiffuse="$VAR[ColorHighlight]">common/pill.png</alttexturefocus>
+        <alttexturenofocus colordiffuse="main_bg_12" border="52">common/pill.png</alttexturenofocus>
+        <alttexturefocus border="52" colordiffuse="$VAR[ColorHighlight]">common/pill.png</alttexturefocus>
     </include>
 
     <include name="Defs_BusySpinner_Image">

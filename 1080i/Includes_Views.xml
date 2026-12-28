@@ -11,7 +11,7 @@
             <textcolor>main_fg_100</textcolor>
             <font>font_main_bold</font>
             <width>auto</width>
-            <height>80</height>
+            <height>160</height>
         </control>
     </include>
 
@@ -26,8 +26,8 @@
             <font>font_hint_bold</font>
             <width>auto</width>
             <!-- Centred on the horizontal scrollbar (view_pad + scrollbar_w from the bottom) -->
-            <centertop>35</centertop>
-            <height>40</height>
+            <centertop>70</centertop>
+            <height>80</height>
             <visible>$PARAM[visible]</visible>
         </control>
     </include>
@@ -43,11 +43,11 @@
 
     <include name="View_Line_Divider">
         <param name="align">left</param>
-        <param name="width">720</param>
+        <param name="width">1440</param>
         <definition>
             <control type="image">
-                <height>1</height>
-                <centerbottom>10</centerbottom>
+                <height>2</height>
+                <centerbottom>20</centerbottom>
                 <width>$PARAM[width]</width>
                 <include>View_Line_Divider_$PARAM[align]</include>
             </control>
@@ -60,7 +60,7 @@
         <param name="haspath">false</param>
         <param name="textcolor">main_fg_90</param>
         <param name="subtextcolor">main_fg_70</param>
-        <param name="top">520</param>
+        <param name="top">1040</param>
         <param name="visible">true</param>
         <param name="left">view_pad</param>
         <param name="right">view_pad</param>
@@ -72,14 +72,14 @@
 
             <control type="group">
                 <top>$PARAM[top]</top>
-                <height>40</height>
+                <height>80</height>
                 <left>$PARAM[left]</left>
                 <right>$PARAM[right]</right>
                 <visible>$PARAM[visible]</visible>
 
                 <control type="group">
                     <centertop>0</centertop>
-                    <height>80</height>
+                    <height>160</height>
                     <include content="View_Line_Label">
                         <param name="label">$PARAM[label]</param>
                         <param name="align">$PARAM[align]</param>
@@ -99,8 +99,8 @@
                 <control type="grouplist">
                     <orientation>horizontal</orientation>
                     <align>$PARAM[align]</align>
-                    <itemgap>8</itemgap>
-                    <width>720</width>
+                    <itemgap>16</itemgap>
+                    <width>1440</width>
                     <include content="View_Line_SubLabel" condition="$PARAM[use_subtext]">
                         <param name="label">$PARAM[sublabel]</param>
                         <param name="align">$PARAM[align]</param>
@@ -120,9 +120,9 @@
 
     <include name="View_Line_Spinner">
         <control type="grouplist">
-            <itemgap>20</itemgap>
+            <itemgap>40</itemgap>
             <orientation>horizontal</orientation>
-            <height>80</height>
+            <height>160</height>
             <!-- A hidden child keeps the looping rotation running; hiding the group stops the rotation.
                  The Hidden delay outlasts the icon's 400 ms fade out, so the icon finishes hiding
                  and plays the delayed fade in on the next show. -->
@@ -137,11 +137,11 @@
                 <animation effect="fade" start="0" end="0" condition="true">Conditional</animation>
             </control>
             <control type="image">
-                <width>32</width>
-                <height>32</height>
+                <width>64</width>
+                <height>64</height>
                 <aspectratio>keep</aspectratio>
-                <centertop>42</centertop>
-                <bordersize>-16</bordersize>
+                <centertop>84</centertop>
+                <bordersize>-32</bordersize>
                 <texture colordiffuse="$PARAM[textcolor]">resource://resource.images.arctic.fuse.3/extras/icons/update.png</texture>
                 <animation effect="rotate" start="0" end="-180" time="1200" delay="1200" loop="true" center="auto" tween="back" condition="true">Conditional</animation>
                 <animation effect="fade" start="0" end="100" delay="1600" time="1" reversible="true">Visible</animation>
@@ -181,11 +181,11 @@
         <param name="visible">false</param>
         <definition>
             <control type="group">
-                <width>54</width>
-                <height>33</height>
+                <width>108</width>
+                <height>66</height>
                 <control type="label">
-                    <width>54</width>
-                    <height>33</height>
+                    <width>108</width>
+                    <height>66</height>
                     <font>font_mini</font>
                     <label>$PARAM[label]</label>
                     <align>center</align>
@@ -194,8 +194,8 @@
                     <visible>!Control.HasFocus(611) + ![$PARAM[visible]]</visible>
                 </control>
                 <control type="label">
-                    <width>54</width>
-                    <height>33</height>
+                    <width>108</width>
+                    <height>66</height>
                     <font>font_mini</font>
                     <label>$PARAM[label]</label>
                     <align>center</align>
@@ -204,8 +204,8 @@
                     <visible>Control.HasFocus(611) + ![$PARAM[visible]]</visible>
                 </control>
                 <control type="label">
-                    <width>54</width>
-                    <height>38</height>
+                    <width>108</width>
+                    <height>76</height>
                     <centertop>50%</centertop>
                     <font>font_main_bold</font>
                     <label>$PARAM[label]</label>
@@ -215,8 +215,8 @@
                     <visible>$PARAM[visible] + !Control.HasFocus(611)</visible>
                 </control>
                 <control type="label">
-                    <width>54</width>
-                    <height>38</height>
+                    <width>108</width>
+                    <height>76</height>
                     <centertop>50%</centertop>
                     <font>font_midi_bold</font>
                     <label>$PARAM[label]</label>
@@ -251,7 +251,7 @@
                 <include content="View_Line">
                     <param name="use_spinner">true</param>
                     <param name="run_spinner">[Container.IsUpdating]</param>
-                    <param name="top">260</param>
+                    <param name="top">520</param>
                 </include>
             </control>
             <!-- Full-height list: the list name takes the place of the info panel title -->
@@ -435,7 +435,7 @@
             <bottom>view_pad</bottom>
             <height>scrollbar_w</height>
             <left>view_pad</left>
-            <width>640</width>
+            <width>1280</width>
             <visible allowhiddenfocus="true">Control.HasFocus(60) | Control.HasFocus(610)</visible>
             <control type="scrollbar" id="60">
                 <orientation>horizontal</orientation>
@@ -446,7 +446,7 @@
                 <ondown>500</ondown>
                 <ondown>ActivateWindow(1171)</ondown>
                 <onback>62</onback>
-                <left>130</left>
+                <left>260</left>
             </control>
         </control>
 
@@ -467,13 +467,13 @@
             <onfocus condition="!$EXP[Exp_IsAlphabetStrip] + $EXP[View_Scrollbar_Vertical_Wall_Expression]">SetFocus(66)</onfocus>
         </include>
         <control type="group">
-            <centerright>40</centerright>
+            <centerright>80</centerright>
             <width>scrollbar_w</width>
             <visible allowhiddenfocus="true">$EXP[View_Scrollbar_Vertical_Full_Expression] + [Control.HasFocus(64) | Control.HasFocus(611)]</visible>
-            <bottom>180</bottom>
-            <height>612</height>
+            <bottom>360</bottom>
+            <height>1224</height>
             <control type="image">
-                <width>1</width>
+                <width>2</width>
                 <centerleft>50%</centerleft>
                 <texture colordiffuse="main_fg_12">common/white.png</texture>
             </control>
@@ -490,13 +490,13 @@
             </control>
         </control>
         <control type="group">
-            <centerright>40</centerright>
+            <centerright>80</centerright>
             <width>scrollbar_w</width>
             <visible allowhiddenfocus="true">$EXP[View_Scrollbar_Vertical_Flix_Expression] + [Control.HasFocus(65) | Control.HasFocus(611)]</visible>
-            <bottom>180</bottom>
-            <height>350</height>
+            <bottom>360</bottom>
+            <height>700</height>
             <control type="image">
-                <width>1</width>
+                <width>2</width>
                 <centerleft>50%</centerleft>
                 <texture colordiffuse="main_fg_12">common/white.png</texture>
             </control>
@@ -513,13 +513,13 @@
             </control>
         </control>
         <control type="group">
-            <centerright>40</centerright>
+            <centerright>80</centerright>
             <width>scrollbar_w</width>
             <visible allowhiddenfocus="true">$EXP[View_Scrollbar_Vertical_Wall_Expression] + [Control.HasFocus(66) | Control.HasFocus(611)]</visible>
-            <bottom>40</bottom>
-            <height>710</height>
+            <bottom>80</bottom>
+            <height>1420</height>
             <control type="image">
-                <width>1</width>
+                <width>2</width>
                 <centerleft>50%</centerleft>
                 <texture colordiffuse="main_fg_12">common/white.png</texture>
             </control>
@@ -536,15 +536,15 @@
             </control>
         </control>
         <control type="group">
-            <right>14</right>
-            <top>100</top>
-            <width>54</width>
-            <height>900</height>
+            <right>28</right>
+            <top>200</top>
+            <width>108</width>
+            <height>1800</height>
             <visible>$EXP[View_AlphabetStrip_Vertical_Expression]</visible>
             <control type="image">
-                <width>54</width>
-                <height>900</height>
-                <texture border="20" colordiffuse="main_fg_06">common/box.png</texture>
+                <width>108</width>
+                <height>1800</height>
+                <texture border="40" colordiffuse="main_fg_06">common/box.png</texture>
                 <visible>Control.HasFocus(611)</visible>
             </control>
             <control type="grouplist">
@@ -587,18 +587,18 @@
     <!-- Standalone vertical scrollbar (same look as the View_Scrollbar_Strip ones) for windows without the view strip -->
     <include name="View_Furniture_Scrollbar_V">
         <param name="id">65</param>
-        <param name="height">350</param>
+        <param name="height">700</param>
         <param name="visible">true</param>
         <param name="onleft">50</param>
         <definition>
             <control type="group">
-                <centerright>40</centerright>
+                <centerright>80</centerright>
                 <width>scrollbar_w</width>
                 <bottom>view_top</bottom>
                 <height>$PARAM[height]</height>
                 <visible allowhiddenfocus="true">[$PARAM[visible]] + Control.HasFocus($PARAM[id])</visible>
                 <control type="image">
-                    <width>1</width>
+                    <width>2</width>
                     <centerleft>50%</centerleft>
                     <texture colordiffuse="main_fg_12">common/white.png</texture>
                 </control>

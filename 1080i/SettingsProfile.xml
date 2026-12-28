@@ -19,7 +19,7 @@
                             <param name="control">radiobutton</param>
                             <param name="dialog">false</param>
                             <include>Texture_Highlight_ToggleButton_Settings</include>
-                            <radiowidth>104</radiowidth>
+                            <radiowidth>208</radiowidth>
                             <focusedcolor>$VAR[ColorSettingsToggleButtonText]</focusedcolor>
                             <width>settings_category_w</width>
                             <description>Default Category Button</description>
@@ -43,7 +43,7 @@
                             <label>$INFO[System.ProfileAutoLogin]</label>
                             <enable>!System.HasLoginScreen</enable>
                             <disabledcolor>main_fg_12</disabledcolor>
-                            <right>40</right>
+                            <right>80</right>
                         </include>
                     </include>
                 </include>
@@ -53,17 +53,17 @@
                         <param name="id">8000</param>
                         <onleft>3</onleft>
                         <control type="panel" id="2">
-                            <height>720</height>
+                            <height>1440</height>
                             <onleft>3</onleft>
                             <onup>2</onup>
                             <ondown>2</ondown>
                             
-                            <itemlayout height="120">
+                            <itemlayout height="240">
                                 <control type="group">
-                                    <left>40</left>
-                                    <right>40</right>
+                                    <left>80</left>
+                                    <right>80</right>
                                     <control type="group">
-                                        <left>80</left>
+                                        <left>160</left>
                                         <include content="Object_ListItem_Iconic">
                                             <param name="icon">$VAR[Image_ProfileIcon]</param>
                                             <param name="color">main_fg_70</param>
@@ -77,15 +77,15 @@
                                     </include>
                                 </control>
                             </itemlayout>
-                            <focusedlayout height="120">
+                            <focusedlayout height="240">
                                 <control type="image">
                                     <include>Texture_Menu_Highlight_H</include>
                                 </control>
                                 <control type="group">
-                                    <left>40</left>
-                                    <right>40</right>
+                                    <left>80</left>
+                                    <right>80</right>
                                     <control type="group">
-                                        <left>80</left>
+                                        <left>160</left>
                                         <include content="Object_ListItem_Iconic">
                                             <param name="color">$VAR[ColorSelected]</param>
                                             <param name="icon">$VAR[Image_ProfileIcon]</param>

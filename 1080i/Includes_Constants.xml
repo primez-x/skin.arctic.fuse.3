@@ -3,118 +3,118 @@
 
     <!-- Compact controls: a 52 high pill (common/pill.png) in a 64 high row, with 24 of text padding a side.
          The hub tab bar set this scale; every pill button and menu row follows it. -->
-    <constant name="pill_h">52</constant>
-    <constant name="menu_row_h">64</constant>
-    <constant name="pill_pad_x">24</constant>
+    <constant name="pill_h">104</constant>
+    <constant name="menu_row_h">128</constant>
+    <constant name="pill_pad_x">48</constant>
     <!-- Grouplists of pill buttons: pill_h + pill_gap = menu_row_h. An overlay after its button moves up -pill_pitch. -->
-    <constant name="pill_gap">12</constant>
-    <constant name="-pill_pitch">-64</constant>
+    <constant name="pill_gap">24</constant>
+    <constant name="-pill_pitch">-128</constant>
     <!-- Icon image in a pill. extras/icons draw the glyph in the middle half, so 56 gives the 28px glyph of Info_Meta_Object. -->
-    <constant name="pill_icon">56</constant>
+    <constant name="pill_icon">112</constant>
 
     <!-- Basic View Constants -->
-    <constant name="view_pad">80</constant>
-    <constant name="-view_pad">-80</constant>
-    <constant name="view_top">180</constant>
-    <constant name="view_row">510</constant>
+    <constant name="view_pad">160</constant>
+    <constant name="-view_pad">-160</constant>
+    <constant name="view_top">360</constant>
+    <constant name="view_row">1020</constant>
 
-    <constant name="view_menu_main">480</constant>
-    <constant name="-view_menu_main">-480</constant>
-    <constant name="view_menu_mini">120</constant>
-    <constant name="-view_menu_mini">-120</constant>
-    <constant name="view_menu_comp">360</constant>
-    <constant name="-view_menu_comp">-360</constant>
-    <constant name="view_menu_itemlayout_h">64</constant>
-    <constant name="view_menu_height">560</constant>
-    <constant name="view_menu_extended_height">720</constant>
-    <constant name="view_menu_mini_pad_x">80</constant>
-    <constant name="view_menu_mini_offset_x">-60</constant>
-    <constant name="view_menu_main_pad_x">20</constant>
+    <constant name="view_menu_main">960</constant>
+    <constant name="-view_menu_main">-960</constant>
+    <constant name="view_menu_mini">240</constant>
+    <constant name="-view_menu_mini">-240</constant>
+    <constant name="view_menu_comp">720</constant>
+    <constant name="-view_menu_comp">-720</constant>
+    <constant name="view_menu_itemlayout_h">128</constant>
+    <constant name="view_menu_height">1120</constant>
+    <constant name="view_menu_extended_height">1440</constant>
+    <constant name="view_menu_mini_pad_x">160</constant>
+    <constant name="view_menu_mini_offset_x">-120</constant>
+    <constant name="view_menu_main_pad_x">40</constant>
     <constant name="view_menu_main_offset_x">0</constant>
-    <constant name="view_menu_main_head_x">-20</constant>
+    <constant name="view_menu_main_head_x">-40</constant>
 
     <constant name="view_line_top">0</constant>
 
-    <constant name="view_bar">40</constant>
-    <constant name="-view_bar">-40</constant>
-    <constant name="view_list">20</constant>
-    <constant name="view_osd_l">240</constant>  <!-- 80 -->
-    <constant name="view_osd_r">240</constant>  <!-- 360 -->
-    <constant name="view_gutter">-10</constant>
+    <constant name="view_bar">80</constant>
+    <constant name="-view_bar">-80</constant>
+    <constant name="view_list">40</constant>
+    <constant name="view_osd_l">480</constant>  <!-- 80 -->
+    <constant name="view_osd_r">480</constant>  <!-- 360 -->
+    <constant name="view_gutter">-20</constant>
 
     <!-- Settings Dialogs -->
-    <constant name="settings_category_w">400</constant>
-    <constant name="settings_radiobutton_text_w">760</constant>
-    <constant name="settings_slider_text_w">560</constant>
+    <constant name="settings_category_w">800</constant>
+    <constant name="settings_radiobutton_text_w">1520</constant>
+    <constant name="settings_slider_text_w">1120</constant>
 
     <!-- General Dialogs -->
-    <constant name="dialog_button_w">320</constant>
-    <constant name="-dialog_button_w">-320</constant>
-    <constant name="dialog_buttongroup_w">120</constant>
-    <constant name="-dialog_buttongroup_w">-120</constant>
-    <constant name="dialog_panelgroup_w">320</constant>
-    <constant name="-dialog_panelgroup_w">-320</constant>
+    <constant name="dialog_button_w">640</constant>
+    <constant name="-dialog_button_w">-640</constant>
+    <constant name="dialog_buttongroup_w">240</constant>
+    <constant name="-dialog_buttongroup_w">-240</constant>
+    <constant name="dialog_panelgroup_w">640</constant>
+    <constant name="-dialog_panelgroup_w">-640</constant>
 
-    <constant name="dialog_main_button_w">520</constant>
-    <constant name="-dialog_main_button_w">-520</constant>
+    <constant name="dialog_main_button_w">1040</constant>
+    <constant name="-dialog_main_button_w">-1040</constant>
 
-    <constant name="notification_reposition">-1280</constant>
+    <constant name="notification_reposition">-2560</constant>
 
-    <constant name="pvr_panelgroup_w">440</constant>
-    <constant name="-pvr_panelgroup_w">-440</constant>
+    <constant name="pvr_panelgroup_w">880</constant>
+    <constant name="-pvr_panelgroup_w">-880</constant>
 
 
-    <constant name="dialog_full_side">360</constant>
-    <constant name="dialog_preview_w">680</constant>
+    <constant name="dialog_full_side">720</constant>
+    <constant name="dialog_preview_w">1360</constant>
 
     <!-- Options Menu -->
-    <constant name="optionsmenu_w">480</constant>
+    <constant name="optionsmenu_w">960</constant>
 
     <!-- Studio Logo -->
-    <constant name="studio_logo_w">240</constant>
+    <constant name="studio_logo_w">480</constant>
 
     <!-- Icons -->
-    <constant name="icon_main_bordersize">-16</constant>
-    <constant name="icon_kodi_bordersize">-12</constant>
-    <constant name="icon_home_bordersize">-8</constant>
-    <constant name="icon_menu_bordersize">-8</constant>
-    <constant name="icon_item_bordersize">-4</constant>
+    <constant name="icon_main_bordersize">-32</constant>
+    <constant name="icon_kodi_bordersize">-24</constant>
+    <constant name="icon_home_bordersize">-16</constant>
+    <constant name="icon_menu_bordersize">-16</constant>
+    <constant name="icon_item_bordersize">-8</constant>
 
     <!-- FlixArt -->
-    <constant name="flixart_size_w">1280</constant>
-    <constant name="flixart_size_h">720</constant>
+    <constant name="flixart_size_w">2560</constant>
+    <constant name="flixart_size_h">1440</constant>
     <constant name="flixart_zoom_p">150</constant>
 
     <!-- Info Dialogs -->
-    <constant name="infodialog_left_w">640</constant>
-    <constant name="infodialog_poster_w">560</constant>
-    <constant name="infodialog_poster_h">820</constant>
+    <constant name="infodialog_left_w">1280</constant>
+    <constant name="infodialog_poster_w">1120</constant>
+    <constant name="infodialog_poster_h">1640</constant>
 
-    <constant name="viewlist_poster_w">480</constant>
-    <constant name="viewlist_poster_h">720</constant>
+    <constant name="viewlist_poster_w">960</constant>
+    <constant name="viewlist_poster_h">1440</constant>
 
-    <constant name="textdialog_left_w">570</constant>
+    <constant name="textdialog_left_w">1140</constant>
 
 
-    <constant name="view_icon_item_w">160</constant>
-    <constant name="-view_icon_item_w">-160</constant>
-    <constant name="view_icon_itemlayout_w">200</constant>
-    <constant name="-view_icon_itemlayout_w">-200</constant>
-    <constant name="view_icon_item_h">230</constant>
-    <constant name="-view_icon_item_h">-230</constant>
-    <constant name="view_icon_itemlayout_h">270</constant>
-    <constant name="-view_icon_itemlayout_h">-270</constant>
+    <constant name="view_icon_item_w">320</constant>
+    <constant name="-view_icon_item_w">-320</constant>
+    <constant name="view_icon_itemlayout_w">400</constant>
+    <constant name="-view_icon_itemlayout_w">-400</constant>
+    <constant name="view_icon_item_h">460</constant>
+    <constant name="-view_icon_item_h">-460</constant>
+    <constant name="view_icon_itemlayout_h">540</constant>
+    <constant name="-view_icon_itemlayout_h">-540</constant>
     <constant name="view_icon_movement">8</constant>
 
     <!-- View ItemLayouts -->
-    <constant name="view_poster_itemlayout_h">350</constant>
-    <constant name="-view_poster_itemlayout_h">-350</constant>
-    <constant name="view_poster_item_h">310</constant>
-    <constant name="-view_poster_item_h">-310</constant>
-    <constant name="view_poster_itemlayout_w">257.14</constant>
-    <constant name="-view_poster_itemlayout_w">-257.14</constant>
-    <constant name="view_poster_item_w">217.14</constant>
-    <constant name="-view_poster_item_w">-217.14</constant>
+    <constant name="view_poster_itemlayout_h">700</constant>
+    <constant name="-view_poster_itemlayout_h">-700</constant>
+    <constant name="view_poster_item_h">620</constant>
+    <constant name="-view_poster_item_h">-620</constant>
+    <constant name="view_poster_itemlayout_w">514.28</constant>
+    <constant name="-view_poster_itemlayout_w">-514.28</constant>
+    <constant name="view_poster_item_w">434.28</constant>
+    <constant name="-view_poster_item_w">-434.28</constant>
     <constant name="view_poster_movement">6</constant>
     <!-- Walls and row views with labels below a tall tile (Poster, Circle, Board; Card in the
          row view, whose posters use the Poster width): the tile gives one rhythm
@@ -122,169 +122,169 @@
          (view_poster_itemlayout_h) and the rows per screen are the same with Text labels on
          and Off. Taller cells would push the second row's labels below the screen.
          Width per row include (looked up as view_wall_labelled_item_w__<include>). -->
-    <constant name="view_poster_labelled_item_h">270</constant>
-    <constant name="-view_poster_labelled_item_h">-270</constant>
-    <constant name="view_wall_labelled_item_w__List_Poster_Row">189.12</constant>
-    <constant name="view_wall_labelled_item_w__List_Circle_Row">270</constant>
-    <constant name="view_wall_labelled_item_w__List_Board_Row">487.74</constant>
-    <constant name="view_wall_labelled_item_w__List_Card_Row">637.04</constant>
+    <constant name="view_poster_labelled_item_h">540</constant>
+    <constant name="-view_poster_labelled_item_h">-540</constant>
+    <constant name="view_wall_labelled_item_w__List_Poster_Row">378.24</constant>
+    <constant name="view_wall_labelled_item_w__List_Circle_Row">540</constant>
+    <constant name="view_wall_labelled_item_w__List_Board_Row">975.48</constant>
+    <constant name="view_wall_labelled_item_w__List_Card_Row">1274.08</constant>
     <!-- The labelled card row's focused cell keeps the 40px gap (637.04 + view_bar) -->
-    <constant name="view_card_labelled_itemlayout_w">677.04</constant>
-    <constant name="-view_card_labelled_itemlayout_w">-677.04</constant>
+    <constant name="view_card_labelled_itemlayout_w">1354.08</constant>
+    <constant name="-view_card_labelled_itemlayout_w">-1354.08</constant>
 
-    <constant name="view_poster_wall_details_w">540</constant>
-    <constant name="view_poster_wall_grid_l">680</constant>
-    <constant name="view_poster_wall_grid_r">100</constant>
-    <constant name="view_poster_wall_itemlayout_h">330</constant>
-    <constant name="-view_poster_wall_itemlayout_h">-330</constant>
+    <constant name="view_poster_wall_details_w">1080</constant>
+    <constant name="view_poster_wall_grid_l">1360</constant>
+    <constant name="view_poster_wall_grid_r">200</constant>
+    <constant name="view_poster_wall_itemlayout_h">660</constant>
+    <constant name="-view_poster_wall_itemlayout_h">-660</constant>
     <!-- View 515 grid: starts at view_poster_wall_grid_t and is exactly three cells plus the
          tile inset tall, so three whole rows show and the fourth row is clipped instead of
          peeking in at the bottom (52 + 3 x 330 + 18 = 1060). With Text labels on the tile gives
          view_bar of its height to the labels (245 + 45 gap + 40 labels = 330), as on the walls. -->
-    <constant name="view_poster_wall_grid_t">52</constant>
-    <constant name="view_poster_wall_grid_h">1008</constant>
-    <constant name="view_poster_wall_labelled_item_h">245</constant>
-    <constant name="-view_poster_wall_labelled_item_h">-245</constant>
-    <constant name="view_poster_wall_labelled_item_w">171.93</constant>
-    <constant name="-view_poster_wall_labelled_item_w">-171.93</constant>
-    <constant name="view_poster_wall_offset_x">14</constant>
-    <constant name="-view_poster_wall_offset_x">-14</constant>
-    <constant name="view_poster_wall_offset_y">18</constant>
-    <constant name="-view_poster_wall_offset_y">-18</constant>
-    <constant name="view_poster_wall_item_h">285</constant>
-    <constant name="-view_poster_wall_item_h">-285</constant>
-    <constant name="view_poster_wall_itemlayout_w">228</constant>
-    <constant name="-view_poster_wall_itemlayout_w">-228</constant>
-    <constant name="view_poster_wall_item_w">200</constant>
-    <constant name="-view_poster_wall_item_w">-200</constant>
-    <constant name="view_square_itemlayout_w">336</constant>
-    <constant name="-view_square_itemlayout_w">-336</constant>
-    <constant name="view_square_item_w">296</constant>
-    <constant name="-view_square_item_w">-296</constant>
+    <constant name="view_poster_wall_grid_t">104</constant>
+    <constant name="view_poster_wall_grid_h">2016</constant>
+    <constant name="view_poster_wall_labelled_item_h">490</constant>
+    <constant name="-view_poster_wall_labelled_item_h">-490</constant>
+    <constant name="view_poster_wall_labelled_item_w">343.86</constant>
+    <constant name="-view_poster_wall_labelled_item_w">-343.86</constant>
+    <constant name="view_poster_wall_offset_x">28</constant>
+    <constant name="-view_poster_wall_offset_x">-28</constant>
+    <constant name="view_poster_wall_offset_y">36</constant>
+    <constant name="-view_poster_wall_offset_y">-36</constant>
+    <constant name="view_poster_wall_item_h">570</constant>
+    <constant name="-view_poster_wall_item_h">-570</constant>
+    <constant name="view_poster_wall_itemlayout_w">456</constant>
+    <constant name="-view_poster_wall_itemlayout_w">-456</constant>
+    <constant name="view_poster_wall_item_w">400</constant>
+    <constant name="-view_poster_wall_item_w">-400</constant>
+    <constant name="view_square_itemlayout_w">672</constant>
+    <constant name="-view_square_itemlayout_w">-672</constant>
+    <constant name="view_square_item_w">592</constant>
+    <constant name="-view_square_item_w">-592</constant>
 
-    <constant name="view_card_item_w">731.42</constant>
-    <constant name="-view_card_item_w">-731.42</constant>
-    <constant name="view_card_itemlayout_w">771.42</constant>
-    <constant name="-view_card_itemlayout_w">-771.42</constant>
+    <constant name="view_card_item_w">1462.84</constant>
+    <constant name="-view_card_item_w">-1462.84</constant>
+    <constant name="view_card_itemlayout_w">1542.84</constant>
+    <constant name="-view_card_itemlayout_w">-1542.84</constant>
     <constant name="view_card_movement">4</constant>
 
-    <constant name="view_circle_itemlayout_w">360</constant>
-    <constant name="-view_circle_itemlayout_w">-360</constant>
+    <constant name="view_circle_itemlayout_w">720</constant>
+    <constant name="-view_circle_itemlayout_w">-720</constant>
 
-    <constant name="view_text_item_h">150</constant>
-    <constant name="-view_text_item_h">-150</constant>
+    <constant name="view_text_item_h">300</constant>
+    <constant name="-view_text_item_h">-300</constant>
 
-    <constant name="view_landscape_itemlayout_w">450</constant>
-    <constant name="-view_landscape_itemlayout_w">-450</constant>
-    <constant name="view_landscape_item_w">410</constant>
-    <constant name="-view_landscape_item_w">-410</constant>
-    <constant name="view_landscape_itemlayout_h">270.625</constant>
-    <constant name="-view_landscape_itemlayout_h">-270.625</constant>
-    <constant name="view_landscape_item_h">230.625</constant>
-    <constant name="-view_landscape_item_h">-230.625</constant>
+    <constant name="view_landscape_itemlayout_w">900</constant>
+    <constant name="-view_landscape_itemlayout_w">-900</constant>
+    <constant name="view_landscape_item_w">820</constant>
+    <constant name="-view_landscape_item_w">-820</constant>
+    <constant name="view_landscape_itemlayout_h">541.250</constant>
+    <constant name="-view_landscape_itemlayout_h">-541.250</constant>
+    <constant name="view_landscape_item_h">461.250</constant>
+    <constant name="-view_landscape_item_h">-461.250</constant>
     <constant name="view_landscape_movement">3</constant>
 
-    <constant name="view_board_itemlayout_w">600</constant>
-    <constant name="-view_board_itemlayout_w">-600</constant>
-    <constant name="view_board_item_w">560</constant>
-    <constant name="-view_board_item_w">-560</constant>
+    <constant name="view_board_itemlayout_w">1200</constant>
+    <constant name="-view_board_itemlayout_w">-1200</constant>
+    <constant name="view_board_item_w">1120</constant>
+    <constant name="-view_board_item_w">-1120</constant>
     <constant name="view_board_movement">2</constant>
 
-    <constant name="view_listwall_itemlayout_w">613.33</constant>
-    <constant name="-view_listwall_itemlayout_w">-613.33</constant>
+    <constant name="view_listwall_itemlayout_w">1226.66</constant>
+    <constant name="-view_listwall_itemlayout_w">-1226.66</constant>
 
-    <constant name="view_banner_itemlayout_w">1800</constant>
-    <constant name="-view_banner_itemlayout_w">-1800</constant>
-    <constant name="view_banner_item_w">1760</constant>
-    <constant name="-view_banner_item_w">-1760</constant>
+    <constant name="view_banner_itemlayout_w">3600</constant>
+    <constant name="-view_banner_itemlayout_w">-3600</constant>
+    <constant name="view_banner_item_w">3520</constant>
+    <constant name="-view_banner_item_w">-3520</constant>
 
     <constant name="view_apps_movement">5</constant>
 
-    <constant name="view_settings_itemlayout_w">450</constant>
-    <constant name="-view_settings_itemlayout_w">-450</constant>
-    <constant name="view_settings_item_w">410</constant>
-    <constant name="-view_settings_item_w">-410</constant>
+    <constant name="view_settings_itemlayout_w">900</constant>
+    <constant name="-view_settings_itemlayout_w">-900</constant>
+    <constant name="view_settings_item_w">820</constant>
+    <constant name="-view_settings_item_w">-820</constant>
 
-    <constant name="view_addonbrowser_itemlayout_w">670</constant>
-    <constant name="-view_addonbrowser_itemlayout_w">-670</constant>
-    <constant name="view_addonbrowser_item_w">630</constant>
-    <constant name="-view_addonbrowser_item_w">-630</constant>
+    <constant name="view_addonbrowser_itemlayout_w">1340</constant>
+    <constant name="-view_addonbrowser_itemlayout_w">-1340</constant>
+    <constant name="view_addonbrowser_item_w">1260</constant>
+    <constant name="-view_addonbrowser_item_w">-1260</constant>
 
-    <constant name="view_button_offset_x">40</constant>
-    <constant name="-view_button_offset_x">-40</constant>
+    <constant name="view_button_offset_x">80</constant>
+    <constant name="-view_button_offset_x">-80</constant>
 
     <!-- View Info -->
-    <constant name="info_plot_w">800</constant>
-    <constant name="info_panel_w">1120</constant>
-    <constant name="info_title_w">640</constant>
-    <constant name="info_title_h">140</constant>
-    <constant name="info_title_logo_h">135</constant>
-    <constant name="info_title_text_buffer_h">-5</constant>
-    <constant name="info_tag_offset_y">-5</constant>
+    <constant name="info_plot_w">1600</constant>
+    <constant name="info_panel_w">2240</constant>
+    <constant name="info_title_w">1280</constant>
+    <constant name="info_title_h">280</constant>
+    <constant name="info_title_logo_h">270</constant>
+    <constant name="info_title_text_buffer_h">-10</constant>
+    <constant name="info_tag_offset_y">-10</constant>
 
     <!-- Widgets -->
-    <constant name="hub_spotlight_fanart_t">400</constant>
-    <constant name="hub_spotlight_mini_t">260</constant>
-    <constant name="hub_spotlight_t">460</constant>
-    <constant name="hub_spotlight_h">40</constant>
-    <constant name="hub_combined_title_t">200</constant>  <!-- Combined hub: title-only Info_Panel offset -->
-    <constant name="hub_categorieswidget_t">-60</constant>
-    <constant name="hub_categorieswidget_h">320</constant>
-    <constant name="hub_submenuwidget_t">1300</constant>
-    <constant name="hub_submenuwidget_h">240</constant>
+    <constant name="hub_spotlight_fanart_t">800</constant>
+    <constant name="hub_spotlight_mini_t">520</constant>
+    <constant name="hub_spotlight_t">920</constant>
+    <constant name="hub_spotlight_h">80</constant>
+    <constant name="hub_combined_title_t">400</constant>  <!-- Combined hub: title-only Info_Panel offset -->
+    <constant name="hub_categorieswidget_t">-120</constant>
+    <constant name="hub_categorieswidget_h">640</constant>
+    <constant name="hub_submenuwidget_t">2600</constant>
+    <constant name="hub_submenuwidget_h">480</constant>
 
-    <constant name="hub_info_group_widgetup_s">-880</constant>
-    <constant name="hub_group_widgetup_s">-440</constant>
+    <constant name="hub_info_group_widgetup_s">-1760</constant>
+    <constant name="hub_group_widgetup_s">-880</constant>
 
-    <constant name="hub_group_fanartspotlight_s">240</constant>
-    <constant name="-hub_group_fanartspotlight_s">-240</constant>
+    <constant name="hub_group_fanartspotlight_s">480</constant>
+    <constant name="-hub_group_fanartspotlight_s">-480</constant>
 
     <constant name="widget_grouplist_t_recommendations">0</constant>
     <constant name="widget_grouplist_b_recommendations">0</constant>
 
-    <constant name="widget_grouplist_t">880</constant> <!-- 940 -->
-    <constant name="widget_grouplist_b">-880</constant>
-    <constant name="widget_grouplist_t_detailed">940</constant> <!-- 940 -->
-    <constant name="widget_grouplist_b_detailed">-880</constant>
+    <constant name="widget_grouplist_t">1760</constant> <!-- 940 -->
+    <constant name="widget_grouplist_b">-1760</constant>
+    <constant name="widget_grouplist_t_detailed">1880</constant> <!-- 940 -->
+    <constant name="widget_grouplist_b_detailed">-1760</constant>
 
 
-    <constant name="widget_tbump_h_detailed">580</constant>  <!-- Bumper to address label top spacing (140) [200] [580] {640} -->
-    <constant name="widget_label_h_detailed">-35</constant>  <!-- Space between label and widget (0) [-60] {-60} -->
-    <constant name="widget_items_t_detailed">10</constant>  <!-- Widget position from top (10) [70] {70} -->
+    <constant name="widget_tbump_h_detailed">1160</constant>  <!-- Bumper to address label top spacing (140) [200] [580] {640} -->
+    <constant name="widget_label_h_detailed">-70</constant>  <!-- Space between label and widget (0) [-60] {-60} -->
+    <constant name="widget_items_t_detailed">20</constant>  <!-- Widget position from top (10) [70] {70} -->
 
-    <constant name="widget_tbump_h">640</constant>  <!-- Bumper to address label top spacing (140) [200] [580] {640} -->
+    <constant name="widget_tbump_h">1280</constant>  <!-- Bumper to address label top spacing (140) [200] [580] {640} -->
     <!-- Row labels sit next to their items: label top + label height keeps the items in place (-640 / -580 detailed) -->
-    <constant name="widget_label_t">-545</constant>  <!-- Space from widget bottom to next widget label [-140] {-580} -->
-    <constant name="widget_label_h">-95</constant>  <!-- Space between label and widget (0) [-60] {-60} -->
-    <constant name="widget_items_t">70</constant>  <!-- Widget position from top (10) [70] {70} -->
-    <constant name="widget_items_h">1010</constant>  <!-- Widget position from bottom (570) [570] {1010} -->
-    <constant name="widget_items_h_gallery">1450</constant>
+    <constant name="widget_label_t">-1090</constant>  <!-- Space from widget bottom to next widget label [-140] {-580} -->
+    <constant name="widget_label_h">-190</constant>  <!-- Space between label and widget (0) [-60] {-60} -->
+    <constant name="widget_items_t">140</constant>  <!-- Widget position from top (10) [70] {70} -->
+    <constant name="widget_items_h">2020</constant>  <!-- Widget position from bottom (570) [570] {1010} -->
+    <constant name="widget_items_h_gallery">2900</constant>
 
     <!-- Up Next -->
-    <constant name="upnext_image_w">356</constant>
-    <constant name="upnext_image_h">200</constant>
+    <constant name="upnext_image_w">712</constant>
+    <constant name="upnext_image_h">400</constant>
 
     <!-- Weather -->
-    <constant name="weather_forecast_h">260</constant>
+    <constant name="weather_forecast_h">520</constant>
 
     <!-- Keyboard -->
-    <constant name="keyboard_pad">10</constant>
-    <constant name="keyboard_spacebar_w">260</constant>
-    <constant name="keyboard_edit_w">1070</constant>
-    <constant name="keyboard_numeric">80</constant>
-    <constant name="keyboard_numeric_pad">10</constant>
-    <constant name="keyboard_numeric_height">80</constant>
+    <constant name="keyboard_pad">20</constant>
+    <constant name="keyboard_spacebar_w">520</constant>
+    <constant name="keyboard_edit_w">2140</constant>
+    <constant name="keyboard_numeric">160</constant>
+    <constant name="keyboard_numeric_pad">20</constant>
+    <constant name="keyboard_numeric_height">160</constant>
     <!-- <constant name="keyboard_numeric">122.5</constant> -->
     <!-- <constant name="keyboard_numeric">112.5</constant> -->
 
     <!-- Scrollbar -->
-    <constant name="scrollbar_w">10</constant>
-    <constant name="alphabet_w">60.74</constant>
+    <constant name="scrollbar_w">20</constant>
+    <constant name="alphabet_w">121.48</constant>
 
 
     <!-- OSD -->
-    <constant name="osd_itemgap">37</constant>
-    <constant name="-osd_itemgap">-37</constant>
+    <constant name="osd_itemgap">74</constant>
+    <constant name="-osd_itemgap">-74</constant>
 
     <!-- Background Fadetime -->
     <constant name="background_fadetime">400</constant>

@@ -4,10 +4,10 @@
     <include name="OSD_UpNext_Buttons">
 
         <control type="grouplist" id="4000">
-            <top>300</top>
-            <bottom>-80</bottom>
+            <top>600</top>
+            <bottom>-160</bottom>
             <orientation>horizontal</orientation>
-            <left>30</left>
+            <left>60</left>
 
             <onup>Close</onup>
             <ondown>11</ondown>
@@ -23,7 +23,7 @@
 
             <control type="group" id="4099">
                 <width>osd_itemgap</width>
-                <left>-20</left>
+                <left>-40</left>
             </control>
 
             <include content="DialogInfo_Button">
@@ -44,12 +44,12 @@
             <height>view_landscape_item_h</height>
             <width>view_landscape_item_w</width>
             <control type="progress" id="3014">
-                <height>4</height>
+                <height>8</height>
                 <left>0</left>
                 <right>0</right>
-                <centerbottom>-15</centerbottom>
-                <texturebg colordiffuse="main_fg_12" border="12,0,12,0">progress/progress-nib.png</texturebg>
-                <midtexture colordiffuse="main_logo" border="12,0,12,0">progress/progress-nib.png</midtexture>
+                <centerbottom>-30</centerbottom>
+                <texturebg colordiffuse="main_fg_12" border="24,0,24,0">progress/progress-nib.png</texturebg>
+                <midtexture colordiffuse="main_logo" border="24,0,24,0">progress/progress-nib.png</midtexture>
             </control>
         </control>
     </include>
@@ -76,14 +76,14 @@
     </include>
 
     <include name="OSD_CastInfo_HintText">
-        <param name="centerbottom">20</param>
+        <param name="centerbottom">40</param>
         <param name="fade_in">true</param>
         <param name="fade_out">true</param>
         <param name="arrow_direction">down</param>
         <definition>
             <control type="group">
                 <centerbottom>$PARAM[centerbottom]</centerbottom>
-                <height>40</height>
+                <height>80</height>
                 <visible>$PARAM[visible]</visible>
                 <include content="Animation_Fade_In" condition="$PARAM[fade_in]">
                     <param name="type">Visible</param>
@@ -94,18 +94,18 @@
                     <param name="reversible">true</param>
                 </include>
                 <control type="grouplist">
-                    <left>68</left>
+                    <left>136</left>
                     <orientation>horizontal</orientation>
                     <align>left</align>
                     <control type="image">
-                        <height>40</height>
-                        <width>40</width>
+                        <height>80</height>
+                        <width>80</width>
                         <aspectratio>keep</aspectratio>
                         <texture colordiffuse="main_fg_30">resource://resource.images.arctic.fuse.3/extras/icons/arrow-$PARAM[arrow_direction].png</texture>
                     </control>
                     <include>OSD_CastInfo_HintText_DirectionLabel_$PARAM[arrow_direction]</include>
                     <control type="label">
-                        <top>-2</top>
+                        <top>-4</top>
                         <textcolor>main_fg_30</textcolor>
                         <width>auto</width>
                         <font>font_tiny</font>
@@ -121,15 +121,15 @@
             <top>view_landscape_item_h</top>
 
             <control type="group">
-                <top>10</top>
-                <height>80</height>
-                <right>40</right>
+                <top>20</top>
+                <height>160</height>
+                <right>80</right>
 
                 <include content="Object_Control" condition="!Skin.HasSetting(View.UseDetailedListLabels)">
                     <param name="control">label</param>
                     <wrapmultiline>true</wrapmultiline>
-                    <top>6</top>
-                    <height>67</height>
+                    <top>12</top>
+                    <height>134</height>
                     <aligny>top</aligny>
                     <font>font_mini</font>
                     <label>$PARAM[top_title] [COLOR=panel_fg_30]•[/COLOR] $PARAM[sub_title]</label>
@@ -168,7 +168,7 @@
 
                 <control type="group">
                     <left>view_pad</left>
-                    <top>-70</top>
+                    <top>-140</top>
                     <height>view_poster_itemlayout_h</height>
                     <width>view_landscape_itemlayout_w</width>
                     <include content="Layout_Landscape">
@@ -200,7 +200,7 @@
 
 
     <include name="OSD_PlaySpeed_Label">
-        <param name="width">52</param>
+        <param name="width">104</param>
         <param name="selected">false</param>
         <param name="textcolor">dialog_bg_70</param>
         <definition>
@@ -223,51 +223,51 @@
         <param name="enabled">true</param>
         <definition>
             <control type="group">
-                <left>20</left>
-                <right>20</right>
+                <left>40</left>
+                <right>40</right>
                 <include content="Object_Control" condition="$PARAM[selected]">
                     <param name="control">image</param>
                     <include>Texture_Menu_Highlight_H</include>
                 </include>
                 <control type="group">
-                    <left>40</left>
-                    <right>20</right>
+                    <left>80</left>
+                    <right>40</right>
                     <control type="label">
                         <textcolor>$PARAM[color_fg]</textcolor>
                         <label>$VAR[Label_StreamLanguage,[UPPERCASE],[/UPPERCASE]]$INFO[ListItem.Label2, | ,]</label>
                     </control>
                     <control type="label">
-                        <right>240</right>
+                        <right>480</right>
                         <align>right</align>
                         <label>$VAR[Label_PlayerStream_IsForced,  ,]$VAR[Label_PlayerStream_IsDefault,  ,]$VAR[Label_PlayerStream_IsOriginal,  ,]$INFO[ListItem.Property(codec),  ,]$INFO[ListItem.Property(channels),  , $LOCALIZE[10127]]$INFO[ListItem.Property(bitrate),  , bps]</label>
-                        <bottom>2</bottom>
+                        <bottom>4</bottom>
                         <font>font_tiny_bold</font>
                         <textcolor>$PARAM[color_fg]</textcolor>
                     </control>
 
                     <control type="image">
-                        <right>120</right>
-                        <top>-1</top>
-                        <bottom>1</bottom>
-                        <width>80</width>
-                        <bordersize>22</bordersize>
+                        <right>240</right>
+                        <top>-2</top>
+                        <bottom>2</bottom>
+                        <width>160</width>
+                        <bordersize>44</bordersize>
                         <aspectratio align="right">keep</aspectratio>
                         <texture colordiffuse="$PARAM[color_fg]">flags/cc.png</texture>
                         <animation effect="fade" end="33" condition="String.IsEmpty(ListItem.Property(isimpaired))">Conditional</animation>
                     </control>
 
                     <control type="image">
-                        <right>60</right>
-                        <width>80</width>
-                        <bordersize>28</bordersize>
+                        <right>120</right>
+                        <width>160</width>
+                        <bordersize>56</bordersize>
                         <aspectratio align="right">keep</aspectratio>
                         <texture colordiffuse="$PARAM[color_fg]">$VAR[Image_IsCurrentStream]</texture>
                         <visible>$PARAM[enabled]</visible>
                     </control>
                     <control type="image">
-                        <right>60</right>
-                        <width>80</width>
-                        <bordersize>28</bordersize>
+                        <right>120</right>
+                        <width>160</width>
+                        <bordersize>56</bordersize>
                         <aspectratio align="right">keep</aspectratio>
                         <texture colordiffuse="$PARAM[color_fg]">buttons/check-off.png</texture>
                         <visible>!$PARAM[enabled]</visible>
@@ -275,8 +275,8 @@
 
                     <control type="image">
                         <right>0</right>
-                        <width>80</width>
-                        <bordersize>18</bordersize>
+                        <width>160</width>
+                        <bordersize>36</bordersize>
                         <aspectratio align="right">keep</aspectratio>
                         <texture>$INFO[ListItem.Property(language),flags/color/language/,.png]</texture>
                     </control>
@@ -317,16 +317,16 @@
     <include name="OSD_BackgroundFade_Seekbar">
         <control type="image">
             <bottom>0</bottom>
-            <height>256</height>
-            <texture colordiffuse="panel_bg_70" border="4,0,4,0">common/gradient-v.png</texture>
+            <height>512</height>
+            <texture colordiffuse="panel_bg_70" border="8,0,8,0">common/gradient-v.png</texture>
             <include>Animation_OSD_Fullscreen_Change</include>
             <visible>Window.IsActive(DialogSeekBar.xml) | Window.IsVisible(1152)</visible>
         </control>
 
         <control type="image">
             <bottom>0</bottom>
-            <height>768</height>
-            <texture colordiffuse="panel_bg_70" border="4,0,4,0">common/gradient-v.png</texture>
+            <height>1536</height>
+            <texture colordiffuse="panel_bg_70" border="8,0,8,0">common/gradient-v.png</texture>
             <include>Animation_OSD_Fullscreen_Change</include>
             <visible>Window.IsActive(DialogSeekBar.xml) | Window.IsVisible(1152)</visible>
             <visible>Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(1140) | Window.IsActive(1141) | Window.IsActive(1142) | Window.IsActive(1143) | Window.IsActive(1144) | Window.IsActive(1145) | Window.IsActive(1146) | Window.IsActive(1147) | Window.IsActive(1148) | Window.IsActive(1149) | Window.IsActive(1154) | Window.IsVisible(videobookmarks) | Window.IsVisible(pvrosdguide) | Window.IsVisible(pvrosdchannels) | Window.IsVisible(1152) | Window.IsActive(script-upnext-stillwatching.xml) | Window.IsActive(script-upnext-upnext.xml)</visible>
@@ -342,13 +342,13 @@
 
     <include name="OSD_Stream_Selector_Divider">
         <control type="image">
-            <texture border="20" colordiffuse="dialog_fg_12">common/dialog.png</texture>
+            <texture border="40" colordiffuse="dialog_fg_12">common/dialog.png</texture>
         </control>
         <control type="image">
-            <left>40</left>
-            <right>40</right>
-            <height>1</height>
-            <centerbottom>40</centerbottom>
+            <left>80</left>
+            <right>80</right>
+            <height>2</height>
+            <centerbottom>80</centerbottom>
             <texture colordiffuse="$VAR[Color_DialogBorder]">common/white.png</texture>
         </control>
     </include>
@@ -361,7 +361,7 @@
                     <param name="diffuse">diffuse/dialog_w$PARAM[diffuse_w]_h760.png</param>
                 </include>
                 <include>OSD_Stream_Selector_Divider</include>
-                <height>760</height>
+                <height>1520</height>
                 <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,6)</visible>
             </control>
             <control type="group">
@@ -369,7 +369,7 @@
                     <param name="diffuse">diffuse/dialog_w$PARAM[diffuse_w]_h680.png</param>
                 </include>
                 <include>OSD_Stream_Selector_Divider</include>
-                <height>680</height>
+                <height>1360</height>
                 <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,6)</visible>
             </control>
             <control type="group">
@@ -377,7 +377,7 @@
                     <param name="diffuse">diffuse/dialog_w$PARAM[diffuse_w]_h600.png</param>
                 </include>
                 <include>OSD_Stream_Selector_Divider</include>
-                <height>600</height>
+                <height>1200</height>
                 <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,5)</visible>
             </control>
             <control type="group">
@@ -385,7 +385,7 @@
                     <param name="diffuse">diffuse/dialog_w$PARAM[diffuse_w]_h520.png</param>
                 </include>
                 <include>OSD_Stream_Selector_Divider</include>
-                <height>520</height>
+                <height>1040</height>
                 <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,4)</visible>
             </control>
             <control type="group">
@@ -393,7 +393,7 @@
                     <param name="diffuse">diffuse/dialog_w$PARAM[diffuse_w]_h440.png</param>
                 </include>
                 <include>OSD_Stream_Selector_Divider</include>
-                <height>440</height>
+                <height>880</height>
                 <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,3)</visible>
             </control>
             <control type="group">
@@ -401,7 +401,7 @@
                     <param name="diffuse">diffuse/dialog_w$PARAM[diffuse_w]_h360.png</param>
                 </include>
                 <include>OSD_Stream_Selector_Divider</include>
-                <height>360</height>
+                <height>720</height>
                 <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,2)</visible>
             </control>
             <control type="group">
@@ -409,14 +409,14 @@
                     <param name="diffuse">diffuse/dialog_w$PARAM[diffuse_w]_h280.png</param>
                 </include>
                 <include>OSD_Stream_Selector_Divider</include>
-                <height>280</height>
+                <height>560</height>
                 <visible>Integer.IsLess(Container($PARAM[id]).NumItems,2)</visible>
             </control>
         </definition>
     </include>
 
     <include name="OSD_Stream_Selector">
-        <param name="width">960</param>
+        <param name="width">1920</param>
         <param name="enabled">true</param>
         <param name="toggle">false</param>
         <definition>
@@ -424,21 +424,21 @@
 
                 <visible>!Window.IsVisible(DialogSettings.xml)</visible>
                 <include content="Animation_SlideIn_Dialog">
-                    <param name="posy">48</param>
+                    <param name="posy">96</param>
                 </include>
 
                 <animation effect="fade" start="100" end="0" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,0)">Conditional</animation>
-                <right>-40</right>
+                <right>-80</right>
                 <width>$PARAM[width]</width>
-                <bottom>220</bottom>
-                <height>760</height>
+                <bottom>440</bottom>
+                <height>1520</height>
                 <control type="group">
-                    <animation effect="slide" start="0" end="0,80" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,6)">Conditional</animation>
-                    <animation effect="slide" start="0" end="0,160" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,5)">Conditional</animation>
-                    <animation effect="slide" start="0" end="0,240" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,4)">Conditional</animation>
-                    <animation effect="slide" start="0" end="0,320" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,3)">Conditional</animation>
-                    <animation effect="slide" start="0" end="0,400" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,2)">Conditional</animation>
-                    <animation effect="slide" start="0" end="0,480" condition="Integer.IsLess(Container($PARAM[id]).NumItems,2)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,160" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,6)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,320" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,5)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,480" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,4)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,640" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,3)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,800" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,2)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,960" condition="Integer.IsLess(Container($PARAM[id]).NumItems,2)">Conditional</animation>
                     <include content="OSD_Stream_Selector_BackgroundResizer">
                         <param name="id">$PARAM[id]</param>
                         <param name="diffuse_w">$PARAM[width]</param>
@@ -448,20 +448,20 @@
                         <param name="icon">$PARAM[icon]</param>
                     </include>
                     <control type="panel" id="$PARAM[id]">
-                        <top>140</top>
-                        <bottom>40</bottom>
+                        <top>280</top>
+                        <bottom>80</bottom>
                         <ondown>$PARAM[buttonid]</ondown>
                         <onleft>$PARAM[buttonid]</onleft>
                         <onright>$PARAM[scrollbarid]</onright>
                         <onup>noop</onup>
                         <pagecontrol>$PARAM[scrollbarid]</pagecontrol>
                         <orientation>vertical</orientation>
-                        <itemlayout height="80">
+                        <itemlayout height="160">
                             <include content="OSD_Stream_Selector_Layout">
                                 <param name="enabled">$PARAM[enabled]</param>
                             </include>
                         </itemlayout>
-                        <focusedlayout height="80">
+                        <focusedlayout height="160">
                             <include content="OSD_Stream_Selector_Layout">
                                 <param name="selected">true</param>
                                 <param name="color_fg">$VAR[ColorSelected]</param>
@@ -477,8 +477,8 @@
 
                 <include content="Part_Scrollbar_Max">
                     <param name="id">$PARAM[scrollbarid]</param>
-                    <top>120</top>
-                    <bottom>40</bottom>
+                    <top>240</top>
+                    <bottom>80</bottom>
                     <onleft>$PARAM[id]</onleft>
                     <onright>$PARAM[buttonid]</onright>
                 </include>
@@ -488,9 +488,9 @@
     </include>
 
     <include name="OSD_Button_Icon_Overlay">
-        <param name="size">80</param>
-        <param name="bordersize">12</param>
-        <param name="itemgap">40</param>
+        <param name="size">160</param>
+        <param name="bordersize">24</param>
+        <param name="itemgap">80</param>
         <param name="visible">true</param>
         <param name="flipx">false</param>
         <param name="icon_colordiffuse">panel_fg_70</param>
@@ -502,7 +502,7 @@
                 <left>$PARAM[itemgap_mod]$PARAM[itemgap]</left>
                 <width>0</width>
                 <control type="group">
-                    <animation effect="slide" start="0" end="0,-8" condition="$PARAM[iconoffset_condition]">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,-16" condition="$PARAM[iconoffset_condition]">Conditional</animation>
                     <left>-$PARAM[size]</left>
                     <visible>$PARAM[visible]</visible>
                     <control type="image">
@@ -528,12 +528,12 @@
         <align>bottom</align>
         <left>0</left>
         <!-- <width>info_panel_w</width> -->
-        <top>-40</top>
-        <bottom>227.5</bottom>
+        <top>-80</top>
+        <bottom>455.0</bottom>
         <orientation>vertical</orientation>
 
         <control type="group" description="Avoid grouplist chop with spacer">
-            <height>20</height>
+            <height>40</height>
         </control>
     </include>
 
@@ -543,12 +543,12 @@
         <param name="plot_visible">!Skin.HasSetting(OSD.DisablePlotRatingsOnInfo)</param>
         <definition>
             <control type="grouplist">
-                <bottom>40</bottom>
+                <bottom>80</bottom>
                 <align>$PARAM[align]</align>
-                <left>40</left>
+                <left>80</left>
                 <include>OSD_Progress_Details_Grouplist_Def</include>
                 <control type="group">
-                    <left>40</left>
+                    <left>80</left>
                     <height>view_landscape_item_h</height>
                     <width>view_landscape_item_w</width>
                     <control type="group">
@@ -576,7 +576,7 @@
                 </control>
 
                 <control type="group" description="Avoid grouplist chop with spacer">
-                    <height>40</height>
+                    <height>80</height>
                 </control>
 
                 <include content="Info_Title">
@@ -607,10 +607,10 @@
                 <!-- Plot hidden: the episode / tagline header alone, styled like the Info_Plot plotline header -->
                 <control type="label">
                     <label>$VAR[Label_OSD_Plot_Episode_Number,,. ]$INFO[VideoPlayer.Title]</label>
-                    <height>40</height>
+                    <height>80</height>
                     <font>font_main_bold</font>
                     <textcolor>panel_fg_90</textcolor>
-                    <left>40</left>
+                    <left>80</left>
                     <width>info_panel_w</width>
                     <visible>![$PARAM[plot_visible]]</visible>
                     <visible>VideoPlayer.Content(episodes)</visible>
@@ -619,10 +619,10 @@
 
                 <control type="label">
                     <label>$INFO[VideoPlayer.Tagline]</label>
-                    <height>40</height>
+                    <height>80</height>
                     <font>font_main_bold</font>
                     <textcolor>panel_fg_90</textcolor>
-                    <left>40</left>
+                    <left>80</left>
                     <width>info_panel_w</width>
                     <visible>![$PARAM[plot_visible]]</visible>
                     <visible>!VideoPlayer.Content(episodes)</visible>
@@ -638,7 +638,7 @@
                 </include>
 
                 <control type="group" description="Avoid grouplist chop with spacer">
-                    <height>40</height>
+                    <height>80</height>
                 </control>
             </control>
         </definition>
@@ -646,10 +646,10 @@
 
     <include name="OSD_Progress_Labels">
         <control type="label">
-            <height>12</height>
+            <height>24</height>
             <left>view_pad</left>
             <right>view_pad</right>
-            <centerbottom>182</centerbottom>
+            <centerbottom>364</centerbottom>
             <align>left</align>
             <aligny>center</aligny>
             <label>$VAR[Label_OSD_Time]</label>
@@ -657,10 +657,10 @@
             <font>font_main</font>
         </control>
         <control type="label">
-            <height>12</height>
+            <height>24</height>
             <left>view_pad</left>
             <right>view_pad</right>
-            <centerbottom>182</centerbottom>
+            <centerbottom>364</centerbottom>
             <align>right</align>
             <aligny>center</aligny>
             <label>$VAR[Label_OSD_Duration]</label>
@@ -673,19 +673,19 @@
 
         <!-- Cache Line -->
         <control type="group">
-            <height>12</height>
+            <height>24</height>
             <control type="image">
                 <texture colordiffuse="main_back">common/white.png</texture>
-                <height>1</height>
+                <height>2</height>
                 <centertop>50%</centertop>
             </control>
             <control type="progress" description="cache">
                 <width>100%</width>
-                <height>8</height>
+                <height>16</height>
                 <centertop>50%</centertop>
                 <info>Player.ProgressCache</info>
-                <texturebg colordiffuse="00ffffff" border="12,0,12,0">progress/progress-nib.png</texturebg>
-                <midtexture colordiffuse="main_back" border="12,0,12,0">progress/progress-nib.png</midtexture>
+                <texturebg colordiffuse="00ffffff" border="24,0,24,0">progress/progress-nib.png</texturebg>
+                <midtexture colordiffuse="main_back" border="24,0,24,0">progress/progress-nib.png</midtexture>
                 <visible>Player.Playing | Player.Paused | Player.Caching</visible>
                 <visible>!Player.Seeking</visible>
                 <visible>Player.HasMedia</visible>
@@ -695,31 +695,31 @@
         <!-- Progress Bar Media -->
         <control type="progress" id="499">
             <width>100%</width>
-            <height>12</height>
+            <height>24</height>
             <info>Player.Progress</info>
             <visible>Player.HasMedia + !Pvr.IsPlayingTv</visible>
-            <texturebg colordiffuse="00ffffff" border="12,0,12,0">progress/progress-nib.png</texturebg>
+            <texturebg colordiffuse="00ffffff" border="24,0,24,0">progress/progress-nib.png</texturebg>
         </control>
 
         <!-- Progress Bar LiveTV -->
         <control type="progress" id="498">
             <width>100%</width>
-            <height>12</height>
+            <height>24</height>
             <info>PVR.EpgEventProgress</info>
             <visible>Pvr.IsPlayingTv</visible>
-            <texturebg colordiffuse="00ffffff" border="12,0,12,0">progress/progress-nib.png</texturebg>
+            <texturebg colordiffuse="00ffffff" border="24,0,24,0">progress/progress-nib.png</texturebg>
         </control>
         <!-- CutList and Chapters Range -->
         <control type="ranges">
             <width>100%</width>
-            <height>12</height>
+            <height>24</height>
             <texturebg colordiffuse="00ffffff">progress/marker-bg.png</texturebg>
             <righttexture colordiffuse="panel_fg_50">progress/marker.png</righttexture>
             <info>Player.CutList</info>
         </control>
         <control type="ranges">
             <width>100%</width>
-            <height>12</height>
+            <height>24</height>
             <texturebg colordiffuse="00ffffff">progress/marker-bg.png</texturebg>
             <righttexture colordiffuse="panel_fg_50">progress/marker.png</righttexture>
             <info>Player.Chapters</info>
@@ -730,9 +730,9 @@
             <visible>Player.HasMedia</visible>
             <animation effect="fade" start="100" end="0" condition="!Player.Seeking" reversible="false" delay="300" time="0">Conditional</animation>
             <animation effect="fade" start="0" end="100" condition="Player.Seeking" reversible="false" time="0">Conditional</animation>
-            <left>-56</left>
-            <right>-56</right>
-            <height>112</height>
+            <left>-112</left>
+            <right>-112</right>
+            <height>224</height>
             <centertop>50%</centertop>
             <texturebg colordiffuse="00ffffff">progress/slider_bg.png</texturebg>
             <righttexture colordiffuse="panel_fg_100">progress/slider_nib.png</righttexture>
@@ -745,9 +745,9 @@
             <animation effect="fade" start="100" end="0" condition="!Player.Seeking" reversible="false" delay="300" time="0">Conditional</animation>
             <animation effect="fade" start="0" end="100" condition="Player.Seeking" reversible="false" time="0">Conditional</animation>
             <width>100%</width>
-            <left>-56</left>
-            <right>-56</right>
-            <height>112</height>
+            <left>-112</left>
+            <right>-112</right>
+            <height>224</height>
             <centertop>50%</centertop>
             <info>Player.Progress</info>
             <texturebg colordiffuse="00ffffff">progress/slider_bg.png</texturebg>
@@ -763,11 +763,11 @@
         <control type="group">
             <left>view_osd_l</left>
             <right>view_osd_r</right>
-            <bottom>120</bottom>
-            <height>80</height>
+            <bottom>240</bottom>
+            <height>160</height>
             <control type="group">
-                <centerbottom>60</centerbottom>
-                <height>12</height>
+                <centerbottom>120</centerbottom>
+                <height>24</height>
                 <include>OSD_Progress_BarControls</include>
             </control>
         </control>
@@ -778,12 +778,12 @@
         <param name="include_fps">true</param>
         <param name="textcolor_sub">panel_fg_70</param>
         <param name="textcolor_top">panel_fg_90</param>
-        <param name="itemgap">15</param>
+        <param name="itemgap">30</param>
         <param name="align">center</param>
         <definition>
             <control type="group">
                 <centertop>50%</centertop>
-                <height>80</height>
+                <height>160</height>
 
                 <include content="Furniture_Codecs">
                     <param name="colordiffuse">$PARAM[textcolor_top]</param>
@@ -810,73 +810,73 @@
 
     <include name="OSD_TempoControl_FFRW_Steps">
         <control type="grouplist">
-            <left>-9</left>
-            <right>-9</right>
-            <height>70</height>
+            <left>-18</left>
+            <right>-18</right>
+            <height>140</height>
             <bottom>0</bottom>
             <orientation>horizontal</orientation>
             <include content="OSD_PlaySpeed_Label">
-                <param name="width">38</param>
+                <param name="width">76</param>
                 <param name="label">$NUMBER[32]</param>
                 <param name="textcolor">$PARAM[textcolor]</param>
                 <param name="selected">$PARAM[selected]</param>
             </include>
             <include content="OSD_PlaySpeed_Label">
-                <param name="width">38</param>
+                <param name="width">76</param>
                 <param name="label">$NUMBER[16]</param>
                 <param name="textcolor">$PARAM[textcolor]</param>
                 <param name="selected">$PARAM[selected]</param>
             </include>
             <include content="OSD_PlaySpeed_Label">
-                <param name="width">38</param>
+                <param name="width">76</param>
                 <param name="label">$NUMBER[8]x</param>
                 <param name="textcolor">$PARAM[textcolor]</param>
                 <param name="selected">$PARAM[selected]</param>
             </include>
             <include content="OSD_PlaySpeed_Label">
-                <param name="width">38</param>
+                <param name="width">76</param>
                 <param name="label">$NUMBER[4]x</param>
                 <param name="textcolor">$PARAM[textcolor]</param>
                 <param name="selected">$PARAM[selected]</param>
             </include>
             <include content="OSD_PlaySpeed_Label">
-                <param name="width">38</param>
+                <param name="width">76</param>
                 <param name="label">$NUMBER[2]x</param>
                 <param name="textcolor">$PARAM[textcolor]</param>
                 <param name="selected">$PARAM[selected]</param>
             </include>
             <include content="OSD_PlaySpeed_Label">
-                <param name="width">38</param>
+                <param name="width">76</param>
                 <param name="label">|</param>
                 <param name="textcolor">$PARAM[textcolor]</param>
                 <param name="selected">$PARAM[selected]</param>
             </include>
             <include content="OSD_PlaySpeed_Label">
-                <param name="width">38</param>
+                <param name="width">76</param>
                 <param name="label">$NUMBER[2]x</param>
                 <param name="textcolor">$PARAM[textcolor]</param>
                 <param name="selected">$PARAM[selected]</param>
             </include>
             <include content="OSD_PlaySpeed_Label">
-                <param name="width">38</param>
+                <param name="width">76</param>
                 <param name="label">$NUMBER[4]x</param>
                 <param name="textcolor">$PARAM[textcolor]</param>
                 <param name="selected">$PARAM[selected]</param>
             </include>
             <include content="OSD_PlaySpeed_Label">
-                <param name="width">38</param>
+                <param name="width">76</param>
                 <param name="label">$NUMBER[8]x</param>
                 <param name="textcolor">$PARAM[textcolor]</param>
                 <param name="selected">$PARAM[selected]</param>
             </include>
             <include content="OSD_PlaySpeed_Label">
-                <param name="width">38</param>
+                <param name="width">76</param>
                 <param name="label">$NUMBER[16]</param>
                 <param name="textcolor">$PARAM[textcolor]</param>
                 <param name="selected">$PARAM[selected]</param>
             </include>
             <include content="OSD_PlaySpeed_Label">
-                <param name="width">38</param>
+                <param name="width">76</param>
                 <param name="label">$NUMBER[32]</param>
                 <param name="textcolor">$PARAM[textcolor]</param>
                 <param name="selected">$PARAM[selected]</param>
@@ -886,9 +886,9 @@
 
     <include name="OSD_TempoControl_Steps">
         <control type="grouplist">
-            <left>-8</left>
-            <right>-8</right>
-            <height>70</height>
+            <left>-16</left>
+            <right>-16</right>
+            <height>140</height>
             <bottom>0</bottom>
             <orientation>horizontal</orientation>
             <include content="OSD_PlaySpeed_Label">
@@ -950,7 +950,7 @@
                 </include>
                 <textcolor>$PARAM[headercolor]</textcolor>
                 <align>left</align>
-                <height>70</height>
+                <height>140</height>
                 <top>0</top>
             </control>
             <include condition="!$PARAM[istempo]" content="OSD_TempoControl_FFRW_Steps">
@@ -966,34 +966,34 @@
                     <param name="colordiffuse">$VAR[ColorSelected_30]</param>
                 </include>
                 <colordiffuse>$PARAM[progresscolor]</colordiffuse>
-                <texture border="12,0,12,0">progress/progress-nib.png</texture>
-                <centertop>50%</centertop>
-                <height>12</height>
-            </control>
-            <control type="group">
-                <left>6</left>
+                <texture border="24,0,24,0">progress/progress-nib.png</texture>
                 <centertop>50%</centertop>
                 <height>24</height>
-                <width>24</width>
-                <animation effect="slide" end="52" condition="$PARAM[istempo] + String.IsEqual(Player.PlaySpeed,0.90)">Conditional</animation>
-                <animation effect="slide" end="104" condition="$PARAM[istempo] + [String.IsEqual(Player.PlaySpeed,1.00) | String.IsEqual(Player.PlaySpeed,0.00)]">Conditional</animation>
-                <animation effect="slide" end="156" condition="$PARAM[istempo] + String.IsEqual(Player.PlaySpeed,1.10)">Conditional</animation>
-                <animation effect="slide" end="208" condition="$PARAM[istempo] + String.IsEqual(Player.PlaySpeed,1.20)">Conditional</animation>
-                <animation effect="slide" end="260" condition="$PARAM[istempo] + String.IsEqual(Player.PlaySpeed,1.30)">Conditional</animation>
-                <animation effect="slide" end="312" condition="$PARAM[istempo] + String.IsEqual(Player.PlaySpeed,1.40)">Conditional</animation>
-                <animation effect="slide" end="364" condition="$PARAM[istempo] + String.IsEqual(Player.PlaySpeed,1.50)">Conditional</animation>
+            </control>
+            <control type="group">
+                <left>12</left>
+                <centertop>50%</centertop>
+                <height>48</height>
+                <width>48</width>
+                <animation effect="slide" end="104" condition="$PARAM[istempo] + String.IsEqual(Player.PlaySpeed,0.90)">Conditional</animation>
+                <animation effect="slide" end="208" condition="$PARAM[istempo] + [String.IsEqual(Player.PlaySpeed,1.00) | String.IsEqual(Player.PlaySpeed,0.00)]">Conditional</animation>
+                <animation effect="slide" end="312" condition="$PARAM[istempo] + String.IsEqual(Player.PlaySpeed,1.10)">Conditional</animation>
+                <animation effect="slide" end="416" condition="$PARAM[istempo] + String.IsEqual(Player.PlaySpeed,1.20)">Conditional</animation>
+                <animation effect="slide" end="520" condition="$PARAM[istempo] + String.IsEqual(Player.PlaySpeed,1.30)">Conditional</animation>
+                <animation effect="slide" end="624" condition="$PARAM[istempo] + String.IsEqual(Player.PlaySpeed,1.40)">Conditional</animation>
+                <animation effect="slide" end="728" condition="$PARAM[istempo] + String.IsEqual(Player.PlaySpeed,1.50)">Conditional</animation>
 
-                <animation effect="slide" end="-8" condition="!$PARAM[istempo] + Player.Rewinding32x">Conditional</animation>
-                <animation effect="slide" end="30" condition="!$PARAM[istempo] + Player.Rewinding16x">Conditional</animation>
-                <animation effect="slide" end="68" condition="!$PARAM[istempo] + Player.Rewinding8x">Conditional</animation>
-                <animation effect="slide" end="106" condition="!$PARAM[istempo] + Player.Rewinding4x">Conditional</animation>
-                <animation effect="slide" end="144" condition="!$PARAM[istempo] + Player.Rewinding2x">Conditional</animation>
-                <animation effect="slide" end="182" condition="!$PARAM[istempo] + !Player.Rewinding + !Player.Forwarding">Conditional</animation>
-                <animation effect="slide" end="220" condition="!$PARAM[istempo] + Player.Forwarding2x">Conditional</animation>
-                <animation effect="slide" end="258" condition="!$PARAM[istempo] + Player.Forwarding4x">Conditional</animation>
-                <animation effect="slide" end="296" condition="!$PARAM[istempo] + Player.Forwarding8x">Conditional</animation>
-                <animation effect="slide" end="334" condition="!$PARAM[istempo] + Player.Forwarding16x">Conditional</animation>
-                <animation effect="slide" end="372" condition="!$PARAM[istempo] + Player.Forwarding32x">Conditional</animation>
+                <animation effect="slide" end="-16" condition="!$PARAM[istempo] + Player.Rewinding32x">Conditional</animation>
+                <animation effect="slide" end="60" condition="!$PARAM[istempo] + Player.Rewinding16x">Conditional</animation>
+                <animation effect="slide" end="136" condition="!$PARAM[istempo] + Player.Rewinding8x">Conditional</animation>
+                <animation effect="slide" end="212" condition="!$PARAM[istempo] + Player.Rewinding4x">Conditional</animation>
+                <animation effect="slide" end="288" condition="!$PARAM[istempo] + Player.Rewinding2x">Conditional</animation>
+                <animation effect="slide" end="364" condition="!$PARAM[istempo] + !Player.Rewinding + !Player.Forwarding">Conditional</animation>
+                <animation effect="slide" end="440" condition="!$PARAM[istempo] + Player.Forwarding2x">Conditional</animation>
+                <animation effect="slide" end="516" condition="!$PARAM[istempo] + Player.Forwarding4x">Conditional</animation>
+                <animation effect="slide" end="592" condition="!$PARAM[istempo] + Player.Forwarding8x">Conditional</animation>
+                <animation effect="slide" end="668" condition="!$PARAM[istempo] + Player.Forwarding16x">Conditional</animation>
+                <animation effect="slide" end="744" condition="!$PARAM[istempo] + Player.Forwarding32x">Conditional</animation>
                 <control type="image">
                     <include content="Object_ColorDiffuse" condition="$PARAM[selected]">
                         <param name="colordiffuse">$VAR[ColorSelected]</param>
@@ -1003,9 +1003,9 @@
                 </control>
                 <control type="image">
                     <centerleft>50%</centerleft>
-                    <bottom>-12</bottom>
-                    <height>16</height>
-                    <width>16</width>
+                    <bottom>-24</bottom>
+                    <height>32</height>
+                    <width>32</width>
                     <include content="Object_ColorDiffuse" condition="$PARAM[selected]">
                         <param name="colordiffuse">$VAR[ColorSelected]</param>
                     </include>
@@ -1032,13 +1032,13 @@
     <!-- Music OSD title and artist/album subtitle share the Info_Panel layout. -->
     <include name="OSD_TitleDetails">
         <control type="grouplist">
-            <top>-20</top>
-            <left>-40</left>
+            <top>-40</top>
+            <left>-80</left>
             <hitrect x="0" y="0" w="0" h="0" />
             <orientation>vertical</orientation>
             <itemgap>0</itemgap>
             <control type="group" description="Avoid grouplist chop with spacer">
-                <height>20</height>
+                <height>40</height>
             </control>
             <include content="Info_Title">
                 <param name="colordiffuse">panel_fg</param>
@@ -1051,15 +1051,15 @@
             </include>
             <control type="group">
                 <left>view_bar</left>
-                <height>80</height>
+                <height>160</height>
                 <control type="grouplist">
                     <hitrect x="0" y="0" w="0" h="0" />
                     <orientation>horizontal</orientation>
-                    <itemgap>10</itemgap>
-                    <left>-20</left>
+                    <itemgap>20</itemgap>
+                    <left>-40</left>
                     <control type="group" description="Avoid grouplist chop with spacer">
-                        <left>-10</left>
-                        <width>20</width>
+                        <left>-20</left>
+                        <width>40</width>
                     </control>
                     <include content="Info_Line_Label">
                         <param name="colordiffuse">panel_fg</param>
@@ -1087,7 +1087,7 @@
 
     <include name="OSD_CustomDialog_FakeButton">
         <control type="button" id="600$PARAM[id]">
-            <width>80</width>
+            <width>160</width>
             <texturefocus />
             <texturenofocus />
             <font />
@@ -1132,9 +1132,9 @@
         <definition>
 
             <control type="grouplist">
-                <height>120</height>
-                <left>-20</left>
-                <centerbottom>80</centerbottom>
+                <height>240</height>
+                <left>-40</left>
+                <centerbottom>160</centerbottom>
                 <orientation>horizontal</orientation>
                 <itemgap>osd_itemgap</itemgap>
                 <align>left</align>
@@ -1201,9 +1201,9 @@
             </control>
 
             <control type="grouplist">
-                <height>120</height>
-                <right>-20</right>
-                <centerbottom>80</centerbottom>
+                <height>240</height>
+                <right>-40</right>
+                <centerbottom>160</centerbottom>
                 <orientation>horizontal</orientation>
                 <itemgap>osd_itemgap</itemgap>
                 <align>right</align>
@@ -1303,7 +1303,7 @@
                 </control>
                 <control type="grouplist">
                     <include>Object_NextItem_Text_$PARAM[corner]_$PARAM[shape]</include>
-                    <width>640</width>
+                    <width>1280</width>
                     <height>view_landscape_item_h</height>
                     <hitrect x="0" y="0" w="0" h="0" />
                     <orientation>vertical</orientation>
@@ -1314,21 +1314,21 @@
                         <param name="label">$PARAM[header]</param>
                         <param name="font">font_tiny_bold</param>
                         <param name="textcolor">panel_fg_50</param>
-                        <param name="height">28</param>
+                        <param name="height">56</param>
                     </include>
                     <include content="Object_NextItem_Label">
                         <param name="corner">$PARAM[corner]</param>
                         <param name="label">$PARAM[title]</param>
                         <param name="font">font_main_bold</param>
                         <param name="textcolor">panel_fg_90</param>
-                        <param name="height">40</param>
+                        <param name="height">80</param>
                     </include>
                     <include content="Object_NextItem_Label">
                         <param name="corner">$PARAM[corner]</param>
                         <param name="label">$PARAM[subtitle]</param>
                         <param name="font">font_main</param>
                         <param name="textcolor">panel_fg_70</param>
-                        <param name="height">40</param>
+                        <param name="height">80</param>
                     </include>
                 </control>
             </control>
@@ -1337,7 +1337,7 @@
     <include name="Object_NextItem_Label">
         <control type="label">
             <include>Object_NextItem_Label_$PARAM[corner]</include>
-            <width>600</width>
+            <width>1200</width>
             <height>$PARAM[height]</height>
             <font>$PARAM[font]</font>
             <textcolor>$PARAM[textcolor]</textcolor>
@@ -1348,26 +1348,26 @@
          The texture is strongest at its top-right corner; the left corner flips it. -->
     <include name="Object_NextItem_Backdrop_right">
         <control type="image">
-            <right>-80</right>
-            <top>-80</top>
-            <width>1120</width>
-            <height>520</height>
+            <right>-160</right>
+            <top>-160</top>
+            <width>2240</width>
+            <height>1040</height>
             <aspectratio>stretch</aspectratio>
             <texture>common/gradient-corner.png</texture>
         </control>
     </include>
     <include name="Object_NextItem_Backdrop_left">
         <control type="image">
-            <left>-80</left>
-            <top>-80</top>
-            <width>1120</width>
-            <height>520</height>
+            <left>-160</left>
+            <top>-160</top>
+            <width>2240</width>
+            <height>1040</height>
             <aspectratio>stretch</aspectratio>
             <texture flipx="true">common/gradient-corner.png</texture>
         </control>
     </include>
     <include name="Object_NextItem_Corner_left"><left>view_pad</left></include>
-    <include name="Object_NextItem_Corner_right"><right>view_pad</right><width>850</width></include>
+    <include name="Object_NextItem_Corner_right"><right>view_pad</right><width>1700</width></include>
     <include name="Object_NextItem_Tile_left"><left>0</left></include>
     <include name="Object_NextItem_Tile_right"><right>0</right></include>
     <include name="Object_NextItem_Width_landscape"><width>view_landscape_item_w</width></include>
@@ -1376,7 +1376,7 @@
     <include name="Object_NextItem_Text_left_square"><left>view_landscape_item_h</left></include>
     <include name="Object_NextItem_Text_right_landscape"><right>view_landscape_item_w</right></include>
     <include name="Object_NextItem_Text_right_square"><right>view_landscape_item_h</right></include>
-    <include name="Object_NextItem_Label_left"><left>40</left><align>left</align></include>
+    <include name="Object_NextItem_Label_left"><left>80</left><align>left</align></include>
     <include name="Object_NextItem_Label_right"><left>0</left><align>right</align></include>
     <include name="Object_NextItem_Art_landscape">
         <control type="image">

@@ -23,15 +23,15 @@
     <include name="Weather_Details_HighLow_Layout">
         <param name="diffuse">diffuse/landscape_w480_h270.png</param>
         <param name="day">Day0</param>
-        <param name="temp_height">160</param>
+        <param name="temp_height">320</param>
         <param name="temp_centertop">33%</param>
-        <param name="title_top">20</param>
-        <param name="title_height">80</param>
+        <param name="title_top">40</param>
+        <param name="title_height">160</param>
         <param name="title_control">textbox</param>
-        <param name="outlook_bottom">20</param>
-        <param name="outlook_height">80</param>
+        <param name="outlook_bottom">40</param>
+        <param name="outlook_height">160</param>
         <param name="outlook_control">textbox</param>
-        <param name="icon_height">160</param>
+        <param name="icon_height">320</param>
         <param name="icon_centerbottom">33%</param>
         <definition>
 
@@ -82,7 +82,7 @@
                 </control>
                 <control type="image">
                     <texture background="true" colordiffuse="panel_fg_100">resource://resource.images.weathericons.white/$PARAM[fanartcode].png</texture>
-                    <width>160</width>
+                    <width>320</width>
                     <height>$PARAM[icon_height]</height>
                     <centerbottom>$PARAM[icon_centerbottom]</centerbottom>
                     <centerleft>50%</centerleft>
@@ -91,8 +91,8 @@
                 <control type="$PARAM[outlook_control]">
                     <bottom>$PARAM[outlook_bottom]</bottom>
                     <height>$PARAM[outlook_height]</height>
-                    <left>40</left>
-                    <right>40</right>
+                    <left>80</left>
+                    <right>80</right>
                     <label>$PARAM[outlook]</label>
                     <textcolor>panel_fg_100</textcolor>
                     <font>font_main_plot</font>

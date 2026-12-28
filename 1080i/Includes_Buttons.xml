@@ -7,9 +7,9 @@
                 <nested />
                 <align>left</align>
                 <font>font_hint_bold</font>
-                <top>40</top>
-                <height>40</height>
-                <textoffsetx>20</textoffsetx>
+                <top>80</top>
+                <height>80</height>
+                <textoffsetx>40</textoffsetx>
                 <textcolor>dialog_fg_30</textcolor>
             </control>
         </definition>
@@ -54,7 +54,7 @@
                 <param name="id">$PARAM[id]</param>
                 <param name="control">$PARAM[control]</param>
                 <param name="dialog">$PARAM[dialog]</param>
-                <radioposx>-2</radioposx>
+                <radioposx>-4</radioposx>
                 <font />
                 <include content="Animation_ConditionalFade" condition="$PARAM[has_fade]">
                     <param name="condition">$PARAM[fade_condition]</param>
@@ -100,7 +100,7 @@
                 <align>left</align>
                 <font>font_mini</font>
                 <height>pill_h</height>
-                <textoffsetx>72</textoffsetx>
+                <textoffsetx>144</textoffsetx>
                 <include condition="$PARAM[dialog]">defs_dialog_$PARAM[control]</include>
                 <include content="Settings_Button_$PARAM[window]">
                     <param name="id">$PARAM[id]</param>
@@ -134,14 +134,14 @@
     <include name="Button_Label_Controls">
         <param name="control">textbox</param>
         <param name="font">font_mini_bold</param>
-        <param name="left">20</param>
+        <param name="left">40</param>
         <param name="has_label2">false</param>
         <definition>
             <control type="group">
                 <left>$PARAM[left]</left>
                 <control type="group">
                     <centertop>50%</centertop>
-                    <left>52</left>
+                    <left>104</left>
                     <height>pill_h</height>
                     <right>pill_pad_x</right>
                     <include content="Button_Label_Controls_Objects" condition="![$PARAM[has_label2]]">
@@ -174,7 +174,7 @@
         <param name="top">-pill_pitch</param>
         <param name="has_fade">false</param>
         <param name="fade_condition">false</param>
-        <param name="left">20</param>
+        <param name="left">40</param>
         <definition>
             <control type="group" id="$PARAM[id]">
                 <top>$PARAM[top]</top>
@@ -186,8 +186,8 @@
                 <control type="group">
                     <centertop>50%</centertop>
                     <left>$PARAM[left]</left>
-                    <width>32</width>
-                    <height>32</height>
+                    <width>64</width>
+                    <height>64</height>
                     <control type="image">
                         <bordersize>icon_home_bordersize</bordersize>
                         <texture colordiffuse="dialog_fg_70">$PARAM[icon]</texture>
@@ -297,7 +297,7 @@
         <definition>
             <control type="button" id="$PARAM[id]">
                 <width>pill_h</width>
-                <height>110</height>
+                <height>220</height>
                 <texturefocus />
                 <texturenofocus />
                 <label />
@@ -307,7 +307,7 @@
             <control type="group" id="$PARAM[id]9">
                 <left>-pill_pitch</left>
                 <width>pill_h</width>
-                <height>110</height>
+                <height>220</height>
                 <visible>Control.IsVisible($PARAM[id])</visible>
                 <include content="Animation_DialogInfo_ActionShift">
                     <param name="shift_s">$PARAM[shift_s]</param>
@@ -339,8 +339,8 @@
                     <param name="zoom">28100</param>
                 </include>
                 <control type="group">
-                    <left>27</left>
-                    <width>26</width>
+                    <left>54</left>
+                    <width>52</width>
                     <include content="Animation_DialogInfo_ActionShift">
                         <param name="shift_s">Control.HasFocus($PARAM[id]) + [$PARAM[pill_s]]</param>
                         <param name="shift_m">Control.HasFocus($PARAM[id]) + [$PARAM[pill_m]]</param>
@@ -353,8 +353,8 @@
                     </include>
                 </control>
                 <control type="image">
-                    <centerleft>26</centerleft>
-                    <centertop>26</centertop>
+                    <centerleft>52</centerleft>
+                    <centertop>52</centertop>
                     <width>pill_icon</width>
                     <height>pill_icon</height>
                     <aspectratio>keep</aspectratio>
@@ -362,8 +362,8 @@
                     <visible>!Control.HasFocus($PARAM[id])</visible>
                 </control>
                 <control type="image">
-                    <centerleft>26</centerleft>
-                    <centertop>26</centertop>
+                    <centerleft>52</centerleft>
+                    <centertop>52</centertop>
                     <width>pill_icon</width>
                     <height>pill_icon</height>
                     <aspectratio>keep</aspectratio>
@@ -371,8 +371,8 @@
                     <visible>Control.HasFocus($PARAM[id])</visible>
                 </control>
                 <control type="label">
-                    <left>50</left>
-                    <width>260</width>
+                    <left>100</left>
+                    <width>520</width>
                     <height>pill_h</height>
                     <aligny>center</aligny>
                     <font>font_mini_bold</font>
@@ -381,7 +381,7 @@
                     <visible>Control.HasFocus($PARAM[id])</visible>
                     <animation type="Visible">
                         <effect type="fade" start="0" end="100" delay="90" time="140" />
-                        <effect type="slide" start="-12,0" end="0" delay="90" time="140" tween="cubic" easing="out" />
+                        <effect type="slide" start="-24,0" end="0" delay="90" time="140" tween="cubic" easing="out" />
                     </animation>
                 </control>
             </control>
@@ -393,13 +393,13 @@
         <param name="flipx">false</param>
         <definition>
             <control type="image">
-                <width>26</width>
+                <width>52</width>
                 <height>pill_h</height>
                 <texture colordiffuse="dialog_fg_12" flipx="$PARAM[flipx]">common/halfcircle.png</texture>
                 <visible>!Control.HasFocus($PARAM[id])</visible>
             </control>
             <control type="image">
-                <width>26</width>
+                <width>52</width>
                 <height>pill_h</height>
                 <texture colordiffuse="$VAR[ColorHighlight]" flipx="$PARAM[flipx]">common/halfcircle.png</texture>
                 <visible>Control.HasFocus($PARAM[id])</visible>
@@ -412,19 +412,19 @@
     <include name="Object_DialogInfo_ActionPillStrip">
         <definition>
             <control type="group">
-                <left>26</left>
-                <width>1</width>
+                <left>52</left>
+                <width>2</width>
                 <height>pill_h</height>
                 <visible>$PARAM[pill]</visible>
-                <animation effect="zoom" start="100,100" end="$PARAM[zoom],100" center="26,26" time="200" tween="cubic" easing="out" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
+                <animation effect="zoom" start="100,100" end="$PARAM[zoom],100" center="52,52" time="200" tween="cubic" easing="out" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
                 <control type="image">
-                    <width>1</width>
+                    <width>2</width>
                     <height>pill_h</height>
                     <texture colordiffuse="dialog_fg_12">common/white.png</texture>
                     <visible>!Control.HasFocus($PARAM[id])</visible>
                 </control>
                 <control type="image">
-                    <width>1</width>
+                    <width>2</width>
                     <height>pill_h</height>
                     <texture colordiffuse="$VAR[ColorHighlight]">common/white.png</texture>
                     <visible>Control.HasFocus($PARAM[id])</visible>
@@ -440,10 +440,10 @@
         <param name="shift_l">false</param>
         <param name="shift_xl">false</param>
         <definition>
-            <animation effect="slide" end="140,0" time="200" tween="cubic" easing="out" condition="$PARAM[shift_s]">Conditional</animation>
-            <animation effect="slide" end="176,0" time="200" tween="cubic" easing="out" condition="$PARAM[shift_m]">Conditional</animation>
-            <animation effect="slide" end="228,0" time="200" tween="cubic" easing="out" condition="$PARAM[shift_l]">Conditional</animation>
-            <animation effect="slide" end="280,0" time="200" tween="cubic" easing="out" condition="$PARAM[shift_xl]">Conditional</animation>
+            <animation effect="slide" end="280,0" time="200" tween="cubic" easing="out" condition="$PARAM[shift_s]">Conditional</animation>
+            <animation effect="slide" end="352,0" time="200" tween="cubic" easing="out" condition="$PARAM[shift_m]">Conditional</animation>
+            <animation effect="slide" end="456,0" time="200" tween="cubic" easing="out" condition="$PARAM[shift_l]">Conditional</animation>
+            <animation effect="slide" end="560,0" time="200" tween="cubic" easing="out" condition="$PARAM[shift_xl]">Conditional</animation>
         </definition>
     </include>
 
@@ -454,40 +454,70 @@
         <param name="label" />
         <definition>
             <control type="image">
-                <centerleft>46</centerleft>
-                <centertop>26</centertop>
+                <centerleft>92</centerleft>
+                <centertop>52</centertop>
                 <width>pill_icon</width>
                 <height>pill_icon</height>
                 <texture colordiffuse="$VAR[Color_DialogInfo_PlayIcon]">$VAR[Image_DialogInfo_PlayButton]</texture>
-                <visible>!$EXP[Exp_DialogInfo_PlayResumes]</visible>
+                <visible>!$EXP[Exp_DialogInfo_PlayResumes] + !$EXP[Exp_DialogInfo_Download]</visible>
+            </control>
+            <!-- Search or download of the title: the badge images of the posters, in the colours of the button -->
+            <control type="group">
+                <centerleft>92</centerleft>
+                <centertop>52</centertop>
+                <width>128</width>
+                <height>128</height>
+                <visible>$EXP[Exp_DialogInfo_Download]</visible>
+                <control type="group">
+                    <visible>String.IsEqual(Window(Home).Property(PlexHelper.Detail.State),searching)</visible>
+                    <control type="image">
+                        <texture colordiffuse="$VAR[Color_DialogInfo_PlayIcon]">indicator/comet.png</texture>
+                        <animation effect="rotate" start="0" end="-360" center="auto" time="1100" loop="true" condition="true">Conditional</animation>
+                    </control>
+                    <control type="image">
+                        <texture colordiffuse="$VAR[Color_DialogInfo_PlayIcon]">indicator/search-ring.png</texture>
+                    </control>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEqual(Window(Home).Property(PlexHelper.Detail.State),searching)</visible>
+                    <control type="image">
+                        <texture colordiffuse="$VAR[Color_DialogInfo_PlayRingTrack]">indicator/ring/100.png</texture>
+                    </control>
+                    <control type="image">
+                        <texture colordiffuse="$VAR[Color_DialogInfo_PlayIcon]">$INFO[Window(Home).Property(PlexHelper.Detail.Progress),indicator/ring/,.png]</texture>
+                    </control>
+                    <control type="image">
+                        <texture colordiffuse="$VAR[Color_DialogInfo_PlayIcon]">indicator/download-ring.png</texture>
+                    </control>
+                </control>
             </control>
             <!-- Resume: a thin progress ring around a play triangle, both the size of the play3 circle and its cut-out.
                  The ring frames draw a thick ring in the middle half of the image; the diffuse mask keeps a 2px band of it at this size. -->
             <control type="group">
-                <left>21</left>
-                <top>1</top>
+                <left>42</left>
+                <top>2</top>
                 <visible>$EXP[Exp_DialogInfo_PlayResumes]</visible>
                 <control type="image">
-                    <width>50</width>
-                    <height>50</height>
+                    <width>100</width>
+                    <height>100</height>
                     <texture colordiffuse="$VAR[Color_DialogInfo_PlayRingTrack]" diffuse="progress/circle-thin-diffuse.png">progress/circle/p100.png</texture>
                 </control>
                 <control type="image">
-                    <width>50</width>
-                    <height>50</height>
+                    <width>100</width>
+                    <height>100</height>
                     <texture colordiffuse="$VAR[Color_DialogInfo_PlayIcon]" diffuse="progress/circle-thin-diffuse.png" flipx="true" flipy="true">$VAR[Label_DialogInfo_ResumePercent,progress/circle/p,.png]</texture>
                 </control>
                 <control type="image">
-                    <left>11</left>
-                    <top>11</top>
-                    <width>28</width>
-                    <height>28</height>
+                    <left>22</left>
+                    <top>22</top>
+                    <width>56</width>
+                    <height>56</height>
                     <aspectratio>keep</aspectratio>
                     <texture colordiffuse="$VAR[Color_DialogInfo_PlayIcon]">resource://resource.images.arctic.fuse.3/extras/icons/play2.png</texture>
                 </control>
             </control>
             <control type="label">
-                <left>76</left>
+                <left>152</left>
                 <top>0</top>
                 <width>auto</width>
                 <height>pill_h</height>
@@ -499,7 +529,7 @@
                 <visible>!Control.HasFocus($PARAM[buttonid])</visible>
             </control>
             <control type="label">
-                <left>76</left>
+                <left>152</left>
                 <top>0</top>
                 <width>auto</width>
                 <height>pill_h</height>

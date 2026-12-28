@@ -127,7 +127,7 @@
         <param name="lazy_reached">true</param>
         <definition>
             <control type="group">
-                <height>1080</height>
+                <height>2160</height>
                 <visible allowhiddenfocus="$PARAM[allowhiddenfocus]">$PARAM[visible]</visible>
                 <include content="Hub_Wall_Grid" condition="$EXP[Exp_Wall_TallTile__$PARAM[include]] + $EXP[Exp_Wall_CentredLabels__$PARAM[include]] + !Skin.HasSetting(View.HideWidgetLabels)">
                     <param name="id">$PARAM[id]</param>
@@ -194,7 +194,7 @@
             <param name="hide_labels">Skin.HasSetting(View.HideWidgetLabels)</param>
             <param name="labels_align">$PARAM[labels_align]</param>
             <preloaditems>0</preloaditems>
-            <top>290</top>
+            <top>580</top>
             <bottom>-view_bar</bottom>
             <onup>601</onup>
             <include>$PARAM[include_action]</include>
@@ -226,13 +226,13 @@
         <include content="Widget_Busy">
             <param name="visible">Container($PARAM[id]).IsUpdating + Integer.IsEqual(Container($PARAM[id]).NumItems)</param>
             <param name="include">$PARAM[busy_include]</param>
-            <top>250</top>
+            <top>500</top>
             <left>view_pad</left>
         </include>
         <include content="Widget_Busy">
             <param name="visible">Container($PARAM[id]).IsUpdating + Integer.IsEqual(Container($PARAM[id]).NumItems)</param>
             <param name="include">$PARAM[busy_include]</param>
-            <top>600</top>
+            <top>1200</top>
             <left>view_pad</left>
         </include>
     </include>
@@ -322,8 +322,8 @@
                 <param name="card_itemlayout_w">$PARAM[card_itemlayout_w]</param>
                 <param name="show_labels">true</param>
                 <param name="hide_labels">Skin.HasSetting(View.HideWidgetLabels)</param>
-                <top>510</top>
-                <bottom>-40</bottom>
+                <top>1020</top>
+                <bottom>-80</bottom>
                 <onup>601</onup>
                 <include content="Action_Widget_OnBack">
                     <param name="id">$PARAM[id]</param>
@@ -357,7 +357,7 @@
             <include content="Widget_Busy">
                 <param name="visible">Container($PARAM[id]).IsUpdating + Integer.IsEqual(Container($PARAM[id]).NumItems)</param>
                 <param name="include">$PARAM[busy_include]</param>
-                <top>510</top>
+                <top>1020</top>
                 <left>view_pad</left>
                 <visible>$PARAM[visible]</visible>
             </include>
@@ -365,20 +365,20 @@
     </include>
 
     <include name="Hub_Spotlight_Content_Slide">
-        <animation effect="slide" start="0" end="0,260" time="400" tween="quadratic" reversible="false" condition="$EXP[Exp_Hubs_Spotlight_SlideDown]">Conditional</animation>
-        <animation effect="slide" start="0,260" end="0" time="400" tween="quadratic" reversible="false" condition="![$EXP[Exp_Hubs_Spotlight_SlideDown]]">Conditional</animation>
+        <animation effect="slide" start="0" end="0,520" time="400" tween="quadratic" reversible="false" condition="$EXP[Exp_Hubs_Spotlight_SlideDown]">Conditional</animation>
+        <animation effect="slide" start="0,520" end="0" time="400" tween="quadratic" reversible="false" condition="![$EXP[Exp_Hubs_Spotlight_SlideDown]]">Conditional</animation>
     </include>
 
     <include name="Hub_Widget_Switcher">
         <param name="target">videos</param>
         <param name="wall">true</param>
-        <param name="top">260</param>
+        <param name="top">520</param>
         <param name="onup">300</param>
         <param name="home_switcher">false</param>
         <definition>
             <control type="group">
                 <top>$PARAM[top]</top>
-                <height>40</height>
+                <height>80</height>
                 <include condition="$PARAM[wall]">Hub_Spotlight_Content_Slide</include>
                 <control type="group">
                     <left>view_pad</left>
@@ -405,8 +405,8 @@
                     <onfocus condition="![$PARAM[home_switcher]]">ClearProperty(HomeSwitcher.IsVisible,Home)</onfocus>
                     <onfocus condition="$PARAM[home_switcher]">SetProperty(HomeSwitcher.IsVisible,True,Home)</onfocus>
                     <centertop>0</centertop>
-                    <height>80</height>
-                    <left>40</left>
+                    <height>160</height>
+                    <left>80</left>
                     <include>Hub_Grouplist_OnLeftRight</include>
                     <content>
                         <include>$PARAM[include_content]</include>
@@ -551,7 +551,7 @@
 
     <include name="Hub_Widgets_Grouplist">
         <control type="grouplist" id="602">
-            <animation effect="slide" start="0" end="0,-440" condition="true">Conditional</animation>
+            <animation effect="slide" start="0" end="0,-880" condition="true">Conditional</animation>
 
             <onup condition="!Control.IsVisible(301) + Skin.HasSetting(HomeSwitcher.Vertical)">SetProperty(Bumper.Direction,Up,Home)</onup>
             <onup condition="!Control.IsVisible(301) + Skin.HasSetting(HomeSwitcher.Vertical)">ActivateWindow(1180)</onup>
@@ -583,11 +583,11 @@
 
     <include name="Hub_Spotlight_Info">
         <control type="group">
-            <top>280</top>
+            <top>560</top>
             <visible>!$EXP[Exp_InfoDialogs]</visible>
             <visible>$EXP[Hub_Spotlight_Visible_Expression]</visible>
-            <animation effect="slide" end="0" start="0,-200" time="400" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(300)">Visible</animation>
-            <animation effect="slide" start="0" end="0,-200" time="400" tween="cubic" easing="out" reversible="false">Hidden</animation>
+            <animation effect="slide" end="0" start="0,-400" time="400" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(300)">Visible</animation>
+            <animation effect="slide" start="0" end="0,-400" time="400" tween="cubic" easing="out" reversible="false">Hidden</animation>
             <include>Info_Panel_Dimensions</include>
             <include content="Info_Panel">
                 <param name="container">Container(301).</param>
@@ -620,8 +620,8 @@
         <param name="groupid">321</param>
         <param name="label">$VAR[Label_FullscreenWidget_PlayButton]</param>
         <param name="image">$VAR[Image_FullscreenWidget_PlayButton]</param>
-        <param name="bordersize">20</param>
-        <param name="size">120</param>
+        <param name="bordersize">40</param>
+        <param name="size">240</param>
         <param name="left">0</param>
         <param name="width">auto</param>
         <definition>
@@ -653,7 +653,7 @@
             </control>
             <control type="button" id="$PARAM[id]">
                 <width max="$PARAM[max]">$PARAM[width]</width>
-                <height>80</height>
+                <height>160</height>
                 <centertop>50%</centertop>
                 <textoffsetx>0</textoffsetx>
                 <include>Texture_Highlight_Underline_H</include>
@@ -662,7 +662,7 @@
                 <focusedcolor>main_fg_100</focusedcolor>
                 <label>$PARAM[label]</label>
                 <nested />
-                <left>20</left>
+                <left>40</left>
             </control>
         </definition>
     </include>
@@ -677,11 +677,11 @@
         <param name="visible">True</param>
         <definition>
 
-            <animation effect="slide" start="0" end="0,440" time="400" tween="quadratic" reversible="false" condition="$EXP[Exp_Hubs_Spotlight_SlideDown]">Conditional</animation>
-            <animation effect="slide" end="0" start="0,440" time="400" tween="quadratic" reversible="false" condition="![$EXP[Exp_Hubs_Spotlight_SlideDown]]">Conditional</animation>
+            <animation effect="slide" start="0" end="0,880" time="400" tween="quadratic" reversible="false" condition="$EXP[Exp_Hubs_Spotlight_SlideDown]">Conditional</animation>
+            <animation effect="slide" end="0" start="0,880" time="400" tween="quadratic" reversible="false" condition="![$EXP[Exp_Hubs_Spotlight_SlideDown]]">Conditional</animation>
 
             <control type="group">
-                <top>260</top>
+                <top>520</top>
                 <height>hub_spotlight_h</height>
                 <visible>$EXP[Hub_Spotlight_Visible_Expression]</visible>
                 <include>Home_Info_Animation</include>
@@ -691,7 +691,7 @@
                         <param name="use_spinner">true</param>
                         <param name="run_spinner">[Container(301).IsUpdating]</param>
                         <param name="label">$INFO[Skin.String(HomeSwitcher.$PARAM[window].Spotlight.Label),, ]</param>
-                        <param name="top">20</param>
+                        <param name="top">40</param>
                     </include>
                 </control>
 
@@ -714,13 +714,13 @@
                     <onup condition="!Skin.HasSetting(HomeSwitcher.Vertical)">300</onup>
                     <ondown>$VAR[Hub_Action_Widgets]</ondown>
 
-                    <centertop>140</centertop>
-                    <left>40</left>
-                    <height>160</height>
+                    <centertop>280</centertop>
+                    <left>80</left>
+                    <height>320</height>
 
                     <control type="image" id="314">
-                        <width>40</width>
-                        <height>40</height>
+                        <width>80</width>
+                        <height>80</height>
                         <centertop>50%</centertop>
                         <texture colordiffuse="main_fg_30">resource://resource.images.arctic.fuse.3/extras/icons/angle-left.png</texture>
                         <include content="Animation_Fade_Out">
@@ -732,7 +732,7 @@
                     </control>
 
                     <control type="group" id="316">
-                        <width>240</width>
+                        <width>480</width>
                         <orientation>horizontal</orientation>
 
                         <include content="Hub_Spotlight_Button_Circle">
@@ -740,7 +740,7 @@
                             <param name="groupid">321</param>
                             <param name="label">$VAR[Label_FullscreenWidget_PlayButton]</param>
                             <param name="image">$VAR[Image_FullscreenWidget_PlayButton]</param>
-                            <param name="max">160</param>
+                            <param name="max">320</param>
                             <onclick>SetFocus(301)</onclick>
                             <onclick condition="!String.StartsWith(Container(301).ListItem.FolderPath,videodb://)">Action(select)</onclick>
                             <onclick condition="String.StartsWith(Container(301).ListItem.FolderPath,videodb://)">Action(play)</onclick>
@@ -751,7 +751,7 @@
                             </include>
                             <include>Hub_Spotlight_OnLeft</include>
                             <onright>312</onright>
-                            <left>140</left>
+                            <left>280</left>
                             <onup condition="Skin.HasSetting(HomeSwitcher.Vertical)">SetProperty(Bumper.Direction,Up,Home)</onup>
                             <onup condition="Skin.HasSetting(HomeSwitcher.Vertical)">ActivateWindow(1180)</onup>
                             <onup condition="!Skin.HasSetting(HomeSwitcher.Vertical)">300</onup>
@@ -764,9 +764,9 @@
                         <param name="groupid">322</param>
                         <param name="label">$VAR[Label_FullscreenWidget_InfoButton]</param>
                         <param name="image">$VAR[Image_FullscreenWidget_InfoButton]</param>
-                        <param name="size">60</param>
+                        <param name="size">120</param>
                         <param name="bordersize">0</param>
-                        <param name="left">80</param>
+                        <param name="left">160</param>
                         <onclick>SetFocus(301)</onclick>
                         <onclick>$VAR[Action_FullscreenWidget_InfoButton]</onclick>
                         <onclick>SetFocus(312)</onclick>
@@ -777,9 +777,9 @@
                     </include>
 
                     <control type="image" id="315">
-                        <left>20</left>
-                        <width>40</width>
-                        <height>40</height>
+                        <left>40</left>
+                        <width>80</width>
+                        <height>80</height>
                         <centertop>50%</centertop>
                         <texture colordiffuse="main_fg_30">resource://resource.images.arctic.fuse.3/extras/icons/angle-right.png</texture>
                         <include content="Animation_Fade_Out">
@@ -843,9 +843,9 @@
                 <scrolltime tween="quadratic">400</scrolltime>
                 <hitrect x="0" y="0" w="0" h="0" />
 
-                <width>1</width>
-                <height>1</height>
-                <left>-1920</left>
+                <width>2</width>
+                <height>2</height>
+                <left>-3840</left>
 
                 <include content="Defs_AutoScroll">
                     <param name="condition">[!ControlGroup(310).HasFocus() | System.IdleTime(3)]</param>
@@ -874,14 +874,14 @@
         <param name="windowclose">true</param>
         <param name="windowopen">true</param>
         <definition>
-            <animation effect="slide" tween="cubic" start="0" end="100" time="400" condition="[$PARAM[visible]]" reversible="false">Conditional</animation>
-            <animation effect="slide" tween="cubic" start="100" end="0" time="400" condition="![$PARAM[visible]]" reversible="false">Conditional</animation>
+            <animation effect="slide" tween="cubic" start="0" end="200" time="400" condition="[$PARAM[visible]]" reversible="false">Conditional</animation>
+            <animation effect="slide" tween="cubic" start="200" end="0" time="400" condition="![$PARAM[visible]]" reversible="false">Conditional</animation>
 
             <animation type="WindowClose" condition="[$PARAM[visible]] + $PARAM[windowclose]" reversible="false">
-                <effect type="slide" tween="cubic" start="0" end="-100" time="400" />
+                <effect type="slide" tween="cubic" start="0" end="-200" time="400" />
             </animation>
             <animation type="WindowOpen" condition="[$PARAM[visible]] + $PARAM[windowopen]" reversible="false">
-                <effect type="slide" tween="cubic" start="-100" end="0" time="400" />
+                <effect type="slide" tween="cubic" start="-200" end="0" time="400" />
             </animation>
 
         </definition>
@@ -914,9 +914,9 @@
                     <param name="type">Hidden</param>
                 </include>
                 <control type="image">
-                    <left>40</left>
-                    <width>1080</width>
-                    <height>1080</height>
+                    <left>80</left>
+                    <width>2160</width>
+                    <height>2160</height>
                     <texture background="true" colordiffuse="$VAR[ColorBackground]">resource://resource.images.arctic.fuse.3/extras/backgrounds/overlay/combined_sidemenu.png</texture>
                 </control>
             </control>
@@ -954,8 +954,8 @@
     </include>
 
     <include name="Hub_Window_Slide_OnSpotlight">
-        <animation effect="slide" start="0" end="0,240" time="400" tween="quadratic" reversible="false" condition="!ControlGroup(310).HasFocus() + !String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible)) + Integer.IsEqual(Window.Property(AF3.WidgetContainer),301)">Conditional</animation>
-        <animation effect="slide" end="0" start="0,240" time="400" tween="quadratic" reversible="false" condition="![!ControlGroup(310).HasFocus() + !String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible)) + Integer.IsEqual(Window.Property(AF3.WidgetContainer),301)]">Conditional</animation>
+        <animation effect="slide" start="0" end="0,480" time="400" tween="quadratic" reversible="false" condition="!ControlGroup(310).HasFocus() + !String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible)) + Integer.IsEqual(Window.Property(AF3.WidgetContainer),301)">Conditional</animation>
+        <animation effect="slide" end="0" start="0,480" time="400" tween="quadratic" reversible="false" condition="![!ControlGroup(310).HasFocus() + !String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible)) + Integer.IsEqual(Window.Property(AF3.WidgetContainer),301)]">Conditional</animation>
     </include>
 
     <include name="Hub_Window_Background">
@@ -1022,7 +1022,7 @@
                                 </include>
                                 <include content="Hub_Widget_Switcher" condition="String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Combined)">
                                     <param name="include_content">skinvariables-$PARAM[window]widgets-combined-selector</param>
-                                    <param name="top">520</param>
+                                    <param name="top">1040</param>
                                     <param name="wall">false</param>
                                 </include>
                             </control>
@@ -1086,7 +1086,7 @@
                             </include>
                             <include content="Hub_Widget_Switcher" condition="String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Combined)">
                                 <param name="include_content">$PARAM[switcher_content]</param>
-                                <param name="top">520</param>
+                                <param name="top">1040</param>
                                 <param name="wall">false</param>
                             </include>
                         </control>
@@ -1120,9 +1120,9 @@
             <param name="type">Hidden</param>
         </include>
         <control type="image">
-            <left>-200</left>
-            <width>240</width>
-            <height>1080</height>
+            <left>-400</left>
+            <width>480</width>
+            <height>2160</height>
             <texture colordiffuse="$VAR[ColorBackground]">common/white.png</texture>
         </control>
     </include>
@@ -1137,18 +1137,18 @@
     <include name="Hub_Weather_Widget">
         <control type="group">
             <top>0</top>
-            <right>40</right>
-            <left>80</left>
-            <top>320</top>
-            <bottom>90</bottom>
+            <right>80</right>
+            <left>160</left>
+            <top>640</top>
+            <bottom>180</bottom>
             <visible>String.IsEqual(Container(601).ListItem.Property(guid),weather)</visible>
             <control type="group">
                 <left>0%</left>
-                <height>660</height>
+                <height>1320</height>
                 <bottom>0</bottom>
                 <width>20%</width>
                 <control type="group">
-                    <right>40</right>
+                    <right>80</right>
                     <include content="Weather_Details_HighLow">
                         <param name="diffuse">diffuse/tall_w320_h720.png</param>
                         <param name="day">Day0</param>
@@ -1157,11 +1157,11 @@
             </control>
             <control type="group">
                 <left>20%</left>
-                <height>660</height>
+                <height>1320</height>
                 <bottom>0</bottom>
                 <width>20%</width>
                 <control type="group">
-                    <right>40</right>
+                    <right>80</right>
                     <include content="Weather_Details_HighLow">
                         <param name="diffuse">diffuse/tall_w320_h720.png</param>
                         <param name="day">Day1</param>
@@ -1170,11 +1170,11 @@
             </control>
             <control type="group">
                 <left>40%</left>
-                <height>660</height>
+                <height>1320</height>
                 <bottom>0</bottom>
                 <width>20%</width>
                 <control type="group">
-                    <right>40</right>
+                    <right>80</right>
                     <include content="Weather_Details_HighLow">
                         <param name="diffuse">diffuse/tall_w320_h720.png</param>
                         <param name="day">Day2</param>
@@ -1183,11 +1183,11 @@
             </control>
             <control type="group">
                 <left>60%</left>
-                <height>660</height>
+                <height>1320</height>
                 <bottom>0</bottom>
                 <width>20%</width>
                 <control type="group">
-                    <right>40</right>
+                    <right>80</right>
                     <include content="Weather_Details_HighLow">
                         <param name="diffuse">diffuse/tall_w320_h720.png</param>
                         <param name="day">Day3</param>
@@ -1196,11 +1196,11 @@
             </control>
             <control type="group">
                 <left>80%</left>
-                <height>660</height>
+                <height>1320</height>
                 <bottom>0</bottom>
                 <width>20%</width>
                 <control type="group">
-                    <right>40</right>
+                    <right>80</right>
                     <include content="Weather_Details_HighLow">
                         <param name="diffuse">diffuse/tall_w320_h720.png</param>
                         <param name="day">Day4</param>
@@ -1275,8 +1275,8 @@
                 <include>Background_StartUp</include>
                 <include>Object_StartUp_Logo</include>
                 <control type="label">
-                    <centertop>610</centertop>
-                    <height>40</height>
+                    <centertop>1220</centertop>
+                    <height>80</height>
                     <aligny>center</aligny>
                     <align>center</align>
                     <textcolor>main_logo</textcolor>

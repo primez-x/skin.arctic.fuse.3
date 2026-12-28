@@ -56,7 +56,7 @@
                 <left>view_pad</left>
                 <include>OSD_List_Dimensions</include>
                 <control type="group">
-                    <top>-80</top>
+                    <top>-160</top>
                     <include content="Widget_Busy">
                         <param name="label">$LOCALIZE[206]...</param>
                         <param name="visible">Container(6501).IsUpdating</param>

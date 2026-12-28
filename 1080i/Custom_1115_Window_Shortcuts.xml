@@ -30,7 +30,7 @@
                             <param name="altfocus">!Control.HasFocus(20)</param>
                             <param name="misc">!String.IsEmpty(ListItem.Property(enabled))</param>
                             <param name="variation">!String.IsEmpty(ListItem.Property(checkmark))</param>
-                            <right>40</right>
+                            <right>80</right>
                             <onright>340</onright>
 
                             <content>
@@ -125,10 +125,10 @@
                 <include content="Settings_Right_Group">
                     <control type="group">
                         <control type="group" id="340">
-                            <top>20</top>
-                            <left>20</left>
-                            <right>20</right>
-                            <bottom>20</bottom>
+                            <top>40</top>
+                            <left>40</left>
+                            <right>40</right>
+                            <bottom>40</bottom>
                             <control type="grouplist" id="3000">
                                 <top>0</top>
                                 <orientation>vertical</orientation>

@@ -13,9 +13,9 @@
         <control type="button" id="9001">
             <texturefocus />
             <texturenofocus />
-            <width>1</width>
-            <height>1</height>
-            <left>-1000</left>
+            <width>2</width>
+            <height>2</height>
+            <left>-2000</left>
             <onfocus>SetFocus(52)</onfocus>
             <onleft>52</onleft>
             <onright>52</onright>
@@ -30,22 +30,22 @@
             <include>Object_StartUp_Logo</include>
 
             <control type="group">
-                <top>570</top>
-                <height>360</height>
+                <top>1140</top>
+                <height>720</height>
                 <control type="group">
                     <top>0</top>
                     <control type="label">
-                        <top>20</top>
+                        <top>40</top>
                         <align>center</align>
-                        <height>40</height>
+                        <height>80</height>
                         <font>font_main_bold</font>
                         <textcolor>main_fg_100</textcolor>
                         <label>$INFO[Container(52).ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <top>50</top>
+                        <top>100</top>
                         <align>center</align>
-                        <height>40</height>
+                        <height>80</height>
                         <textcolor>main_fg_70</textcolor>
                         <label>$INFO[Container(52).ListItem.Label2]</label>
                         <animation effect="fade" reversible="false" start="0" end="100" time="300" delay="200">Visible</animation>
@@ -53,9 +53,9 @@
                         <visible>!Container(52).IsUpdating</visible>
                     </control>
                     <control type="label">
-                        <top>50</top>
+                        <top>100</top>
                         <align>center</align>
-                        <height>40</height>
+                        <height>80</height>
                         <textcolor>main_fg_70</textcolor>
                         <label>$LOCALIZE[31508]...</label>
                         <animation effect="fade" reversible="false" start="0" end="100" time="300" delay="200">Visible</animation>
@@ -66,42 +66,42 @@
                 <control type="group">
                     <visible>String.IsEmpty(Window(Home).Property(SkinVariables.SkinUser.LoggingIn))</visible>
                     <control type="image">
-                        <left>240</left>
-                        <top>40</top>
-                        <width>80</width>
+                        <left>480</left>
+                        <top>80</top>
+                        <width>160</width>
                         <aspectratio>keep</aspectratio>
-                        <height>120</height>
+                        <height>240</height>
                         <texture colordiffuse="panel_fg_70" flipx="true">arrows/arrow-240.png</texture>
                         <visible>Container(52).HasPrevious</visible>
                     </control>
                     <control type="image">
-                        <right>240</right>
-                        <top>40</top>
-                        <width>80</width>
+                        <right>480</right>
+                        <top>80</top>
+                        <width>160</width>
                         <aspectratio>keep</aspectratio>
-                        <height>120</height>
+                        <height>240</height>
                         <texture colordiffuse="panel_fg_70" flipx="false">arrows/arrow-240.png</texture>
                         <visible>Container(52).HasNext</visible>
                     </control>
                     <control type="fixedlist" id="52">
                         <centerleft>50%</centerleft>
-                        <width>1440</width>
-                        <height>360</height>
+                        <width>2880</width>
+                        <height>720</height>
                         <orientation>horizontal</orientation>
                         <focusposition>1</focusposition>
                         <preloaditems>0</preloaditems>
                         <onback>9001</onback>
                         <scrolltime tween="cubic" easing="out">500</scrolltime>
-                        <itemlayout width="480">
+                        <itemlayout width="960">
                             <control type="group">
-                                <top>40</top>
+                                <top>80</top>
                                 <centerleft>50%</centerleft>
-                                <height>120</height>
-                                <width>120</width>
+                                <height>240</height>
+                                <width>240</width>
                                 <control type="image">
                                     <texture colordiffuse="shadow_hard">shadows/circle_120-shadow-40.png</texture>
                                     <include content="Dimension_Padding">
-                                        <param name="pad">-40</param>
+                                        <param name="pad">-80</param>
                                     </include>
                                 </control>
                                 <control type="image">
@@ -109,7 +109,7 @@
                                 </control>
                                 <control type="image">
                                     <include content="Dimension_Padding">
-                                        <param name="pad">4</param>
+                                        <param name="pad">8</param>
                                     </include>
                                     <aspectratio scalediffuse="false">scale</aspectratio>
                                     <texture diffuse="diffuse/circle/circle_120.png">$VAR[Image_ProfileIcon]</texture>
@@ -117,7 +117,7 @@
                                 </control>
                                 <control type="image">
                                     <include content="Dimension_Padding">
-                                        <param name="pad">12</param>
+                                        <param name="pad">24</param>
                                     </include>
                                     <aspectratio scalediffuse="false">keep</aspectratio>
                                     <texture diffuse="diffuse/circle/circle_120.png" colordiffuse="panel_fg_90">resource://resource.images.arctic.fuse.3/extras/icons/circle-plus.png</texture>
@@ -125,28 +125,28 @@
                                 </control>
                             </control>
                         </itemlayout>
-                        <focusedlayout width="480">
+                        <focusedlayout width="960">
                             <control type="button">
                                 <visible allowhiddenfocus="true">false</visible>
                                 <onfocus>SetProperty(System.ProfileNumber,$INFO[ListItem.CurrentItem],Home)</onfocus>
                             </control>
                             <control type="group">
-                                <animation condition="Container(52).OnNext" effect="slide" start="0,-80" end="0" delay="0" time="500" tween="sine" easing="out" reversible="false">Focus</animation>
+                                <animation condition="Container(52).OnNext" effect="slide" start="0,-160" end="0" delay="0" time="500" tween="sine" easing="out" reversible="false">Focus</animation>
 
-                                <animation condition="Container(52).OnNext" effect="slide" start="0" end="0,-80" delay="0" time="500" tween="sine" easing="out" reversible="false">UnFocus</animation>
+                                <animation condition="Container(52).OnNext" effect="slide" start="0" end="0,-160" delay="0" time="500" tween="sine" easing="out" reversible="false">UnFocus</animation>
 
-                                <animation condition="Container(52).OnPrevious" effect="slide" start="0,-80" end="0" delay="0" time="500" tween="sine" easing="out" reversible="false">Focus</animation>
+                                <animation condition="Container(52).OnPrevious" effect="slide" start="0,-160" end="0" delay="0" time="500" tween="sine" easing="out" reversible="false">Focus</animation>
 
-                                <animation condition="Container(52).OnPrevious" effect="slide" start="0" end="0,-80" delay="0" time="500" tween="sine" easing="out" reversible="false">UnFocus</animation>
+                                <animation condition="Container(52).OnPrevious" effect="slide" start="0" end="0,-160" delay="0" time="500" tween="sine" easing="out" reversible="false">UnFocus</animation>
 
-                                <top>120</top>
+                                <top>240</top>
                                 <centerleft>50%</centerleft>
-                                <height>120</height>
-                                <width>120</width>
+                                <height>240</height>
+                                <width>240</width>
                                 <control type="image">
                                     <texture colordiffuse="shadow_hard">shadows/circle_120-shadow-40.png</texture>
                                     <include content="Dimension_Padding">
-                                        <param name="pad">-40</param>
+                                        <param name="pad">-80</param>
                                     </include>
                                 </control>
                                 <control type="image">
@@ -154,7 +154,7 @@
                                 </control>
                                 <control type="image">
                                     <include content="Dimension_Padding">
-                                        <param name="pad">-2</param>
+                                        <param name="pad">-4</param>
                                     </include>
                                     <animation effect="fade" start="100" end="0" delay="0" time="300" reversible="false">UnFocus</animation>
                                     <animation effect="fade" start="0" end="100" delay="200" time="300" reversible="false">Focus</animation>
@@ -162,7 +162,7 @@
                                 </control>
                                 <control type="image">
                                     <include content="Dimension_Padding">
-                                        <param name="pad">4</param>
+                                        <param name="pad">8</param>
                                     </include>
                                     <aspectratio scalediffuse="false">scale</aspectratio>
                                     <texture diffuse="diffuse/circle/circle_120.png">$VAR[Image_ProfileIcon]</texture>
@@ -170,7 +170,7 @@
                                 </control>
                                 <control type="image">
                                     <include content="Dimension_Padding">
-                                        <param name="pad">12</param>
+                                        <param name="pad">24</param>
                                     </include>
                                     <aspectratio scalediffuse="false">keep</aspectratio>
                                     <texture diffuse="diffuse/circle/circle_120.png" colordiffuse="panel_fg_90">resource://resource.images.arctic.fuse.3/extras/icons/circle-plus.png</texture>
@@ -180,7 +180,7 @@
                                 </control>
                                 <control type="image">
                                     <include content="Dimension_Padding">
-                                        <param name="pad">12</param>
+                                        <param name="pad">24</param>
                                     </include>
                                     <animation effect="fade" start="100" end="0" delay="0" time="300" reversible="false">UnFocus</animation>
                                     <animation effect="fade" start="0" end="100" delay="200" time="300" reversible="false">Focus</animation>
@@ -218,20 +218,20 @@
             <control type="group">
                 <visible>Container(52).IsUpdating | !String.IsEmpty(Window(Home).Property(SkinVariables.SkinUser.LoggingIn))</visible>
                 <control type="group">
-                    <centertop>750</centertop>
+                    <centertop>1500</centertop>
                     <centerleft>50%</centerleft>
-                    <height>120</height>
-                    <width>120</width>
+                    <height>240</height>
+                    <width>240</width>
                     <control type="image">
                         <include content="Dimension_Padding">
-                            <param name="pad">-40</param>
+                            <param name="pad">-80</param>
                         </include>
-                        <bordersize>40</bordersize>
+                        <bordersize>80</bordersize>
                         <bordertexture colordiffuse="shadow_hard">shadows/circle_120-shadow-40.png</bordertexture>
                         <texture colordiffuse="main_fg_100">diffuse/circle/circle_120.png</texture>
                     </control>
                     <control type="image">
-                        <bordersize>4</bordersize>
+                        <bordersize>8</bordersize>
                         <aspectratio scalediffuse="false">scale</aspectratio>
                         <texture diffuse="diffuse/circle/circle_120.png">$VAR[Image_ProfileThumb]</texture>
                     </control>

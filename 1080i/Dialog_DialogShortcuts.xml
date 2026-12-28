@@ -41,7 +41,7 @@
             <control type="group" id="8000">
                 <include>Size_Dialog_Pad</include>
                 <control type="group">
-                    <right>480</right>
+                    <right>960</right>
                     <control type="group">
                         <include>Size_Group_Head</include>
                         <include content="Part_HeadText">
@@ -60,19 +60,19 @@
                     </control>
 
                     <control type="group">
-                        <top>80</top>
+                        <top>160</top>
                         <include content="Part_Scrollbar">
                             <param name="id">61</param>
                             <onleft>22001</onleft>
                             <onright>7000</onright>
-                            <bottom>100</bottom>
+                            <bottom>200</bottom>
                         </include>
                     </control>
                 </control>
 
                 <!-- Right -->
                 <control type="group">
-                    <width>480</width>
+                    <width>960</width>
                     <right>0</right>
                     <include>Part_Panel</include>
                     <control type="group">
@@ -111,8 +111,8 @@
         <definition>
             <control type="group">
                 <nested />
-                <width>72</width>
-                <height>72</height>
+                <width>144</width>
+                <height>144</height>
                 <control type="image">
                     <texture colordiffuse="$VAR[ColorSelected_30]">$PARAM[icon]</texture>
                     <visible>!Control.HasFocus($PARAM[id])</visible>
@@ -127,23 +127,23 @@
 
     <include name="DialogShortcuts_ShortcutList_FakeButtons">
         <control type="group">
-            <right>20</right>
-            <height>72</height>
+            <right>40</right>
+            <height>144</height>
             <centertop>50%</centertop>
             <include content="DialogShortcuts_ShortcutList_FakeButton">
                 <param name="id">22901</param>
                 <param name="icon">resource://resource.images.arctic.fuse.3/extras/icons/circle-arrow-up.png</param>
-                <right>156</right>
+                <right>312</right>
             </include>
             <include content="DialogShortcuts_ShortcutList_FakeButton">
                 <param name="id">22902</param>
                 <param name="icon">resource://resource.images.arctic.fuse.3/extras/icons/circle-arrow-down.png</param>
-                <right>104</right>
+                <right>208</right>
             </include>
             <include content="DialogShortcuts_ShortcutList_FakeButton">
                 <param name="id">22903</param>
                 <param name="icon">resource://resource.images.arctic.fuse.3/extras/icons/circle-plus.png</param>
-                <right>52</right>
+                <right>104</right>
             </include>
             <include content="DialogShortcuts_ShortcutList_FakeButton">
                 <param name="id">22904</param>
@@ -158,7 +158,7 @@
             <include>Size_Grouplist_Pad</include>
 
             <control type="grouplist" id="22800">
-                <height>80</height>
+                <height>160</height>
                 <orientation>horizontal</orientation>
                 <align>center</align>
 
@@ -199,31 +199,31 @@
             </control>
 
             <control type="group">
-                <top>80</top>
+                <top>160</top>
 
                 <control type="list" id="22001">
                     <orientation>vertical</orientation>
                     <preloaditems>2</preloaditems>
                     <pagecontrol>61</pagecontrol>
                     <scrolltime tween="quadratic">400</scrolltime>
-                    <itemlayout height="140">
+                    <itemlayout height="280">
                         <control type="group">
                             <include content="Layout_Shortcuts">
                                 <param name="selected">false</param>
-                                <param name="item_h">140</param>
-                                <param name="misc">230</param>
+                                <param name="item_h">280</param>
+                                <param name="misc">460</param>
                                 <param name="id">22001</param>
                                 <param name="textcolor">dialog_fg_70</param>
                             </include>
                         </control>
                     </itemlayout>
-                    <focusedlayout height="140">
+                    <focusedlayout height="280">
                         <control type="group">
                             <visible>ControlGroup(22800).HasFocus()</visible>
                             <include content="Layout_Shortcuts">
                                 <param name="selected">false</param>
-                                <param name="item_h">140</param>
-                                <param name="misc">230</param>
+                                <param name="item_h">280</param>
+                                <param name="misc">460</param>
                                 <param name="id">22001</param>
                                 <param name="textcolor">dialog_fg_70</param>
                             </include>
@@ -232,8 +232,8 @@
                             <visible>!ControlGroup(22800).HasFocus()</visible>
                             <include content="Layout_Shortcuts">
                                 <param name="selected">true</param>
-                                <param name="item_h">140</param>
-                                <param name="misc">230</param>
+                                <param name="item_h">280</param>
+                                <param name="misc">460</param>
                                 <param name="id">22001</param>
                                 <param name="textcolor">dialog_fg_70</param>
                             </include>
@@ -250,16 +250,16 @@
                 <control type="group">
                     <include>Animation_ConditionalFade</include>
                     <visible allowhiddenfocus="true">!ControlGroup(22800).HasFocus()</visible>
-                    <animation effect="slide" start="0" end="0,140" condition="Container(22001).Position(1)">Conditional</animation>
-                    <animation effect="slide" start="0" end="0,280" condition="Container(22001).Position(2)">Conditional</animation>
-                    <animation effect="slide" start="0" end="0,420" condition="Container(22001).Position(3)">Conditional</animation>
-                    <animation effect="slide" start="0" end="0,560" condition="Container(22001).Position(4)">Conditional</animation>
-                    <animation effect="slide" start="0" end="0,700" condition="Container(22001).Position(5)">Conditional</animation>
-                    <animation effect="slide" start="0" end="0,840" condition="Container(22001).Position(6)">Conditional</animation>
-                    <animation effect="slide" start="0" end="0,980" condition="Container(22001).Position(7)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,280" condition="Container(22001).Position(1)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,560" condition="Container(22001).Position(2)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,840" condition="Container(22001).Position(3)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,1120" condition="Container(22001).Position(4)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,1400" condition="Container(22001).Position(5)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,1680" condition="Container(22001).Position(6)">Conditional</animation>
+                    <animation effect="slide" start="0" end="0,1960" condition="Container(22001).Position(7)">Conditional</animation>
                     <control type="grouplist" id="22900">
                         <orientation>horizontal</orientation>
-                        <itemgap>-20</itemgap>
+                        <itemgap>-40</itemgap>
                         <onup condition="String.IsEmpty(Container(22001).ListItemNoWrap(-1).Property(url))">SetFocus(22800)</onup>
                         <onup condition="!String.IsEmpty(Container(22001).ListItemNoWrap(-1).Property(url))">Control.Move(22001,-1)</onup>
                         <ondown>Control.Move(22001,1)</ondown>
@@ -268,19 +268,19 @@
                         <onright>61</onright>
                         <onback>29999</onback>
 
-                        <height>72</height>
-                        <centertop>70</centertop>
+                        <height>144</height>
+                        <centertop>140</centertop>
 
                         <align>right</align>
-                        <right>20</right>
+                        <right>40</right>
 
                         <control type="button" id="22901">
                             <texturenofocus colordiffuse="$VAR[$VAR[ColorSelected_30]]">resource://resource.images.arctic.fuse.3/extras/icons/circle-arrow-up.png</texturenofocus>
                             <texturefocus colordiffuse="$VAR[ColorSelected]">resource://resource.images.arctic.fuse.3/extras/icons/circle-arrow-up.png</texturefocus>
                             <onclick>RunPlugin($INFO[Container(22001).ListItem.Property(url),,&amp;func=do_move&amp;&amp;move::-1&amp;&amp;window_prop::url]$INFO[Container(22001).ListItem(-1).Property(item),&amp;&amp;offset::,])</onclick>
                             <onback>29999</onback>
-                            <width>72</width>
-                            <height>72</height>
+                            <width>144</width>
+                            <height>144</height>
                         </control>
 
                         <control type="button" id="22902">
@@ -288,8 +288,8 @@
                             <texturefocus colordiffuse="$VAR[ColorSelected]">resource://resource.images.arctic.fuse.3/extras/icons/circle-arrow-down.png</texturefocus>
                             <onclick>RunPlugin($INFO[Container(22001).ListItem.Property(url),,&amp;func=do_move&amp;&amp;move::1&amp;&amp;window_prop::url]$INFO[Container(22001).ListItem(1).Property(item),&amp;&amp;offset::,])</onclick>
                             <onback>29999</onback>
-                            <width>72</width>
-                            <height>72</height>
+                            <width>144</width>
+                            <height>144</height>
                         </control>
 
                         <control type="button" id="22903">
@@ -304,8 +304,8 @@
                             <onclick>RunPlugin($INFO[Container(22001).ListItem.Property(url),,&amp;func=do_new]$VAR[Path_Shortcut_UseRawPath])</onclick>
 
                             <onback>29999</onback>
-                            <width>72</width>
-                            <height>72</height>
+                            <width>144</width>
+                            <height>144</height>
                         </control>
 
                         <control type="button" id="22904">
@@ -319,8 +319,8 @@
                             <onclick>RunPlugin($INFO[Container(22001).ListItem.Property(url),,&amp;func=do_delete])</onclick>
 
                             <onback>29999</onback>
-                            <width>72</width>
-                            <height>72</height>
+                            <width>144</width>
+                            <height>144</height>
                         </control>
                     </control>
 

@@ -43,12 +43,12 @@
         <control type="group">
             <include content="Animation_Slide_In">
                 <param name="type">WindowOpen</param>
-                <param name="posy">160</param>
+                <param name="posy">320</param>
                 <param name="delay">200</param>
             </include>
             <include content="Animation_Slide_Out">
                 <param name="type">WindowClose</param>
-                <param name="posy">160</param>
+                <param name="posy">320</param>
             </include>
             <include>DialogInfo_Widget_Group</include>
             <control type="grouplist" id="5000">

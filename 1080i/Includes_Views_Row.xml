@@ -123,8 +123,8 @@
 
             <include content="Object_HitRect">
                 <param name="x">view_pad</param>
-                <param name="y">586</param>
-                <param name="w">1640</param>
+                <param name="y">1172</param>
+                <param name="w">3280</param>
                 <param name="h">view_poster_item_h</param>
             </include>
         </include>

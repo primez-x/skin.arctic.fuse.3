@@ -52,34 +52,34 @@
                         </include>
                         <include>Part_CloseButton</include>
                         <control type="image">
-                            <height>1</height>
+                            <height>2</height>
                             <texture colordiffuse="$VAR[Color_DialogBorder]">common/white.png</texture>
                             <centerbottom>0</centerbottom>
-                            <left>40</left>
-                            <right>40</right>
+                            <left>80</left>
+                            <right>80</right>
                         </control>
                     </control>
                     <control type="group">
                         <include>Size_Group_Body</include>
                         <control type="gamecontroller" id="31">
                             <centerleft>50%</centerleft>
-                            <width>480</width>
-                            <height>480</height>
+                            <width>960</width>
+                            <height>960</height>
                         </control>
                         <control type="group">
-                            <top>480</top>
+                            <top>960</top>
                             <control type="image">
-                                <height>1</height>
+                                <height>2</height>
                                 <texture colordiffuse="$VAR[Color_DialogBorder]">common/white.png</texture>
                                 <centertop>0</centertop>
-                                <left>40</left>
-                                <right>40</right>
+                                <left>80</left>
+                                <right>80</right>
                             </control>
                             <control type="textbox" id="32">
-                                <top>40</top>
-                                <bottom>40</bottom>
-                                <left>40</left>
-                                <right>40</right>
+                                <top>80</top>
+                                <bottom>80</bottom>
+                                <left>80</left>
+                                <right>80</right>
                                 <align>center</align>
                                 <font>font_mini_plot</font>
                                 <textcolor>dialog_fg_70</textcolor>
@@ -185,7 +185,7 @@
             <param name="id">7</param>
             <param name="control">button</param>
             <param name="dialog">true</param>
-            <width>520</width>
+            <width>1040</width>
             <align>center</align>
         </include>
 

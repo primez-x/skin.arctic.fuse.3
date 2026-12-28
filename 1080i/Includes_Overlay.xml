@@ -4,8 +4,8 @@
         <param name="colordiffuse">44ff0000</param>
         <definition>
             <control type="image">
-                <top>-1</top>
-                <height>1</height>
+                <top>-2</top>
+                <height>2</height>
                 <texture colordiffuse="$PARAM[colordiffuse]">common/white.png</texture>
             </control>
         </definition>
@@ -21,8 +21,8 @@
 
     <include name="Horz_Red_Line">
         <control type="image">
-            <left>-1</left>
-            <width>1</width>
+            <left>-2</left>
+            <width>2</width>
             <texture colordiffuse="44ff0000">common/white.png</texture>
         </control>
     </include>
@@ -52,7 +52,7 @@
                 <texturenofocus colordiffuse="panel_bg_70">common/white.png</texturenofocus>
                 <textoffsetx>0</textoffsetx>
                 <aligny>center</aligny>
-                <height>40</height>
+                <height>80</height>
                 <font>font_tiny</font>
                 <align>left</align>
                 <textcolor>magenta</textcolor>
@@ -66,7 +66,7 @@
 
             <!-- Vertical 40 px lines -->
             <control type="grouplist">
-                <itemgap>40</itemgap>
+                <itemgap>80</itemgap>
                 <orientation>vertical</orientation>
                 <include>Vert_Line_5</include>
                 <include>Vert_Line_5</include>
@@ -79,7 +79,7 @@
 
             <!-- Horizontal 40 px lines -->
             <control type="grouplist">
-                <itemgap>40</itemgap>
+                <itemgap>80</itemgap>
                 <orientation>horizontal</orientation>
                 <include>Horz_Red_Line_5</include>
                 <include>Horz_Red_Line_5</include>
@@ -97,125 +97,125 @@
 
             <!-- Screen Padding Lines -->
             <control type="image">
-                <top>80</top>
-                <height>1</height>
+                <top>160</top>
+                <height>2</height>
                 <texture colordiffuse="red">common/white.png</texture>
             </control>
             <control type="image">
-                <bottom>80</bottom>
-                <height>1</height>
+                <bottom>160</bottom>
+                <height>2</height>
                 <texture colordiffuse="red">common/white.png</texture>
             </control>
             <control type="image">
-                <left>80</left>
-                <width>1</width>
+                <left>160</left>
+                <width>2</width>
                 <texture colordiffuse="red">common/white.png</texture>
             </control>
             <control type="image">
-                <right>80</right>
-                <width>1</width>
+                <right>160</right>
+                <width>2</width>
                 <texture colordiffuse="red">common/white.png</texture>
             </control>
 
             <!-- Outer Border Lines -->
             <control type="image">
-                <top>120</top>
-                <height>1</height>
+                <top>240</top>
+                <height>2</height>
                 <texture colordiffuse="red">common/white.png</texture>
             </control>
             <control type="image">
-                <bottom>120</bottom>
-                <height>1</height>
+                <bottom>240</bottom>
+                <height>2</height>
                 <texture colordiffuse="red">common/white.png</texture>
             </control>
             <control type="image">
-                <left>120</left>
-                <width>1</width>
+                <left>240</left>
+                <width>2</width>
                 <texture colordiffuse="red">common/white.png</texture>
             </control>
 
             <!-- Inner Border Lines -->
             <control type="image">
                 <top>view_top</top>
-                <height>1</height>
+                <height>2</height>
                 <texture colordiffuse="red">common/white.png</texture>
             </control>
             <control type="image">
                 <bottom>view_top</bottom>
-                <height>1</height>
+                <height>2</height>
                 <texture colordiffuse="red">common/white.png</texture>
             </control>
             <control type="image">
                 <left>view_pad</left>
-                <width>1</width>
+                <width>2</width>
                 <texture colordiffuse="red">common/white.png</texture>
             </control>
 
             <control type="group">
-                <top>240</top>
+                <top>480</top>
                 <height>view_poster_item_h</height>
                 <control type="image">
-                    <top>-40</top>
-                    <height>1</height>
+                    <top>-80</top>
+                    <height>2</height>
                     <texture colordiffuse="cyan">common/white.png</texture>
                 </control>
                 <control type="image">
                     <top>0</top>
-                    <height>1</height>
+                    <height>2</height>
                     <texture colordiffuse="cyan">common/white.png</texture>
                 </control>
                 <control type="image">
                     <bottom>0</bottom>
-                    <height>1</height>
+                    <height>2</height>
                     <texture colordiffuse="cyan">common/white.png</texture>
                 </control>
             </control>
 
             <control type="group">
-                <bottom>180</bottom>
+                <bottom>360</bottom>
                 <height>view_poster_item_h</height>
                 <control type="image">
                     <top>0</top>
-                    <height>1</height>
+                    <height>2</height>
                     <texture colordiffuse="cyan">common/white.png</texture>
                 </control>
                 <control type="image">
                     <bottom>0</bottom>
-                    <height>1</height>
+                    <height>2</height>
                     <texture colordiffuse="cyan">common/white.png</texture>
                 </control>
             </control>
 
             <control type="image">
-                <bottom>90</bottom>
-                <height>1</height>
+                <bottom>180</bottom>
+                <height>2</height>
                 <texture colordiffuse="cyan">common/white.png</texture>
             </control>
             <control type="image">
-                <bottom>50</bottom>
-                <height>1</height>
+                <bottom>100</bottom>
+                <height>2</height>
                 <texture colordiffuse="cyan">common/white.png</texture>
             </control>
 
             <!-- Center Lines -->
             <control type="image">
                 <centertop>50%</centertop>
-                <height>1</height>
+                <height>2</height>
                 <texture colordiffuse="blue">common/white.png</texture>
             </control>
             <control type="image">
                 <centerleft>50%</centerleft>
-                <width>1</width>
+                <width>2</width>
                 <texture colordiffuse="blue">common/white.png</texture>
             </control>
             <control type="image">
                 <centerleft>25%</centerleft>
-                <width>1</width>
+                <width>2</width>
                 <texture colordiffuse="550000ff">common/white.png</texture>
             </control>
             <control type="image">
                 <centerleft>75%</centerleft>
-                <width>1</width>
+                <width>2</width>
                 <texture colordiffuse="550000ff">common/white.png</texture>
             </control>
 
@@ -254,7 +254,7 @@
                 <align>bottom</align>
                 <orientation>vertical</orientation>
                 <control type="grouplist">
-                    <height>40</height>
+                    <height>80</height>
                     <align>right</align>
                     <orientation>horizontal</orientation>
                     <include content="Overlay_InfoLabel">
@@ -263,7 +263,7 @@
                     </include>
                 </control>
                 <control type="grouplist">
-                    <height>40</height>
+                    <height>80</height>
                     <align>right</align>
                     <orientation>horizontal</orientation>
                     <include content="Overlay_InfoLabel">
@@ -272,7 +272,7 @@
                     </include>
                 </control>
                 <control type="grouplist">
-                    <height>40</height>
+                    <height>80</height>
                     <align>right</align>
                     <orientation>horizontal</orientation>
                     <include content="Overlay_InfoLabel">
@@ -334,7 +334,7 @@
             </control>
             <control type="image">
                 <texture>common/white.png</texture>
-                <height>40</height>
+                <height>80</height>
             </control>
         </control>
         <control type="grouplist">
@@ -347,7 +347,7 @@
             </control>
             <control type="image">
                 <texture>common/white.png</texture>
-                <height>40</height>
+                <height>80</height>
             </control>
         </control>
     </include>
@@ -362,8 +362,8 @@
                 <bottom>view_pad</bottom>
 
                 <control type="grouplist">
-                    <itemgap>40</itemgap>
-                    <top>1</top>
+                    <itemgap>80</itemgap>
+                    <top>2</top>
                     <include content="Vert_Line"><param name="colordiffuse">red</param></include>
                     <include content="Vert_Line"><param name="colordiffuse">red</param></include>
                     <include content="Vert_Line"><param name="colordiffuse">red</param></include>
@@ -399,7 +399,7 @@
                         </include>
                     </control>
                     <control type="group">
-                        <top>160</top>
+                        <top>320</top>
                         <include content="Overlay_Fonts_Textbox_Tester">
                             <param name="font">$PARAM[font]</param>
                             <param name="label">Double[CR]Double</param>
@@ -412,26 +412,26 @@
 
                 <control type="group">
                     <bottom>0</bottom>
-                    <height>240</height>
+                    <height>480</height>
                     <control type="grouplist">
                         <width>33%</width>
                         <control type="textbox">
-                            <height max="160">auto</height>
+                            <height max="320">auto</height>
                             <font>$PARAM[font]</font>
                             <label>160px testing[CR]160px testing[CR]160px testing</label>
                         </control>
                         <control type="image">
                             <texture>common/white.png</texture>
-                            <height>40</height>
+                            <height>80</height>
                         </control>
                     </control>
                     <control type="grouplist">
                         <left>33%</left>
                         <width>33%</width>
                         <control type="group">
-                            <height>160</height>
+                            <height>320</height>
                             <control type="label">
-                                <height>120</height>
+                                <height>240</height>
                                 <centertop>50%</centertop>
                                 <wrapmultiline>true</wrapmultiline>
                                 <font>$PARAM[font]</font>
@@ -440,20 +440,20 @@
                         </control>
                         <control type="image">
                             <texture>common/white.png</texture>
-                            <height>40</height>
+                            <height>80</height>
                         </control>
                     </control>
                     <control type="grouplist">
                         <left>66%</left>
                         <width>34%</width>
                         <control type="textbox">
-                            <height max="160">auto</height>
+                            <height max="320">auto</height>
                             <font>$PARAM[font]</font>
                             <label>160px testing[CR]160px testing</label>
                         </control>
                         <control type="image">
                             <texture>common/white.png</texture>
-                            <height>40</height>
+                            <height>80</height>
                         </control>
                     </control>
                 </control>

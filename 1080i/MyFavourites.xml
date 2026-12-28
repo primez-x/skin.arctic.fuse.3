@@ -22,15 +22,15 @@
             </control>
 
             <include content="View_Line">
-                <param name="top">280</param>
+                <param name="top">560</param>
             </include>
 
             <include content="View_MediaList_Include">
                 <param name="id">50</param>
                 <param name="viewtype_label">$LOCALIZE[31120]</param>
                 <param name="visible">true</param>
-                <param name="right">665</param>
-                <param name="top">160</param>
+                <param name="right">1330</param>
+                <param name="top">320</param>
                 <param name="focusposition">1</param>
                 <param name="movement">5</param>
                 <param name="scrollbar_id">65</param>
@@ -39,13 +39,13 @@
                 <!-- <param name="include_detailed_labels">false</param> -->
 
                 <control type="group">
-                    <height>585</height>
-                    <width>585</width>
+                    <height>1170</height>
+                    <width>1170</width>
                     <bottom>0</bottom>
                     <right>0</right>
                     <control type="image">
                         <include>Texture_Shadow_40</include>
-                        <texture colordiffuse="main_fg_12" border="20">common/box.png</texture>
+                        <texture colordiffuse="main_fg_12" border="40">common/box.png</texture>
                     </control>
                     <control type="image">
                         <texture diffuse="diffuse/square_w600_h600.png" background="true">$VAR[Image_Poster]</texture>
@@ -62,7 +62,7 @@
             </include>
             <include content="View_Furniture_Scrollbar_V">
                 <param name="id">65</param>
-                <param name="height">585</param>
+                <param name="height">1170</param>
                 <param name="visible">true</param>
             </include>
         </control>

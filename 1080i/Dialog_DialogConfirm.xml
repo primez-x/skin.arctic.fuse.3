@@ -57,13 +57,13 @@
                             <height>pill_h</height>
                             <control type="image">
                                 <visible>Control.IsVisible(20)</visible>
-                                <texture colordiffuse="$VAR[Color_DialogBorder]" border="26">common/pill.png</texture>
+                                <texture colordiffuse="$VAR[Color_DialogBorder]" border="52">common/pill.png</texture>
                             </control>
                             <control type="progress" id="20">
                                 <description>Progressbar</description>
                                 <info>System.Progressbar</info>
-                                <texturebg colordiffuse="00ffffff" border="26,0,26,0">common/pill.png</texturebg>
-                                <midtexture colordiffuse="$VAR[ColorHighlight]" border="26">common/pill.png</midtexture>
+                                <texturebg colordiffuse="00ffffff" border="52,0,52,0">common/pill.png</texturebg>
+                                <midtexture colordiffuse="$VAR[ColorHighlight]" border="52">common/pill.png</midtexture>
                             </control>
                         </control>
                     </control>

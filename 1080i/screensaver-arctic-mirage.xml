@@ -9,10 +9,10 @@
 
         <control type="image" id="1298">
             <fadetime>800</fadetime>
-            <width>1</width>
-            <height>1</height>
-            <top>-1000</top>
-            <left>-1000</left>
+            <width>2</width>
+            <height>2</height>
+            <top>-2000</top>
+            <left>-2000</left>
             <texture />
         </control>
 
@@ -26,11 +26,11 @@
 
         <control type="image">
             <fadetime>800</fadetime>
-            <width>1920</width>
-            <height>1080</height>
+            <width>3840</width>
+            <height>2160</height>
             <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
             <animation effect="zoom" start="110" end="130" center="auto" time="10000" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
-            <animation effect="slide" start="-30,-30" end="30,30" time="6000" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
+            <animation effect="slide" start="-60,-60" end="60,60" time="6000" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
         </control>
 
         <control type="image">
@@ -48,23 +48,23 @@
 
         <control type="group">
             <left>view_pad</left>
-            <width>680</width>
+            <width>1360</width>
             <visible>!Integer.IsOdd(ListItem.CurrentItem)</visible>
             <animation effect="fade" start="0" end="100" time="400">Visible</animation>
             <control type="group">
                 <bottom>view_pad</bottom>
-                <height>480</height>
+                <height>960</height>
                 <control type="group">
-                    <height>280</height>
+                    <height>560</height>
                     <control type="grouplist">
                         <orientation>vertical</orientation>
                         <align>bottom</align>
-                        <height>280</height>
+                        <height>560</height>
                         <control type="textbox">
                             <font>font_title_midi</font>
                             <textcolor>main_fg_100</textcolor>
                             <label>$INFO[Container(1297).ListItem.Title]</label>
-                            <height max="270">auto</height>
+                            <height max="540">auto</height>
                             <aligny>center</aligny>
                             <align>center</align>
                             <visible>String.IsEmpty(Container(1297).ListItem.Art(clearlogo))</visible>
@@ -79,11 +79,11 @@
                 <include content="Info_StarRating">
                     <param name="textcolor">yellow_star</param>
                     <param name="rating">Container(1297).ListItem.Rating</param>
-                    <param name="size">64</param>
-                    <height>80</height>
+                    <param name="size">128</param>
+                    <height>160</height>
                     <align>center</align>
-                    <centertop>320</centertop>
-                    <itemgap>-16</itemgap>
+                    <centertop>640</centertop>
+                    <itemgap>-32</itemgap>
                     <visible>!String.IsEmpty(Container(1297).ListItem.Plot)</visible>
                 </include>
             </control>
@@ -92,30 +92,30 @@
                 <textcolor>main_fg_70</textcolor>
                 <label>$INFO[Container(1297).ListItem.Plot]</label>
                 <bottom>view_pad</bottom>
-                <height>120</height>
+                <height>240</height>
                 <align>center</align>
             </control>
         </control>
 
         <control type="group">
             <right>view_pad</right>
-            <width>680</width>
+            <width>1360</width>
             <visible>Integer.IsOdd(ListItem.CurrentItem)</visible>
             <animation effect="fade" start="0" end="100" time="400">Visible</animation>
             <control type="group">
                 <bottom>view_pad</bottom>
-                <height>480</height>
+                <height>960</height>
                 <control type="group">
-                    <height>280</height>
+                    <height>560</height>
                     <control type="grouplist">
                         <orientation>vertical</orientation>
                         <align>bottom</align>
-                        <height>280</height>
+                        <height>560</height>
                         <control type="textbox">
                             <font>font_title_midi</font>
                             <textcolor>main_fg_100</textcolor>
                             <label>$INFO[Container(1297).ListItem.Title]</label>
-                            <height max="270">auto</height>
+                            <height max="540">auto</height>
                             <aligny>center</aligny>
                             <align>center</align>
                             <visible>String.IsEmpty(Container(1297).ListItem.Art(clearlogo))</visible>
@@ -130,11 +130,11 @@
                 <include content="Info_StarRating">
                     <param name="textcolor">yellow_star</param>
                     <param name="rating">Container(1297).ListItem.Rating</param>
-                    <param name="size">64</param>
-                    <height>80</height>
+                    <param name="size">128</param>
+                    <height>160</height>
                     <align>center</align>
-                    <centertop>320</centertop>
-                    <itemgap>-16</itemgap>
+                    <centertop>640</centertop>
+                    <itemgap>-32</itemgap>
                     <visible>!String.IsEmpty(Container(1297).ListItem.Plot)</visible>
                 </include>
             </control>
@@ -143,7 +143,7 @@
                 <textcolor>main_fg_70</textcolor>
                 <label>$INFO[Container(1297).ListItem.Plot]</label>
                 <bottom>view_pad</bottom>
-                <height>120</height>
+                <height>240</height>
                 <align>center</align>
             </control>
         </control>

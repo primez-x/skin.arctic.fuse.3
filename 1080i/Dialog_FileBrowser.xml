@@ -53,7 +53,7 @@
                         <include content="List_Dialog">
                             <param name="id">450</param>
                             <param name="detailed">True</param>
-                            <param name="item_height">80</param>
+                            <param name="item_height">160</param>
                             <param name="textcolor">dialog_fg</param>
                             <pagecontrol>61</pagecontrol>
                             <onright>61</onright>
@@ -62,10 +62,10 @@
 
                         <include content="List_IconBrowser">
                             <param name="id">451</param>
-                            <param name="item_h">280</param>
-                            <param name="itemlayout_h">320</param>
-                            <param name="item_w">240</param>
-                            <param name="itemlayout_w">280</param>
+                            <param name="item_h">560</param>
+                            <param name="itemlayout_h">640</param>
+                            <param name="item_w">480</param>
+                            <param name="itemlayout_w">560</param>
                             <param name="detailed">true</param>
                             <param name="textcolor">dialog_fg</param>
                             <onright>62</onright>
@@ -80,7 +80,7 @@
                             <visible>Control.IsVisible(450)</visible>
                             <onleft>450</onleft>
                             <onright>9000</onright>
-                            <bottom>100</bottom>
+                            <bottom>200</bottom>
                         </include>
                         <include content="Part_Scrollbar">
                             <param name="id">62</param>

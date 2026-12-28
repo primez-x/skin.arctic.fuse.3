@@ -87,7 +87,7 @@ def _condition(text, params, labels_off, skin_font=None):
 def _footer_top(constants):
     bar = _include("Includes_Dimensions.xml", "Dimension_Bottombar")
     furniture = _include("Includes_Dimensions.xml", "Dimension_Furniture")
-    return 1080 - _number(bar.findtext("bottom"), constants) - _number(furniture.findtext("height"), constants)
+    return 2160 - _number(bar.findtext("bottom"), constants) - _number(furniture.findtext("height"), constants)
 
 
 def _labels_block(layout, params, labels_off):
@@ -96,7 +96,7 @@ def _labels_block(layout, params, labels_off):
     definition = _includes()[layout].find("definition")
     parents = {child: parent for parent in definition.iter() for child in parent}
     for call in definition.iter("include"):
-        if call.get("content") != "Layout_Labels" or call.findtext("param[@name='top']") != "10":
+        if call.get("content") != "Layout_Labels" or call.findtext("param[@name='top']") != "20":
             continue
         conditions = [call.get("condition")]
         parent = parents.get(call)
@@ -104,7 +104,7 @@ def _labels_block(layout, params, labels_off):
             conditions.append(parent.get("condition"))
         if all(_condition(c, params, labels_off) for c in conditions if c):
             block = next(g for g in _includes()["Layout_Labels"].iter("control") if g.findtext("top") == "$PARAM[top]")
-            return 10, float(block.findtext("height"))
+            return 20, float(block.findtext("height"))
         return None
     return None
 
@@ -200,7 +200,7 @@ def _busy_placeholders(call, labels_off, constants):
                 bars = not labels_off and blank["first_row"] == "true"
                 any_bars |= bars
                 bottoms.append(top + _number(grouplist.findtext("top"), constants) + _number(tile.findtext("top"), constants)
-                               + _number(blank["item_h"], constants) + (80 if bars else 0))
+                               + _number(blank["item_h"], constants) + (160 if bars else 0))
             yield max(bottoms), any_bars
 
 
@@ -538,7 +538,7 @@ class ViewLabelTests(unittest.TestCase):
         for view in list(range(500, 510)) + list(range(520, 529)) + [549]:
             self.assertNotIn(f"$EXP[Exp_View_{view}]", walls)
         info = _include("Includes_Dimensions.xml", "Dimension_Info")
-        self.assertLessEqual(1080 - _number(info.findtext("bottom"), constants), _footer_top(constants))
+        self.assertLessEqual(2160 - _number(info.findtext("bottom"), constants), _footer_top(constants))
 
     def test_tall_wall_tiles_give_one_rhythm_step_to_their_labels(self):
         # Taller cells (3.8.0: 390) pushed the second wall row's labels below the screen;
@@ -589,10 +589,10 @@ class FullHeightListTests(unittest.TestCase):
         full = _include("Includes_Views_List.xml", "View_550_Media_List_Full_Height").find("include")
         self.assertEqual("View_Media_List", full.get("content"))
         # 9 rows (760px) between the title hairline (110) and the footer text (949) leave 39px above and below.
-        self.assertEqual("-30", full.findtext("param[@name='top']"))
-        self.assertEqual("-20", full.findtext("param[@name='bottom']"))
+        self.assertEqual("-60", full.findtext("param[@name='top']"))
+        self.assertEqual("-40", full.findtext("param[@name='bottom']"))
         # The 612px artwork sits centred on the rows (150-910): 900 - 530 - 306 = 64 above the area bottom.
-        self.assertEqual("64", full.findtext("param[@name='art_bottom']"))
+        self.assertEqual("128", full.findtext("param[@name='art_bottom']"))
         self.assertIsNone(_include("Includes_Views_List.xml", "View_507_Media_List").find("include/param[@name='art_bottom']"))
         for art in ("View_Media_Square", "View_Media_Poster"):
             self.assertEqual("0", _include("Includes_Views_List.xml", art).findtext("param[@name='art_bottom']"), art)
@@ -601,7 +601,7 @@ class FullHeightListTests(unittest.TestCase):
         standard = _include("Includes_Views_List.xml", "View_507_Media_List").find("include")
         self.assertIsNone(standard.find("param[@name='top']"))
         defaults = _include("Includes_Views_List.xml", "View_Media_List")
-        self.assertEqual(["130", "0", "0"], [defaults.findtext(f"param[@name='{n}']") for n in ("top", "left", "bottom")])
+        self.assertEqual(["260", "0", "0"], [defaults.findtext(f"param[@name='{n}']") for n in ("top", "left", "bottom")])
 
     def test_full_height_list_moves_the_list_name_up_and_hides_the_info_title(self):
         line = _include("Includes_Views.xml", "View_Row_Line")
@@ -629,11 +629,11 @@ class FullHeightListTests(unittest.TestCase):
         slide = _include("Includes_Animations.xml", "Animation_OSD_Seekbar_Slide")
         tracks = slide.find("animation[@condition='Window.IsVisible(1142)']")
         self.assertIsNotNone(tracks)
-        self.assertEqual("0,120", tracks.get("end"))
+        self.assertEqual("0,240", tracks.get("end"))
         music = _root("MusicOSD.xml")
         slider = music.find(".//control[@id='8200']")
         parent = next(group for group in music.iter("control") if slider in group.iter("control")
-                      and group.findtext("centerbottom") == "180")
+                      and group.findtext("centerbottom") == "360")
         self.assertIn("Animation_OSD_Seekbar_Slide", [node.text for node in parent.findall("include")])
         seekbar = _root("DialogSeekBar.xml")
         self.assertIsNotNone(seekbar.find(".//include[.='Animation_OSD_Seekbar_Slide']"))
@@ -683,7 +683,7 @@ class PanelTests(unittest.TestCase):
 
     def test_info_panel_plot_width_is_the_constant(self):
         self.assertEqual("info_plot_w", _include("Includes_Info.xml", "Info_Panel").findtext("param[@name='plotwidth']"))
-        self.assertEqual("800", _constants()["info_plot_w"])
+        self.assertEqual("1600", _constants()["info_plot_w"])
 
     def test_info_blocks_never_hard_code_listitem(self):
         text = (SKIN / "Includes_Info.xml").read_text(encoding="utf-8")
@@ -836,7 +836,7 @@ class CompactVideoInfoTests(unittest.TestCase):
             and node.get("effect") == "zoom"
         )
         # Center is in parent coordinates: the poster right edge stays fixed.
-        self.assertEqual("1760,0", zoom.get("center"))
+        self.assertEqual("3520,0", zoom.get("center"))
 
         widgets = _include("Includes_DialogInfo.xml", "DialogInfo_Widget_Group")
         slide = next(
@@ -844,7 +844,7 @@ class CompactVideoInfoTests(unittest.TestCase):
             for node in widgets.iter("animation")
             if "Exp_DialogInfo_CompactVideo" in (node.get("condition") or "")
         )
-        self.assertEqual("0,-320", slide.get("end"))
+        self.assertEqual("0,-640", slide.get("end"))
 
     def test_compact_video_expression_excludes_people(self):
         expr = _root("Includes_Expressions.xml").find(
@@ -903,7 +903,7 @@ class CompactVideoInfoTests(unittest.TestCase):
         captions = [n for n in icon.iter("control") if n.get("type") == "label"]
         self.assertEqual(["Control.HasFocus($PARAM[id])"], [n.findtext("visible") for n in captions])
         # The caption sits inside the pill, right of the icon, not under the button
-        self.assertEqual("50", captions[0].findtext("left"))
+        self.assertEqual("100", captions[0].findtext("left"))
         self.assertIsNone(captions[0].find("top"))
         grouplist = self._video_details_grouplist()
         replay = [n for n in grouplist.findall("include") if n.findtext("param[@name='id']") == "4006"][0]
@@ -911,7 +911,8 @@ class CompactVideoInfoTests(unittest.TestCase):
         self.assertEqual("true", replay.findtext("param[@name='pill_xl']"))
 
     def test_pill_strip_meets_the_slid_right_cap(self):
-        # The strip is 1px at rest, the right cap starts 1px after it: zoom = (slide + 1) x 100%
+        # The strip has its rest width, the right cap starts after it: zoom = (slide + width) / width x 100%
+        width = int(_include("Includes_Buttons.xml", "Object_DialogInfo_ActionPillStrip").findtext("definition/control/width"))
         icon = _include("Includes_Buttons.xml", "Button_DialogInfo_ActionIcon")
         zooms = {n.findtext("param[@name='pill']").split("_")[-1].rstrip("]"): int(n.findtext("param[@name='zoom']"))
                  for n in icon.iter("include") if n.get("content") == "Object_DialogInfo_ActionPillStrip"}
@@ -921,22 +922,22 @@ class CompactVideoInfoTests(unittest.TestCase):
         self.assertEqual({"s", "m", "l", "xl"}, set(zooms))
         self.assertEqual(set(zooms), set(slides))
         for size, zoom in zooms.items():
-            self.assertEqual((slides[size] + 1) * 100, zoom, size)
+            self.assertEqual((slides[size] + width) * 100 / width, zoom, size)
 
     def test_hub_tab_glass_and_pill_match_the_tab_width(self):
         # Each button is the tab name plus 2 x textoffsetx wide. The glass must span the spacer exactly
         # (segments join without gaps or overlaps); the pill sits 6 inside it on both sides.
         spacer = _include("Includes_Home.xml", "Home_Spacer")
         tab_widths = sorted(int(b.findtext("textoffsetx")) for b in spacer.iter("control"))
-        self.assertEqual([24, 36], tab_widths)
+        self.assertEqual([48, 72], tab_widths)
         shape = _include("Includes_Home.xml", "Home_Tab_Shape")
         shapes = {}
         for call in shape.iterfind(".//include[@content='Home_Tab_Button']"):
             params = {p.get("name"): p.text for p in call.findall("param")}
             shapes[params["height"]] = (int(params["left"]), int(params["offset"]), int(params["offset_submenu"]))
-        self.assertEqual((0, 24, 36), shapes["64"])
-        inset, offset, offset_submenu = shapes["52"]
-        self.assertEqual((24, 36), (offset + inset, offset_submenu + inset))
+        self.assertEqual((0, 48, 72), shapes["128"])
+        inset, offset, offset_submenu = shapes["104"]
+        self.assertEqual((48, 72), (offset + inset, offset_submenu + inset))
 
     def test_pills_and_circles_share_both_states(self):
         icon = ET.tostring(_include("Includes_Buttons.xml", "Button_DialogInfo_ActionIcon"), encoding="unicode")
@@ -956,9 +957,9 @@ class CompactVideoInfoTests(unittest.TestCase):
         # Every widget row reads these constants. The label moved 35px down, next to its items,
         # and label top + label height still puts the items where they were.
         constants = {n.get("name"): int(n.text) for n in _root("Includes_Constants.xml").iter("constant") if n.get("name", "").startswith("widget_label_")}
-        self.assertEqual(-545, constants["widget_label_t"])
-        self.assertEqual(-640, constants["widget_label_t"] + constants["widget_label_h"])
-        self.assertEqual(-580, constants["widget_label_t"] + constants["widget_label_h_detailed"])
+        self.assertEqual(-1090, constants["widget_label_t"])
+        self.assertEqual(-1280, constants["widget_label_t"] + constants["widget_label_h"])
+        self.assertEqual(-1160, constants["widget_label_t"] + constants["widget_label_h_detailed"])
         self.assertNotIn("labeltop", ET.tostring(_root("Includes_DialogInfo.xml"), encoding="unicode"))
 
     def test_play_resumes_and_replay_starts_over(self):

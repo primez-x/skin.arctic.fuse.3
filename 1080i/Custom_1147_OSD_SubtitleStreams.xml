@@ -20,8 +20,8 @@
                     <param name="scrollbarid">6307</param>
                     <param name="stream_type">subtitle</param>
                     <param name="header">$LOCALIZE[287]</param>
-                    <param name="nibpos">180</param>
-                    <param name="width">640</param>
+                    <param name="nibpos">360</param>
+                    <param name="width">1280</param>
                     <param name="method">set_player_subtitle</param>
                     <param name="enabled">VideoPlayer.SubtitlesEnabled</param>
                     <param name="toggle">true</param>

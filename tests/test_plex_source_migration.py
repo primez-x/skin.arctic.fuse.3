@@ -655,7 +655,7 @@ class PlexSkinContracts(unittest.TestCase):
             self.assertEqual(f"$PARAM[{name}]", nested.findtext(f"param[@name='{name}']"), name)
         self.assertIsNotNone(nested.find("nested"), "The focused or unfocused visibility must reach the Plex badges")
         for include in (indicator, objects.find("include[@name='Object_PlexOverlays']")):
-            self.assertEqual(("-18", "-18"), tuple(include.findtext(f"param[@name='{side}']") for side in ("top", "right")))
+            self.assertEqual(("-36", "-36"), tuple(include.findtext(f"param[@name='{side}']") for side in ("top", "right")))
 
     def test_played_state_and_library_replace_the_watchlist_badge(self):
         root = ET.parse(SKIN_ROOT / "1080i/Includes_Objects.xml").getroot()
@@ -670,7 +670,7 @@ class PlexSkinContracts(unittest.TestCase):
         self.assertIn(f"+ {in_progress}] + ", library)
         self.assertEqual("None", watchlist.findtext("include[@content='Object_Indicator_Visible']/param[@name='include_type']"))
         self.assertIsNone(favourites.find("include[@content='Object_Indicator_Visible']"))
-        self.assertEqual("44", favourites.findtext("top"))
+        self.assertEqual("88", favourites.findtext("top"))
         for group, kind, types in ((watchlist, "Watchlist", ["movie", "tvshow"]),
                                    (favourites, "Favourites", ["movie", "tvshow", "season", "episode"])):
             badges = group.findall("include[@content='Object_PlexMembershipBadge']")

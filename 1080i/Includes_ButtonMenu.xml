@@ -60,33 +60,33 @@
         <definition>
             <control type="fixedlist" id="6099">
 
-                <animation effect="slide" start="0" end="-50" condition="Integer.IsEqual(Container(6099).NumItems,2) | Integer.IsEqual(Container(6099).NumItems,4)">Conditional</animation>
+                <animation effect="slide" start="0" end="-100" condition="Integer.IsEqual(Container(6099).NumItems,2) | Integer.IsEqual(Container(6099).NumItems,4)">Conditional</animation>
 
                 <orientation>horizontal</orientation>
                 <focusposition>2</focusposition>
                 <movement>2</movement>
                 <centertop>50%</centertop>
-                <width>500</width>
+                <width>1000</width>
                 <centerleft>50%</centerleft>
-                <height>100</height>
+                <height>200</height>
                 <nested />
                 <scrolltime tween="quadratic">400</scrolltime>
 
-                <itemlayout width="100" height="100">
+                <itemlayout width="200" height="200">
                     <include content="Layout_OptionTray">
                         <param name="selected">false</param>
                         <param name="color_nf">dialog_fg_70</param>
-                        <param name="centertop">40</param>
+                        <param name="centertop">80</param>
                     </include>
                 </itemlayout>
 
-                <focusedlayout width="100" height="100">
+                <focusedlayout width="200" height="200">
                     <control type="group">
                         <visible>Control.HasFocus(6099)</visible>
                         <include content="Layout_OptionTray">
                             <param name="selected">true</param>
                             <param name="color_nf">dialog_fg_70</param>
-                            <param name="centertop">40</param>
+                            <param name="centertop">80</param>
                             <param name="include_hintlabel">true</param>
                         </include>
                     </control>
@@ -95,7 +95,7 @@
                         <include content="Layout_OptionTray">
                             <param name="selected">false</param>
                             <param name="color_nf">dialog_fg_70</param>
-                            <param name="centertop">40</param>
+                            <param name="centertop">80</param>
                         </include>
                     </control>
                 </focusedlayout>
@@ -111,7 +111,7 @@
     </include>
 
     <include name="ButtonMenu_Tray_Layout_Slide">
-        <animation effect="slide" start="0" end="-50" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,2) | Integer.IsEqual(Container($PARAM[id]).NumItems,4)">Conditional</animation>
+        <animation effect="slide" start="0" end="-100" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,2) | Integer.IsEqual(Container($PARAM[id]).NumItems,4)">Conditional</animation>
     </include>
 
     <include name="ButtonMenu_Tray_Layout">
@@ -119,7 +119,7 @@
         <definition>
             <scrolltime tween="quadratic">400</scrolltime>
             <orientation>horizontal</orientation>
-            <height>100</height>
+            <height>200</height>
             <focusposition>2</focusposition>
             <movement>2</movement>
 
@@ -127,21 +127,21 @@
                 <param name="id">$PARAM[id]</param>
             </include>
 
-            <itemlayout width="100" height="100">
+            <itemlayout width="200" height="200">
                 <include content="Layout_OptionTray">
                     <param name="selected">false</param>
                     <param name="color_nf">dialog_fg_70</param>
-                    <param name="centertop">40</param>
+                    <param name="centertop">80</param>
                 </include>
             </itemlayout>
 
-            <focusedlayout width="100" height="100">
+            <focusedlayout width="200" height="200">
                 <control type="group">
                     <visible>Control.HasFocus($PARAM[id])</visible>
                     <include content="Layout_OptionTray">
                         <param name="selected">true</param>
                         <param name="color_nf">dialog_fg_70</param>
-                        <param name="centertop">40</param>
+                        <param name="centertop">80</param>
                         <param name="include_hintlabel">true</param>
                     </include>
                 </control>
@@ -150,7 +150,7 @@
                     <include content="Layout_OptionTray">
                         <param name="selected">false</param>
                         <param name="color_nf">dialog_fg_70</param>
-                        <param name="centertop">40</param>
+                        <param name="centertop">80</param>
                     </include>
                 </control>
             </focusedlayout>
@@ -161,8 +161,8 @@
         <param name="include">skinvariables-powertray-staticitems</param>
         <definition>
             <control type="fixedlist" id="6000">
-                <centerbottom>-10</centerbottom>
-                <left>20</left>
+                <centerbottom>-20</centerbottom>
+                <left>40</left>
                 <right>0</right>
                 <onup>SetFocus(8000,9999,absolute)</onup>
                 <ondown>7010</ondown>
@@ -187,7 +187,7 @@
             <param name="sublabel">$VAR[Label_ButtonMenu_NowPlayingSubLabel]</param>
             <param name="toplabel">$VAR[Label_ButtonMenu_NowPlayingTitle]</param>
             <param name="icon">$VAR[Image_ButtonMenu_NowPlayingThumb]</param>
-            <param name="icon_bordersize">10</param>
+            <param name="icon_bordersize">20</param>
             <param name="icon_colordiffuse">white</param>
             <param name="icon_colordiffuse_fo">white</param>
             <param name="icon_buttonstyle">true</param>
@@ -239,64 +239,64 @@
             <control type="group">
                 <nested />
                 <control type="image">
-                    <bordersize>4</bordersize>
+                    <bordersize>8</bordersize>
                     <texture colordiffuse="$PARAM[icon_colordiffuse]" diffuse="diffuse/circle/circle_120.png">resource://resource.images.arctic.fuse.3/extras/icons/sysinfo.png</texture>
-                    <width>80</width>
-                    <height>80</height>
-                    <left>20</left>
+                    <width>160</width>
+                    <height>160</height>
+                    <left>40</left>
                     <top>0</top>
                 </control>
                 <control type="image">
-                    <bordersize>4</bordersize>
+                    <bordersize>8</bordersize>
                     <texture colordiffuse="$PARAM[icon_colordiffuse]" diffuse="diffuse/circle/circle_120.png">resource://resource.images.arctic.fuse.3/extras/icons/memory.png</texture>
-                    <width>80</width>
-                    <height>80</height>
-                    <left>20</left>
+                    <width>160</width>
+                    <height>160</height>
+                    <left>40</left>
                     <bottom>0</bottom>
                 </control>
                 <control type="group">
-                    <left>100</left>
-                    <right>40</right>
+                    <left>200</left>
+                    <right>80</right>
                     <control type="group">
-                        <top>15</top>
-                        <height>40</height>
+                        <top>30</top>
+                        <height>80</height>
                         <control type="label">
-                            <height>30</height>
+                            <height>60</height>
                             <font>$PARAM[font]</font>
                             <textcolor>$PARAM[textcolor]</textcolor>
                             <label fallback="19055">$INFO[System.CPUUsage,CPU: ,]</label>
                         </control>
                         <control type="group">
-                            <height>12</height>
+                            <height>24</height>
                             <bottom>0</bottom>
                             <control type="progress" id="9202">
                                 <info>System.CPUUsage</info>
-                                <texturebg colordiffuse="$VAR[Color_DialogBorder]" border="6">progress/back-small.png</texturebg>
-                                <lefttexture colordiffuse="$PARAM[progress_colordiffuse]" border="6">progress/progress-left.png</lefttexture>
-                                <midtexture colordiffuse="$PARAM[progress_colordiffuse]" border="6">progress/progress-end.png</midtexture>
-                                <righttexture colordiffuse="$PARAM[progress_colordiffuse]" border="6">progress/progress-right.png</righttexture>
+                                <texturebg colordiffuse="$VAR[Color_DialogBorder]" border="12">progress/back-small.png</texturebg>
+                                <lefttexture colordiffuse="$PARAM[progress_colordiffuse]" border="12">progress/progress-left.png</lefttexture>
+                                <midtexture colordiffuse="$PARAM[progress_colordiffuse]" border="12">progress/progress-end.png</midtexture>
+                                <righttexture colordiffuse="$PARAM[progress_colordiffuse]" border="12">progress/progress-right.png</righttexture>
                             </control>
                         </control>
                     </control>
 
                     <control type="group">
-                        <top>65</top>
-                        <height>40</height>
+                        <top>130</top>
+                        <height>80</height>
                         <control type="label">
-                            <height>30</height>
+                            <height>60</height>
                             <font>$PARAM[font]</font>
                             <textcolor>$PARAM[textcolor]</textcolor>
                             <label fallback="19055">$INFO[system.memory(used.percent),RAM: ,]</label>
                         </control>
                         <control type="group">
-                            <height>12</height>
+                            <height>24</height>
                             <bottom>0</bottom>
                             <control type="progress" id="9202">
                                 <info>system.memory(used)</info>
-                                <texturebg colordiffuse="$VAR[Color_DialogBorder]" border="6">progress/back-small.png</texturebg>
-                                <lefttexture colordiffuse="$PARAM[progress_colordiffuse]" border="6">progress/progress-left.png</lefttexture>
-                                <midtexture colordiffuse="$PARAM[progress_colordiffuse]" border="6">progress/progress-end.png</midtexture>
-                                <righttexture colordiffuse="$PARAM[progress_colordiffuse]" border="6">progress/progress-right.png</righttexture>
+                                <texturebg colordiffuse="$VAR[Color_DialogBorder]" border="12">progress/back-small.png</texturebg>
+                                <lefttexture colordiffuse="$PARAM[progress_colordiffuse]" border="12">progress/progress-left.png</lefttexture>
+                                <midtexture colordiffuse="$PARAM[progress_colordiffuse]" border="12">progress/progress-end.png</midtexture>
+                                <righttexture colordiffuse="$PARAM[progress_colordiffuse]" border="12">progress/progress-right.png</righttexture>
                             </control>
                         </control>
                     </control>
@@ -344,7 +344,7 @@
             <param name="toplabel">$INFO[Weather.Temperature]</param>
             <param name="sublabel">$INFO[Weather.Conditions]</param>
             <param name="icon">$INFO[Weather.FanartCode,resource://resource.images.weathericons.white/,.png]</param>
-            <param name="icon_bordersize">12</param>
+            <param name="icon_bordersize">24</param>
             <param name="icon_withtext">true</param>
             <nested />
             <control type="button" id="$PARAM[id]">
@@ -366,7 +366,7 @@
             <param name="id">$PARAM[id]</param>
             <param name="sublabel">$PARAM[label]</param>
             <param name="icon">$PARAM[icon]</param>
-            <param name="icon_bordersize">4</param>
+            <param name="icon_bordersize">8</param>
             <param name="icon_withtext">true</param>
             <nested />
             <control type="button" id="$PARAM[id]">
@@ -388,7 +388,7 @@
             <param name="id">$PARAM[id]</param>
             <param name="sublabel">$LOCALIZE[5]</param>
             <param name="icon">resource://resource.images.arctic.fuse.3/extras/icons/settings.png</param>
-            <param name="icon_bordersize">4</param>
+            <param name="icon_bordersize">8</param>
             <param name="icon_withtext">true</param>
             <nested />
             <control type="button" id="$PARAM[id]">
@@ -413,7 +413,7 @@
 
     <include name="ButtonMenu_LayoutGroup_Sub">
         <control type="group" id="7020">
-            <top>150</top>
+            <top>300</top>
             <nested />
         </control>
     </include>
@@ -528,7 +528,7 @@
                 <param name="icon">$PARAM[button_one_icon]</param>
                 <param name="include">$PARAM[button_one_include]</param>
                 <param name="onback">$PARAM[onback]</param>
-                <right>10</right>
+                <right>20</right>
             </include>
         </control>
         <control type="group">
@@ -545,7 +545,7 @@
                 <param name="icon">$PARAM[button_two_icon]</param>
                 <param name="include">$PARAM[button_two_include]</param>
                 <param name="onback">$PARAM[onback]</param>
-                <left>10</left>
+                <left>20</left>
             </include>
         </control>
     </include>
@@ -697,51 +697,51 @@
                 <visible>$PARAM[visible]</visible>
                 <control type="group">
                     <centertop>50%</centertop>
-                    <height>80</height>
+                    <height>160</height>
                     <control type="label">
                         <font>font_midi_bold</font>
-                        <height>40</height>
+                        <height>80</height>
                         <include content="Object_Left" condition="$PARAM[icon_withtext]">
-                            <param name="left">100</param>
+                            <param name="left">200</param>
                         </include>
                         <include content="Object_Right" condition="![$PARAM[icon_withtext]]">
-                            <param name="right">100</param>
+                            <param name="right">200</param>
                         </include>
-                        <left>40</left>
-                        <right>40</right>
+                        <left>80</left>
+                        <right>80</right>
                         <top>0</top>
                         <textcolor>$PARAM[textcolor]</textcolor>
                         <label>$PARAM[toplabel]</label>
                     </control>
                     <control type="label">
                         <font>font_main</font>
-                        <height>40</height>
+                        <height>80</height>
                         <include content="Object_Right" condition="![$PARAM[icon_withtext]]">
-                            <param name="right">100</param>
+                            <param name="right">200</param>
                         </include>
-                        <left>40</left>
-                        <right>40</right>
+                        <left>80</left>
+                        <right>80</right>
                         <bottom>0</bottom>
                         <textcolor>$PARAM[textcolor]</textcolor>
                         <label>$PARAM[sublabel]</label>
                     </control>
 
                     <control type="group">
-                        <width>80</width>
-                        <height>80</height>
+                        <width>160</width>
+                        <height>160</height>
 
                         <include content="Object_Right" condition="!$PARAM[icon_withtext]">
-                            <param name="right">20</param>
+                            <param name="right">40</param>
                         </include>
                         <include content="Object_CenterTop" condition="!$PARAM[icon_withtext]">
                             <param name="centertop">50%</param>
                         </include>
 
                         <include content="Object_CenterLeft" condition="$PARAM[icon_withtext]">
-                            <param name="centerleft">60</param>
+                            <param name="centerleft">120</param>
                         </include>
                         <include content="Object_CenterTop" condition="$PARAM[icon_withtext]">
-                            <param name="centertop">20</param>
+                            <param name="centertop">40</param>
                         </include>
 
                         <include content="Object_Control" condition="!$PARAM[icon_buttonstyle]">
@@ -754,18 +754,18 @@
                             <param name="control">group</param>
                             <centerleft>50%</centerleft>
                             <centertop>50%</centertop>
-                            <height>50</height>
-                            <width>50</width>
+                            <height>100</height>
+                            <width>100</width>
                             <control type="image">
                                 <include content="Dimension_Padding">
-                                    <param name="pad">-40</param>
+                                    <param name="pad">-80</param>
                                 </include>
-                                <bordersize>40</bordersize>
+                                <bordersize>80</bordersize>
                                 <colordiffuse>$PARAM[textcolor]</colordiffuse>
                                 <texture>diffuse/circle/circle_50.png</texture>
                             </control>
                             <include content="Object_InfoCircle_Image">
-                                <param name="bordersize">2</param>
+                                <param name="bordersize">4</param>
                                 <param name="aspectratio">scale</param>
                                 <param name="colordiffuse">white</param>
                                 <param name="icon">$PARAM[icon]</param>
@@ -787,7 +787,7 @@
             <control type="group">
 
                 <nested />
-                <height>130</height>
+                <height>260</height>
 
                 <include content="ButtonMenu_Special_Button_Definition">
                     <param name="toplabel">$PARAM[toplabel]</param>

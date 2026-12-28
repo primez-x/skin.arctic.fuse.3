@@ -331,13 +331,13 @@ class WatchlistActionOrderTests(unittest.TestCase):
         ).getroot()
 
         action_heights = {
-            "DialogInfo_VideoDetails": "120",
-            "_DialogInfo_MusicDetails": "100",
+            "DialogInfo_VideoDetails": "240",
+            "_DialogInfo_MusicDetails": "200",
         }
         # Video rows keep the height they had when captions sat under the icon buttons.
         row_heights = {
-            "DialogInfo_VideoDetails": "110",
-            "_DialogInfo_MusicDetails": "80",
+            "DialogInfo_VideoDetails": "220",
+            "_DialogInfo_MusicDetails": "160",
         }
         for include_name, action_height in action_heights.items():
             definition = dialog_root.find(
@@ -352,7 +352,7 @@ class WatchlistActionOrderTests(unittest.TestCase):
             action_list = action_row.find("./control[@type='grouplist'][@id='9000']")
 
             self.assertEqual(action_group.findtext("height"), action_height)
-            self.assertEqual(action_row.findtext("top"), "10")
+            self.assertEqual(action_row.findtext("top"), "20")
             self.assertEqual(action_row.findtext("height"), row_heights[include_name])
             self.assertEqual(action_list.findtext("top"), "0")
             self.assertEqual(action_list.findtext("height"), row_heights[include_name])
@@ -382,7 +382,7 @@ class WatchlistActionOrderTests(unittest.TestCase):
         self.assertEqual(buttons[0].findtext("param[@name='id']"), "4001")
         self.assertEqual(
             [button.findtext("param[@name='textoffsetx']") for button in buttons],
-            ["40", "40", None, None, None],
+            ["80", "80", None, None, None],
         )
         # Secondary actions are icon buttons in the same grouplist as the pills.
         self.assertIsNone(dialog_root.find(".//control[@id='4901']"))
@@ -407,16 +407,16 @@ class WatchlistActionOrderTests(unittest.TestCase):
             "./include[@name='DialogInfo_PrimaryActionForeground']"
         )
         icon = foreground.find("./definition/control[@type='image']")
-        self.assertEqual(icon.findtext("centerleft"), "46")
-        # The icon is centred on the 52px pill, not on the taller action row.
-        self.assertEqual(icon.findtext("centertop"), "26")
+        self.assertEqual(icon.findtext("centerleft"), "92")
+        # The icon is centred on the 104px pill, not on the taller action row.
+        self.assertEqual(icon.findtext("centertop"), "52")
         self.assertEqual(icon.findtext("width"), "pill_icon")
         self.assertEqual(icon.findtext("height"), "pill_icon")
         labels = foreground.findall("./definition/control[@type='label']")
         self.assertEqual(len(labels), 2)
         self.assertTrue(
             all(
-                label.findtext("left") == "76"
+                label.findtext("left") == "152"
                 and label.findtext("top") == "0"
                 and label.findtext("width") == "auto"
                 and label.findtext("height") == "pill_h"

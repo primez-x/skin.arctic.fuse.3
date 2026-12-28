@@ -46,12 +46,12 @@
 
                 <include content="List_SettingsWidget">
                     <param name="id">503</param>
-                    <param name="itemlayout_w">600</param>
+                    <param name="itemlayout_w">1200</param>
                     <pagecontrol>60</pagecontrol>
-                    <top>330</top>
-                    <left>80</left>
-                    <right>40</right>
-                    <bottom>50</bottom>
+                    <top>660</top>
+                    <left>160</left>
+                    <right>80</right>
+                    <bottom>100</bottom>
                     <onleft>3</onleft>
                     <onright>60</onright>
                     <visible>String.IsEqual(Container(601).ListItem.Property(guid),settings)</visible>

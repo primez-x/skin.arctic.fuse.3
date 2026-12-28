@@ -17,17 +17,17 @@
     <include name="Settings_Left_Group">
         <control type="group">
             <nested />
-            <width>380</width>
+            <width>760</width>
         </control>
     </include>
 
     <include name="Settings_Left_Content">
         <control type="group">
             <nested />
-            <top>180</top>
-            <bottom>100</bottom>
-            <left>40</left>
-            <right>-100</right>
+            <top>360</top>
+            <bottom>200</bottom>
+            <left>80</left>
+            <right>-200</right>
         </control>
     </include>
 
@@ -140,18 +140,18 @@
     <include name="Settings_Left_Grouplist">
         <control type="grouplist" id="$PARAM[id]">
             <nested />
-            <top>180</top>
-            <bottom>100</bottom>
-            <left>40</left>
-            <right>-100</right>
+            <top>360</top>
+            <bottom>200</bottom>
+            <left>80</left>
+            <right>-200</right>
             <!-- pill_h rows on the menu_row_h pitch -->
-            <itemgap>12</itemgap>
+            <itemgap>24</itemgap>
         </control>
     </include>
 
     <include name="Settings_Box">
         <control type="image">
-            <texture border="20" colordiffuse="main_fg_12">common/dialog.png</texture>
+            <texture border="40" colordiffuse="main_fg_12">common/dialog.png</texture>
         </control>
     </include>
 
@@ -160,10 +160,10 @@
             <control type="group">
                 <include>Settings_Box</include>
                 <nested />
-                <left>460</left>
+                <left>920</left>
                 <right>view_pad</right>
-                <bottom>160</bottom>
-                <top>160</top>
+                <bottom>320</bottom>
+                <top>320</top>
             </control>
         </definition>
     </include>
@@ -173,14 +173,14 @@
         <param name="id">6900</param>
         <definition>
             <control type="group">
-                <left>460</left>
+                <left>920</left>
                 <right>view_pad</right>
                 <include content="Part_InfoText">
                     <param name="id">$PARAM[id]</param>
                     <param name="label">$VAR[Label_Settings_InfoText]</param>
                     <param name="fallback">$INFO[System.BuildVersion,Kodi ,]$INFO[System.AddonVersion(skin.arctic.fuse.3), • AF3 v,]</param>
                     <param name="colordiffuse">main_fg_70</param>
-                    <param name="centerbottom">100</param>
+                    <param name="centerbottom">200</param>
                 </include>
             </control>
         </definition>
@@ -191,12 +191,12 @@
             <nested />
             <onright>60</onright>
             <pagecontrol>60</pagecontrol>
-            <top>20</top>
-            <left>20</left>
-            <right>20</right>
-            <bottom>20</bottom>
+            <top>40</top>
+            <left>40</left>
+            <right>40</right>
+            <bottom>40</bottom>
             <!-- pill_h rows on the menu_row_h pitch -->
-            <itemgap>12</itemgap>
+            <itemgap>24</itemgap>
         </control>
     </include>
 
@@ -267,8 +267,8 @@
             <include content="Object_Control" condition="$PARAM[hasbutton]">
                 <param name="control">button</param>
                 <param name="id">$PARAM[id]</param>
-                <width>64</width>
-                <height>64</height>
+                <width>128</width>
+                <height>128</height>
                 <centertop>50%</centertop>
                 <texturenofocus />
                 <texturefocus />
@@ -280,10 +280,10 @@
             </include>
             <control type="group" id="$PARAM[groupid]">
                 <include content="Object_Left" condition="$PARAM[hasbutton]">
-                    <param name="left">-64</param>
+                    <param name="left">-128</param>
                 </include>
-                <width>64</width>
-                <height>64</height>
+                <width>128</width>
+                <height>128</height>
                 <centertop>50%</centertop>
                 <visible>Control.IsVisible($PARAM[id])</visible>
                 <control type="image">
@@ -317,9 +317,9 @@
                 <nested />
                 <align>left</align>
                 <font>font_hint_bold</font>
-                <top>40</top>
-                <height>40</height>
-                <textoffsetx>40</textoffsetx>
+                <top>80</top>
+                <height>80</height>
+                <textoffsetx>80</textoffsetx>
                 <textcolor>main_fg_30</textcolor>
                 <include content="Settings_Button_$PARAM[window]">
                     <param name="id">$PARAM[id]</param>
@@ -342,8 +342,8 @@
                 <nested />
                 <align>left</align>
                 <font />
-                <height>80</height>
-                <textoffsetx>40</textoffsetx>
+                <height>160</height>
+                <textoffsetx>80</textoffsetx>
                 <texturenofocus />
                 <alttexturenofocus />
                 <include condition="$PARAM[dialog]">defs_dialog_$PARAM[control]</include>
@@ -352,23 +352,23 @@
             </control>
             <control type="group" id="$PARAM[groupid]">
                 <nested />
-                <height>80</height>
-                <top>-80</top>
+                <height>160</height>
+                <top>-160</top>
                 <animation effect="fade" start="100" end="40" condition="![$PARAM[enable]]">Conditional</animation>
                 <control type="group">
                     <visible>!Control.HasFocus($PARAM[id])</visible>
                     <control type="label">
                         <font>$PARAM[toplabel_font]</font>
                         <label>$PARAM[toplabel]</label>
-                        <textoffsetx>40</textoffsetx>
+                        <textoffsetx>80</textoffsetx>
                         <textcolor>$PARAM[toplabel_textcolor]</textcolor>
-                        <animation effect="slide" start="0" end="0,-16" condition="$PARAM[sublabel_visible]">Conditional</animation>
+                        <animation effect="slide" start="0" end="0,-32" condition="$PARAM[sublabel_visible]">Conditional</animation>
                     </control>
                     <control type="label">
                         <font>font_tiny</font>
-                        <top>24</top>
+                        <top>48</top>
                         <label fallback="$PARAM[sublabel_fallback]">$PARAM[sublabel]</label>
-                        <textoffsetx>40</textoffsetx>
+                        <textoffsetx>80</textoffsetx>
                         <textcolor>$PARAM[sublabel_textcolor]</textcolor>
                         <visible>$PARAM[sublabel_visible]</visible>
                     </control>
@@ -379,15 +379,15 @@
                         <font>$PARAM[toplabel_font]</font>
                         <label>$PARAM[toplabel]</label>
                         <include>Color_SelectedText</include>
-                        <textoffsetx>40</textoffsetx>
-                        <animation effect="slide" start="0" end="0,-16" condition="$PARAM[sublabel_visible]">Conditional</animation>
+                        <textoffsetx>80</textoffsetx>
+                        <animation effect="slide" start="0" end="0,-32" condition="$PARAM[sublabel_visible]">Conditional</animation>
                     </control>
                     <control type="label">
                         <font>font_tiny</font>
-                        <top>24</top>
+                        <top>48</top>
                         <label fallback="$PARAM[sublabel_fallback]">$PARAM[sublabel]</label>
                         <include>Color_SelectedText</include>
-                        <textoffsetx>40</textoffsetx>
+                        <textoffsetx>80</textoffsetx>
                         <visible>$PARAM[sublabel_visible]</visible>
                     </control>
                 </control>
@@ -398,7 +398,7 @@
     <include name="Settings_ButtonImage">
         <param name="control">button</param>
         <param name="dialog">false</param>
-        <param name="left">30</param>
+        <param name="left">60</param>
         <definition>
             <include content="Button_Dialog">
                 <param name="id">$PARAM[id]</param>
@@ -421,18 +421,18 @@
 
     <include name="Settings_Landing_Label">
         <control type="label">
-            <top>20</top>
+            <top>40</top>
             <textcolor>main_fg_70</textcolor>
-            <textoffsetx>40</textoffsetx>
-            <height>40</height>
+            <textoffsetx>80</textoffsetx>
+            <height>80</height>
             <label>$PARAM[label]</label>
             <visible>$PARAM[visible]</visible>
             <font>font_main_bold</font>
         </control>
         <control type="label">
             <textcolor>main_fg_70</textcolor>
-            <textoffsetx>40</textoffsetx>
-            <height>40</height>
+            <textoffsetx>80</textoffsetx>
+            <height>80</height>
             <label>$PARAM[label2]</label>
             <visible>$PARAM[visible]</visible>
         </control>

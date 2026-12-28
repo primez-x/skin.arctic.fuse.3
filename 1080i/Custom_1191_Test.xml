@@ -31,7 +31,7 @@
             </include>
             <include content="List_Landscape_Row">
                 <param name="id">9988</param>
-                <height>560</height>
+                <height>1120</height>
                 <!-- <content>plugin://script.skinvariables/?info=get_dbitem_tvshow_details&amp;dbid=200</content> -->
                 <content sortby="userpreference">plugin://script.skinvariables/?info=get_refresh_counter&amp;uid=9988&amp;window_id=Home&amp;window_prop=ReloadCounter</content>
             </include>

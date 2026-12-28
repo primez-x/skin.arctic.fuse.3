@@ -18,7 +18,7 @@
                     <right>constant_group_small_w</right>
                     <!-- Left -->
                     <control type="group">
-                        <width>520</width>
+                        <width>1040</width>
                         <control type="group">
                             <include>Size_Group_Head</include>
                             <include content="Part_HeadText">
@@ -38,7 +38,7 @@
                             <include content="List_DialogSelect">
                                 <param name="id">20</param>
                                 <param name="itemlayout_include">Layout_ChannelManager</param>
-                                <param name="item_height">80</param>
+                                <param name="item_height">160</param>
                                 <param name="detailed">true</param>
                                 <param name="misc">String.IsEqual(Container(20).CurrentItem,ListItem.CurrentItem)</param>
                                 <onright>61</onright>
@@ -56,7 +56,7 @@
 
                     <!-- Mid -->
                     <control type="group">
-                        <left>520</left>
+                        <left>1040</left>
                         <include>Part_Panel_Middle</include>
                         <control type="group">
                             <include>Size_Group_Head</include>

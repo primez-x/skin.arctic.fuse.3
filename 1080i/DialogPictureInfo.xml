@@ -4,7 +4,7 @@
     <controls>
         <include content="DialogPictureInfo">
             <param name="dialog_size">Dimension_DialogMainMenu</param>
-            <param name="dialog_right">693</param>
+            <param name="dialog_right">1386</param>
         </include>
     </controls>
 </window>

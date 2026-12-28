@@ -6,7 +6,7 @@
         <param name="include_items">Object_Null</param>
         <param name="include_movement">Object_Null</param>
         <param name="dialog_size">Dimension_DialogFullMenu</param>
-        <param name="dialog_right">520</param>
+        <param name="dialog_right">1040</param>
         <param name="include_itemline">false</param>
         <param name="itemline_haspath">true</param>
         <definition>
@@ -54,16 +54,16 @@
                         <control type="panel" id="5">
                             <left>0</left>
                             <right>0</right>
-                            <top>14</top>
-                            <bottom>20</bottom>
+                            <top>28</top>
+                            <bottom>40</bottom>
                             <include>Size_Dialog_Pad</include>
                             <onclick>RunScript(script.skinvariables,run_dialog=ok,heading=$ESCINFO[Container(5).ListItem.Label],message=$ESCINFO[Container(5).ListItem.Label2])</onclick>
                             <orientation>horizontal</orientation>
                             <orientation>vertical</orientation>
-                            <itemlayout height="106">
+                            <itemlayout height="212">
                                 <include>Layout_BasicMeta</include>
                             </itemlayout>
-                            <focusedlayout height="106">
+                            <focusedlayout height="212">
                                 <include content="Layout_BasicMeta">
                                     <param name="selected">true</param>
                                 </include>
@@ -73,9 +73,9 @@
                         <control type="grouplist">
                             <align>center</align>
                             <orientation>horizontal</orientation>
-                            <itemgap>10</itemgap>
-                            <bottom>10</bottom>
-                            <height>20</height>
+                            <itemgap>20</itemgap>
+                            <bottom>20</bottom>
+                            <height>40</height>
                             <include content="Part_Page_Indicator">
                                 <param name="id">5</param>
                                 <param name="page">1</param>

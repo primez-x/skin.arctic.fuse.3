@@ -8,7 +8,7 @@
             <param name="include_items">DialogProcessInfo_Items</param>
             <param name="include_picture">DialogPictureInfo_Video</param>
             <param name="dialog_size">Dimension_DialogMainMenu</param>
-            <param name="dialog_right">693</param>
+            <param name="dialog_right">1386</param>
             <param name="itemline">$INFO[Player.FileNameAndPath]</param>
             <param name="include_itemline">!String.IsEmpty(Player.FileNameAndPath)</param>
         </include>

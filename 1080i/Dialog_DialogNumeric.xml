@@ -24,32 +24,32 @@
                         <control type="group">
                             <include>Size_Grouplist_Pad</include>
                             <control type="group">
-                                <height>80</height>
+                                <height>160</height>
                                 <control type="image">
                                     <centertop>50%</centertop>
                                     <height>pill_h</height>
-                                    <texture colordiffuse="$VAR[Color_DialogBorder]" border="26">common/pill.png</texture>
+                                    <texture colordiffuse="$VAR[Color_DialogBorder]" border="52">common/pill.png</texture>
                                 </control>
                                 <control type="label" id="4">
                                     <align>center</align>
-                                    <textoffset>40</textoffset>
+                                    <textoffset>80</textoffset>
                                     <width>100%</width>
                                     <disabledcolor>dialog_bg_30</disabledcolor>
                                     <font>font_main</font>
                                 </control>
                                 <control type="image">
-                                    <height>1</height>
-                                    <centerbottom>-20</centerbottom>
-                                    <left>20</left>
-                                    <right>20</right>
+                                    <height>2</height>
+                                    <centerbottom>-40</centerbottom>
+                                    <left>40</left>
+                                    <right>40</right>
                                     <texture colordiffuse="$VAR[Color_DialogBorder]">common/white.png</texture>
                                 </control>
                             </control>
 
                             <control type="group">
-                                <top>80</top>
+                                <top>160</top>
                                 <control type="grouplist">
-                                    <top>40</top>
+                                    <top>80</top>
                                     <orientation>vertical</orientation>
                                     <itemgap>keyboard_numeric_pad</itemgap>
                                     <include content="DialogNumeric_Grouplist">

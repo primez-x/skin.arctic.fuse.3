@@ -3,8 +3,8 @@
 
     <include name="Categories_Selector_Fake_Button">
         <control type="button">
-            <width max="260">auto</width>
-            <height>70</height>
+            <width max="520">auto</width>
+            <height>140</height>
             <centertop>50%</centertop>
             <aligny>center</aligny>
             <texturenofocus />
@@ -28,8 +28,8 @@
             <include>Texture_Highlight_Underline_H</include>
         </control>
         <control type="button">
-            <width max="260">auto</width>
-            <height>70</height>
+            <width max="520">auto</width>
+            <height>140</height>
             <centertop>50%</centertop>
             <aligny>center</aligny>
             <include>Texture_Highlight_Underline_FakeFocus_H</include>
@@ -54,8 +54,8 @@
 
     <include name="Categories_Selector_Fake_Label">
         <control type="label">
-            <width max="260">auto</width>
-            <height>80</height>
+            <width max="520">auto</width>
+            <height>160</height>
             <centertop>50%</centertop>
             <aligny>center</aligny>
             <font>font_mini_bold</font>
@@ -71,8 +71,8 @@
             <visible>!Integer.IsEqual(Container($PARAM[id]).ListItem.CurrentItem,Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).CurrentItem)</visible>
         </control>
         <control type="label">
-            <width max="260">auto</width>
-            <height>80</height>
+            <width max="520">auto</width>
+            <height>160</height>
             <centertop>50%</centertop>
             <aligny>center</aligny>
             <font>font_mini_bold</font>
@@ -88,8 +88,8 @@
             <visible>Integer.IsEqual(Container($PARAM[id]).ListItem.CurrentItem,Container($PARAM[id]).ListItemNoWrap($PARAM[pos]).CurrentItem)</visible>
         </control>
         <control type="label">
-            <width max="260">auto</width>
-            <height>80</height>
+            <width max="520">auto</width>
+            <height>160</height>
             <centertop>50%</centertop>
             <aligny>center</aligny>
             <font>font_mini_bold</font>
@@ -211,21 +211,21 @@
                 <nested />
 
                 <control type="group">
-                    <left>40</left>
-                    <height>80</height>
+                    <left>80</left>
+                    <height>160</height>
                     <centertop>50%</centertop>
 
                     <control type="group">
                         <top>view_line_top</top>
-                        <height>80</height>
-                        <animation effect="slide" start="0" end="-60" time="400" tween="quadratic" easing="out" condition="!Container($PARAM[id]).OnScrollNext" reversible="false">Conditional</animation>
-                        <animation effect="slide" start="0" end="60" time="400" tween="quadratic" easing="out" condition="!Container($PARAM[id]).OnScrollPrevious" reversible="false">Conditional</animation>
+                        <height>160</height>
+                        <animation effect="slide" start="0" end="-120" time="400" tween="quadratic" easing="out" condition="!Container($PARAM[id]).OnScrollNext" reversible="false">Conditional</animation>
+                        <animation effect="slide" start="0" end="120" time="400" tween="quadratic" easing="out" condition="!Container($PARAM[id]).OnScrollPrevious" reversible="false">Conditional</animation>
 
                         <control type="grouplist">
                             <hitrect x="0" y="0" w="0" h="0" />
-                            <height>80</height>
+                            <height>160</height>
                             <orientation>horizontal</orientation>
-                            <itemgap>40</itemgap>
+                            <itemgap>80</itemgap>
                             <include content="Categories_Selector_FakeList_Items">
                                 <param name="include">Categories_Selector_Fake_Button</param>
                                 <param name="color_fo">$PARAM[color_fo]</param>
@@ -238,9 +238,9 @@
 
                         <control type="grouplist">
                             <hitrect x="0" y="0" w="0" h="0" />
-                            <height>80</height>
+                            <height>160</height>
                             <orientation>horizontal</orientation>
-                            <itemgap>40</itemgap>
+                            <itemgap>80</itemgap>
                             <include content="Categories_Selector_FakeList_Items">
                                 <param name="include">Categories_Selector_Fake_Label</param>
                                 <param name="color_fo">$PARAM[color_fo]</param>
@@ -266,7 +266,7 @@
         <param name="hidden_button">Include_Empty</param>
         <param name="hidden_button_enabled">false</param>
         <param name="preitem_fade">True</param>
-        <param name="itemlayout_w">240</param>
+        <param name="itemlayout_w">480</param>
         <param name="scrolltime">400</param>
         <param name="extended">false</param>
         <definition>
@@ -274,7 +274,7 @@
                 <param name="id">$PARAM[id]</param>
                 <param name="color_fo">$PARAM[color_fo]</param>
                 <param name="color_nf">$PARAM[color_nf]</param>
-                <param name="itemlayout_w">200</param>
+                <param name="itemlayout_w">400</param>
                 <param name="offset_x">view_button_offset_x</param>
                 <param name="control">fixedlist</param>
                 <param name="font">$PARAM[font]</param>
@@ -282,7 +282,7 @@
                 <param name="hidden_button">$PARAM[hidden_button]</param>
                 <param name="hidden_button_prefix">$PARAM[hidden_button_prefix]</param>
                 <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
-                <height>120</height>
+                <height>240</height>
 
                 <hitrect x="0" y="0" w="0" h="0" />
 
@@ -302,9 +302,9 @@
                 <movement>3</movement>
 
                 <include content="Object_Width" condition="$PARAM[extended]">
-                    <param name="width">1000</param>
+                    <param name="width">2000</param>
                 </include>
-                <width>800</width>
+                <width>1600</width>
             </include>
 
             <include content="Categories_Selector_FakeList">

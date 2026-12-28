@@ -24,26 +24,26 @@
     <include name="Dimension_DialogPlaylistRule">
         <centerleft>50%</centerleft>
         <centertop>50%</centertop>
-        <height>480</height>
-        <width>1280</width>
+        <height>960</height>
+        <width>2560</width>
     </include>
 
     <include name="Dimension_DialogConfirm">
         <centerleft>50%</centerleft>
         <centertop>50%</centertop>
-        <height>600</height>
-        <width>1280</width>
+        <height>1200</height>
+        <width>2560</width>
     </include>
 
     <include name="Dimension_PVR_FullGuide">
-        <height>880</height>
+        <height>1760</height>
         <bottom>view_pad</bottom>
         <right>view_pad</right>
         <left>view_pad</left>
     </include>
     
     <include name="Dimension_PVR_HalfGuide">
-        <height>480</height>
+        <height>960</height>
         <bottom>view_pad</bottom>
         <right>view_pad</right>
         <left>view_pad</left>
@@ -58,31 +58,31 @@
 
     <include name="Dimension_DialogCenter">
         <centerleft>50%</centerleft>
-        <top>100</top>
-        <bottom>100</bottom>
+        <top>200</top>
+        <bottom>200</bottom>
     </include>
 
     <include name="Dimension_DialogSelectPreview">
         <centerleft>50%</centerleft>
         <centertop>50%</centertop>
-        <height>960</height>
-        <width>1080</width>
+        <height>1920</height>
+        <width>2160</width>
     </include>
 
     <include name="Dimension_DialogKeysMenu">
-        <width>1510</width>
+        <width>3020</width>
         <include>Dimension_DialogCenter</include>
     </include>
 
     <include name="Dimension_DialogNumsMenu">
-        <width>560</width>
+        <width>1120</width>
         <centerleft>50%</centerleft>
-        <top>230</top>
-        <bottom>230</bottom>
+        <top>460</top>
+        <bottom>460</bottom>
     </include>
 
     <include name="Dimension_DialogFlipMenu">
-        <width>1200</width>
+        <width>2400</width>
         <include>Dimension_DialogCenter</include>
     </include>
 
@@ -92,107 +92,107 @@
     </include>
 
     <include name="Dimension_DialogFullMenu">
-        <width>1600</width>
+        <width>3200</width>
         <include>Dimension_DialogCenter</include>
     </include>
 
     <include name="Dimension_DialogHugeMenu">
-        <width>1280</width>
+        <width>2560</width>
         <include>Dimension_DialogCenter</include>
     </include>
 
     <include name="Dimension_DialogWideMenu">
-        <width>960</width>
+        <width>1920</width>
         <include>Dimension_DialogCenter</include>
     </include>
 
     <include name="Dimension_DialogMiniMenu">
-        <width>640</width>
+        <width>1280</width>
         <include>Dimension_DialogCenter</include>
     </include>
     <!-- A mini menu of n menu_row_h rows: 240 of header and padding plus 64 x n, centred -->
     <include name="Dimension_DialogMiniMenu_9">
-        <width>640</width>
-        <top>132</top>
-        <bottom>132</bottom>
+        <width>1280</width>
+        <top>264</top>
+        <bottom>264</bottom>
         <include>Dimension_DialogCenter</include>
     </include>
     <include name="Dimension_DialogMiniMenu_8">
-        <width>640</width>
-        <top>164</top>
-        <bottom>164</bottom>
+        <width>1280</width>
+        <top>328</top>
+        <bottom>328</bottom>
         <include>Dimension_DialogCenter</include>
     </include>
     <include name="Dimension_DialogMiniMenu_7">
-        <width>640</width>
-        <top>196</top>
-        <bottom>196</bottom>
+        <width>1280</width>
+        <top>392</top>
+        <bottom>392</bottom>
         <include>Dimension_DialogCenter</include>
     </include>
     <include name="Dimension_DialogMiniMenu_6">
-        <width>640</width>
-        <top>228</top>
-        <bottom>228</bottom>
+        <width>1280</width>
+        <top>456</top>
+        <bottom>456</bottom>
         <include>Dimension_DialogCenter</include>
     </include>
     <include name="Dimension_DialogMiniMenu_5">
-        <width>640</width>
-        <top>260</top>
-        <bottom>260</bottom>
+        <width>1280</width>
+        <top>520</top>
+        <bottom>520</bottom>
         <include>Dimension_DialogCenter</include>
     </include>
     <include name="Dimension_DialogMiniMenu_4">
-        <width>640</width>
-        <top>292</top>
-        <bottom>292</bottom>
+        <width>1280</width>
+        <top>584</top>
+        <bottom>584</bottom>
         <include>Dimension_DialogCenter</include>
     </include>
     <include name="Dimension_DialogMiniMenu_3">
-        <width>640</width>
-        <top>324</top>
-        <bottom>324</bottom>
+        <width>1280</width>
+        <top>648</top>
+        <bottom>648</bottom>
         <include>Dimension_DialogCenter</include>
     </include>
     <include name="Dimension_DialogMiniMenu_2">
-        <width>640</width>
-        <top>356</top>
-        <bottom>356</bottom>
+        <width>1280</width>
+        <top>712</top>
+        <bottom>712</bottom>
         <include>Dimension_DialogCenter</include>
     </include>
     <include name="Dimension_DialogMiniMenu_1">
-        <width>640</width>
-        <top>388</top>
-        <bottom>388</bottom>
+        <width>1280</width>
+        <top>776</top>
+        <bottom>776</bottom>
         <include>Dimension_DialogCenter</include>
     </include>
 
     <include name="Dimension_DialogSideMenu">
-        <width>640</width>
+        <width>1280</width>
         <right>0</right>
         <top>0</top>
         <bottom>0</bottom>
     </include>
 
     <include name="Dimension_DialogNotification">
-        <height>80</height>
-        <centerbottom>105</centerbottom>
-        <right>60</right>
-        <width>720</width>
+        <height>160</height>
+        <centerbottom>210</centerbottom>
+        <right>120</right>
+        <width>1440</width>
     </include>
 
     <include name="Dimension_Info_Line_Pillbox">
         <centertop>50%</centertop>
-        <height>30</height>
+        <height>60</height>
     </include>
 
     <include name="Dimension_Object_InfoCircle_Text_Top">
-        <height>10</height>
-        <centertop>24</centertop>
+        <height>20</height>
+        <centertop>48</centertop>
     </include>
 
     <include name="Dimension_Object_InfoCircle_Text_Sub">
-        <height>10</height>
-        <centerbottom>25</centerbottom>
+        <height>20</height>
+        <centerbottom>50</centerbottom>
     </include>
 
 </includes>

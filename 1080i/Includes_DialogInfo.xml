@@ -14,7 +14,7 @@
         <definition>
             <include content="Animation_Slide_In">
                 <param name="type">WindowOpen</param>
-                <param name="posx">-160</param>
+                <param name="posx">-320</param>
                 <param name="delay">200</param>
                 <param name="slide_tween">cubic</param>
                 <param name="slide_easing">out</param>
@@ -23,7 +23,7 @@
             </include>
             <include content="Animation_Slide_Out">
                 <param name="type">WindowClose</param>
-                <param name="posx">-160</param>
+                <param name="posx">-320</param>
                 <param name="condition">$PARAM[condition]</param>
             </include>
         </definition>
@@ -32,7 +32,7 @@
     <include name="DialogInfo_Animation_Right">
         <include content="Animation_Slide_In">
             <param name="type">WindowOpen</param>
-            <param name="posx">160</param>
+            <param name="posx">320</param>
             <param name="delay">200</param>
             <param name="slide_tween">cubic</param>
             <param name="slide_easing">out</param>
@@ -40,14 +40,14 @@
         </include>
         <include content="Animation_Slide_Out">
             <param name="type">WindowClose</param>
-            <param name="posx">160</param>
+            <param name="posx">320</param>
         </include>
     </include>
 
     <include name="DialogInfo_Animation_Down">
         <include content="Animation_Slide_In">
             <param name="type">WindowOpen</param>
-            <param name="posy">160</param>
+            <param name="posy">320</param>
             <param name="delay">200</param>
             <param name="slide_tween">cubic</param>
             <param name="slide_easing">out</param>
@@ -55,7 +55,7 @@
         </include>
         <include content="Animation_Slide_Out">
             <param name="type">WindowClose</param>
-            <param name="posy">160</param>
+            <param name="posy">320</param>
         </include>
     </include>
 
@@ -82,7 +82,7 @@
                 <visible>!$EXP[Exp_DialogInfo_LibraryTV]</visible>
                 <include>DialogInfo_Animation_Right</include>
                 <!-- Video information: the poster ends level with the action buttons, above the first row -->
-                <animation effect="zoom" end="62" center="1760,0" time="0" condition="$EXP[Exp_DialogInfo_CompactVideo]">Conditional</animation>
+                <animation effect="zoom" end="62" center="3520,0" time="0" condition="$EXP[Exp_DialogInfo_CompactVideo]">Conditional</animation>
                 <include content="Object_BigPoster" condition="[Window.IsVisible(movieinformation) | Window.IsActive(fullscreenvideo)]">
                     <param name="icon">$PARAM[icon]</param>
                     <param name="diffuse">diffuse/poster_w560_h820.png</param>
@@ -96,7 +96,7 @@
                         <height>infodialog_poster_w</height>
                         <centertop>infodialog_poster_w</centertop>
                         <texture background="true">$VAR[Image_DiscArt]</texture>
-                        <bordersize>20</bordersize>
+                        <bordersize>40</bordersize>
                         <animation effect="rotate" condition="true" start="0" end="-360" loop="true" time="30000" center="auto" reversible="false">Conditional</animation>
                     </include>
                 </control>
@@ -112,9 +112,9 @@
 
 
     <include name="DialogInfo_Info_Group">
-        <param name="indent">520</param>
+        <param name="indent">1040</param>
         <definition>
-            <bottom>-40</bottom>
+            <bottom>-80</bottom>
             <right>$PARAM[indent]</right>
             <control type="group">
                 <include content="DialogInfo_Animation_Left" condition="!String.IsEqual(Window(Home).Property(InfoPanel.FullSwitch),Spotlight)">
@@ -124,7 +124,7 @@
                     <param name="condition">true</param>
                 </include>
                 <include content="Info_Panel" condition="!String.IsEqual(ListItem.Property(PlexType),person)">
-                    <param name="plotheight">120</param>
+                    <param name="plotheight">240</param>
                     <param name="plotwidth">$PARAM[plotwidth]</param>
                     <param name="include_title">true</param>
                     <param name="include_details">false</param>
@@ -132,7 +132,7 @@
                 </include>
                 <include content="Info_Panel" condition="String.IsEqual(ListItem.Property(PlexType),person)">
                     <param name="use_textbox">true</param>
-                    <param name="plotheight">560</param>
+                    <param name="plotheight">1120</param>
                     <param name="plotwidth">$PARAM[plotwidth]</param>
                     <param name="include_title">true</param>
                     <param name="include_details">false</param>
@@ -147,36 +147,36 @@
                     <param name="condition">true</param>
                 </include>
                 <include content="Info_Panel" condition="!String.IsEqual(ListItem.Property(PlexType),person)">
-                    <param name="plotheight">120</param>
+                    <param name="plotheight">240</param>
                     <param name="plotwidth">$PARAM[plotwidth]</param>
                     <param name="include_title">false</param>
                     <param name="visible">!$EXP[Exp_DialogInfo_LibraryTV_Episode]</param>
                     <param name="stream_chips">true</param>
                     <!-- The meta line and the chips row fit in the old line height plus 12 -->
-                    <param name="line_height">46</param>
+                    <param name="line_height">92</param>
                 </include>
                 <!-- Library TV: details follow the highlighted episode, which the action buttons play -->
                 <include content="Info_Panel" condition="$EXP[Exp_DialogInfo_LibraryTV]">
                     <param name="container">Container(5019).</param>
-                    <param name="plotheight">120</param>
+                    <param name="plotheight">240</param>
                     <param name="plotwidth">$PARAM[plotwidth]</param>
                     <param name="include_title">false</param>
                     <param name="visible">$EXP[Exp_DialogInfo_LibraryTV_Episode]</param>
                     <param name="stream_chips">true</param>
                     <!-- The meta line and the chips row fit in the old line height plus 12 -->
-                    <param name="line_height">46</param>
+                    <param name="line_height">92</param>
                     <param name="chips_target">Episode</param>
                 </include>
                 <include content="Info_Panel" condition="String.IsEqual(ListItem.Property(PlexType),person)">
                     <param name="use_textbox">true</param>
-                    <param name="plotheight">560</param>
+                    <param name="plotheight">1120</param>
                     <param name="plotwidth">$PARAM[plotwidth]</param>
                     <param name="include_title">false</param>
                 </include>
             </control>
             <control type="grouplist">
-                <left>-40</left>
-                <top>400</top>
+                <left>-80</left>
+                <top>800</top>
                 <orientation>vertical</orientation>
                 <include>DialogInfo_Animation_Left</include>
                 <include condition="!String.IsEqual(ListItem.Property(PlexType),person)">$PARAM[extended_include]</include>
@@ -185,12 +185,12 @@
     </include>
 
     <include name="DialogInfo_Widget_Group">
-        <top>880</top>
-        <bottom>-880</bottom>
-        <animation effect="slide" tween="quadratic" reversible="false" time="400" condition="$EXP[Exp_DialogInfo_WidgetsPage]" start="0" end="0,-880">Conditional</animation>
-        <animation effect="slide" tween="quadratic" reversible="false" time="400" condition="!$EXP[Exp_DialogInfo_WidgetsPage]" end="0" start="0,-880">Conditional</animation>
+        <top>1760</top>
+        <bottom>-1760</bottom>
+        <animation effect="slide" tween="quadratic" reversible="false" time="400" condition="$EXP[Exp_DialogInfo_WidgetsPage]" start="0" end="0,-1760">Conditional</animation>
+        <animation effect="slide" tween="quadratic" reversible="false" time="400" condition="!$EXP[Exp_DialogInfo_WidgetsPage]" end="0" start="0,-1760">Conditional</animation>
         <!-- Video information: the first row starts under the action buttons -->
-        <animation effect="slide" tween="quadratic" reversible="true" time="400" condition="$EXP[Exp_DialogInfo_CompactVideo] + !$EXP[Exp_DialogInfo_WidgetsPage]" start="0" end="0,-320">Conditional</animation>
+        <animation effect="slide" tween="quadratic" reversible="true" time="400" condition="$EXP[Exp_DialogInfo_CompactVideo] + !$EXP[Exp_DialogInfo_WidgetsPage]" start="0" end="0,-640">Conditional</animation>
     </include>
 
     <include name="DialogInfo_Widget_Grouplist">
@@ -1032,10 +1032,10 @@
     </include>
 
     <include name="DialogInfo_Button">
-        <param name="back_size">160</param>
-        <param name="icon_size">40</param>
-        <param name="bordersize">-4</param>
-        <param name="itemgap">10</param>
+        <param name="back_size">320</param>
+        <param name="icon_size">80</param>
+        <param name="bordersize">-8</param>
+        <param name="itemgap">20</param>
         <param name="visible">true</param>
         <param name="vertical">true</param>
         <param name="textcolor">main_fg</param>
@@ -1051,8 +1051,8 @@
         <param name="include_tooltip">false</param>
         <param name="include_hintlabel">false</param>
         <param name="include_customwidth">false</param>
-        <param name="back_width">200</param>
-        <param name="icon_offset_x">-20</param>
+        <param name="back_width">400</param>
+        <param name="icon_offset_x">-40</param>
         <definition>
             <control type="$PARAM[control]" id="$PARAM[id]">
                 <include content="Object_Top" condition="$PARAM[vertical]">
@@ -1079,9 +1079,9 @@
                 <selectedcolor>00ffffff</selectedcolor>
                 <!-- <textcolor>$PARAM[textcolor]_$PARAM[nf_opacity]</textcolor>
                 <selectedcolor>$PARAM[textcolor]_$PARAM[nf_opacity]</selectedcolor> -->
-                <radiowidth>100</radiowidth>
-                <radioheight>14</radioheight>
-                <radioposy>56</radioposy>
+                <radiowidth>200</radiowidth>
+                <radioheight>28</radioheight>
+                <radioposy>112</radioposy>
 
                 <include content="DialogInfo_Button_RadioCheck" condition="$PARAM[radiocheck]">
                     <param name="color_nofocus">$PARAM[textcolor]_$PARAM[nf_opacity]</param>
@@ -1119,17 +1119,17 @@
                 </include>
 
                 <include content="Object_Top" condition="$PARAM[vertical]">
-                    <param name="top">-110</param>
+                    <param name="top">-220</param>
                 </include>
                 <include content="Object_Left" condition="$PARAM[vertical]">
-                    <param name="left">60</param>
+                    <param name="left">120</param>
                 </include>
 
                 <include content="Object_Top" condition="!$PARAM[vertical]">
-                    <param name="top">50</param>
+                    <param name="top">100</param>
                 </include>
                 <include content="Object_Left" condition="!$PARAM[vertical]">
-                    <param name="left">-100</param>
+                    <param name="left">-200</param>
                 </include>
 
 
@@ -1147,8 +1147,8 @@
 
                 <control type="group">
 
-                    <top>10</top>
-                    <animation effect="slide" start="0" end="0,-10" condition="$PARAM[include_hintlabel] + Control.HasFocus($PARAM[id])">Conditional</animation>
+                    <top>20</top>
+                    <animation effect="slide" start="0" end="0,-20" condition="$PARAM[include_hintlabel] + Control.HasFocus($PARAM[id])">Conditional</animation>
 
                     <include content="Object_Left" condition="$PARAM[include_customwidth]">
                         <param name="left">$PARAM[icon_offset_x]</param>
@@ -1186,8 +1186,8 @@
             <font>font_hint</font>
             <align>center</align>
             <aligny>top</aligny>
-            <textoffsetx>48</textoffsetx>
-            <textoffsety>84</textoffsety>
+            <textoffsetx>96</textoffsetx>
+            <textoffsety>168</textoffsety>
         </definition>
     </include>
 
@@ -1312,17 +1312,17 @@
     <include name="DialogInfo_VideoDetails">
         <definition>
             <control type="group">
-                <top>20</top>
-                <left>20</left>
-                <height>120</height>
+                <top>40</top>
+                <left>40</left>
+                <height>240</height>
                 <control type="group">
-                    <top>10</top>
-                    <height>110</height>
+                    <top>20</top>
+                    <height>220</height>
                     <control type="grouplist" id="9000">
                     <orientation>horizontal</orientation>
                     <top>0</top>
-                    <left>20</left>
-                    <height>110</height>
+                    <left>40</left>
+                    <height>220</height>
                     <itemgap>pill_gap</itemgap>
                     <ondown condition="!$EXP[Exp_DialogInfo_ShowRows]">5000</ondown>
                     <ondown condition="$EXP[Exp_DialogInfo_ShowRows]">5019</ondown>
@@ -1347,7 +1347,7 @@
                         <param name="id">4001</param>
                         <param name="control">button</param>
                         <param name="align">left</param>
-                        <param name="textoffsetx">40</param>
+                        <param name="textoffsetx">80</param>
                         <param name="textcolor">00ffffff</param>
                         <param name="focusedcolor">00ffffff</param>
                         <param name="selectedcolor">00ffffff</param>
@@ -1449,7 +1449,7 @@
 
                     </control>
                     <control type="group">
-                        <animation effect="slide" end="64,0" time="0" condition="Control.IsVisible(4006)">Conditional</animation>
+                        <animation effect="slide" end="128,0" time="0" condition="Control.IsVisible(4006)">Conditional</animation>
                         <include content="Animation_DialogInfo_ActionShift">
                             <param name="shift_xl">Control.HasFocus(4006)</param>
                         </include>
@@ -1464,28 +1464,28 @@
 
     <include name="DialogInfo_MusicDetails">
         <include content="_DialogInfo_MusicDetails">
-            <param name="left_group_width">480</param>
-            <param name="right">80</param>
+            <param name="left_group_width">960</param>
+            <param name="right">160</param>
         </include>
     </include>
     <include name="_DialogInfo_MusicDetails">
         <definition>
             <control type="group">
-                <top>15</top>
+                <top>30</top>
             </control>
 
             <control type="group">
-                <left>20</left>
-                <height>100</height>
+                <left>40</left>
+                <height>200</height>
 
                 <control type="group">
-                    <top>10</top>
-                    <height>80</height>
+                    <top>20</top>
+                    <height>160</height>
                     <control type="grouplist" id="9000">
                     <orientation>horizontal</orientation>
                     <top>0</top>
-                    <left>20</left>
-                    <height>80</height>
+                    <left>40</left>
+                    <height>160</height>
                     <itemgap>pill_gap</itemgap>
                     <ondown>5000</ondown>
                     <onup condition="$EXP[Exp_PlexHelper_IsData]">ActivateWindow(1113)</onup>
@@ -1494,7 +1494,7 @@
                     <include content="Button_DialogInfo_ActionPill">
                         <param name="id">4001</param>
                         <param name="align">left</param>
-                        <param name="textoffsetx">40</param>
+                        <param name="textoffsetx">80</param>
                         <param name="textcolor">00ffffff</param>
                         <param name="focusedcolor">00ffffff</param>
                         <param name="selectedcolor">00ffffff</param>
@@ -1558,14 +1558,14 @@
             <control type="group">
                 <left>0</left>
                 <right>$PARAM[right]</right>
-                <height>320</height>
+                <height>640</height>
 
                 <!-- Left Details -->
                 <control type="grouplist">
                     <orientation>vertical</orientation>
                     <itemgap>0</itemgap>
                     <width>$PARAM[left_group_width]</width>
-                    <height>320</height>
+                    <height>640</height>
                     <include content="Object_InfoCircle">
                         <param name="icon">resource://resource.images.arctic.fuse.3/extras/icons/genre.png</param>
                         <param name="role">$LOCALIZE[515]</param>
@@ -1599,7 +1599,7 @@
                 <control type="grouplist">
                     <orientation>vertical</orientation>
                     <itemgap>0</itemgap>
-                    <height>320</height>
+                    <height>640</height>
                     <left>$PARAM[left_group_width]</left>
                     <include content="Object_InfoCircle">
                         <param name="icon">resource://resource.images.arctic.fuse.3/extras/icons/cake-candles.png</param>

@@ -214,7 +214,7 @@ class PlexDiscoverSkinTests(unittest.TestCase):
 
     def test_skin_requires_the_pkc_release_with_discover_seasons(self):
         imports = {n.get("addon"): n.get("version") for n in ET.parse(SKIN_ROOT / "addon.xml").iter("import")}
-        self.assertEqual("4.3.1", imports["plugin.video.plexkodiconnect"])
+        self.assertEqual("4.4.0", imports["plugin.video.plexkodiconnect"])
 
 
 if __name__ == "__main__":

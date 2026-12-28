@@ -21,7 +21,7 @@
 
                 <!-- Left -->
                 <control type="group">
-                    <width>380</width>
+                    <width>760</width>
                     <control type="group">
                         <include>Size_Group_Head</include>
                         <include content="Part_HeadText">
@@ -49,7 +49,7 @@
                 </control>
 
                 <control type="group">
-                    <left>380</left>
+                    <left>760</left>
                     <include>Part_Panel</include>
                     <control type="group">
                         <include>Size_Group_Head</include>
@@ -59,16 +59,16 @@
                         <include>Part_CloseButton</include>
                         <control type="image">
                             <centerbottom>0</centerbottom>
-                            <height>1</height>
-                            <left>40</left>
-                            <right>40</right>
+                            <height>2</height>
+                            <left>80</left>
+                            <right>80</right>
                             <texture colordiffuse="$VAR[Color_DialogBorder]">common/white.png</texture>
                         </control>
                     </control>
                     <control type="group">
                         <include>Size_Group_Body</include>
                         <control type="group">
-                            <bottom>120</bottom>
+                            <bottom>240</bottom>
                             <include content="Part_PlotText">
                                 <param name="id">9903</param>
                             </include>
@@ -80,7 +80,7 @@
                             </include>
                         </control>
                         <control type="group">
-                            <height>120</height>
+                            <height>240</height>
                             <bottom>0</bottom>
                             <include content="Part_InfoText">
                                 <param name="label">$INFO[Control.GetLabel(9904)]</param>
@@ -88,10 +88,10 @@
                                 <param name="centerbottom">50%</param>
                             </include>
                             <control type="image" id="9905">
-                                <width>200</width>
-                                <right>40</right>
-                                <bottom>40</bottom>
-                                <height>40</height>
+                                <width>400</width>
+                                <right>80</right>
+                                <bottom>80</bottom>
+                                <height>80</height>
                                 <aspectratio align="right">keep</aspectratio>
                             </control>
                         </control>

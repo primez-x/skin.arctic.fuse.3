@@ -5,7 +5,7 @@
         <definition>
             <include content="List_Dialog">
                 <param name="id">$PARAM[id]</param>
-                <param name="item_height">128</param>
+                <param name="item_height">256</param>
                 <param name="itemlayout_include">List_Layout_Dialog_DetailedCheckmark</param>
                 <pagecontrol>$PARAM[scrollbarid]</pagecontrol>
                 <onright>$PARAM[scrollbarid]</onright>
@@ -32,15 +32,15 @@
         <include>Dimension_DialogMiniMenu</include>
         <include>Animation_BounceIn_Dialog</include>
         <!-- Half of the space each missing menu_row_h row leaves in the full menu (10 rows) -->
-        <animation effect="slide" start="0" end="0,32" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,9)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,64" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,8)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,96" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,7)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,128" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,6)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,160" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,5)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,192" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,4)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,224" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,3)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,256" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,2)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,288" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,1)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,64" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,9)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,128" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,8)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,192" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,7)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,256" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,6)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,320" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,5)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,384" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,4)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,448" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,3)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,512" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,2)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,576" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,1)">Conditional</animation>
     </include>
 
     <include name="DialogCustom_Resizer_Backing">

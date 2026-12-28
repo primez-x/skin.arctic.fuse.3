@@ -50,11 +50,11 @@
                         <control type="group">
                             <include>Size_Group_Body</include>
                             <control type="group">
-                                <bottom>70</bottom>
+                                <bottom>140</bottom>
                                 <include content="List_DialogSelect">
                                     <param name="id">120</param>
                                     <param name="itemlayout_include">Layout_DialogSubtitles</param>
-                                    <param name="item_height">140</param>
+                                    <param name="item_height">280</param>
                                     <param name="textcolor">dialog_fg</param>
                                     <onright>61</onright>
                                     <pagecontrol>61</pagecontrol>
@@ -68,7 +68,7 @@
                                 </include>
                             </control>
                             <control type="group">
-                                <height>80</height>
+                                <height>160</height>
                                 <bottom>0</bottom>
                                 <include content="Part_InfoText">
                                     <param name="include_hintlabel">false</param>

@@ -120,18 +120,18 @@
         <control type="group">
             <include>Size_Group_Head</include>
             <control type="group">
-                <bottom>-60</bottom>
+                <bottom>-120</bottom>
                 <include>Part_Line</include>
                 <control type="grouplist" id="9000">
                     <orientation>horizontal</orientation>
                     <ondown condition="Control.IsVisible(7001)">SetFocus(7001,0,absolute)</ondown>
                     <ondown condition="Control.IsVisible(61)">61</ondown>
                     <align>left</align>
-                    <left>40</left>
-                    <right>40</right>
-                    <height>55</height>
-                    <bottom>-5</bottom>
-                    <itemgap>40</itemgap>
+                    <left>80</left>
+                    <right>80</right>
+                    <height>110</height>
+                    <bottom>-10</bottom>
+                    <itemgap>80</itemgap>
                     <include>DialogCustomPlot_Items</include>
                 </control>
             </control>
@@ -142,7 +142,7 @@
         <control type="group">
             <include>Size_Group_Body</include>
             <control type="group">
-                <top>60</top>
+                <top>120</top>
                 <include content="List_DialogSelect">
                     <param name="id">7001</param>
                     <param name="textcolor">dialog_fg</param>
@@ -150,7 +150,7 @@
                     <param name="control">fixedlist</param>
                     <param name="include_detailed_labels">true</param>
                     <right>0</right>
-                    <bottom>40</bottom>
+                    <bottom>80</bottom>
                     <include>Size_Grouplist_Pad</include>
                     <focusposition>1</focusposition>
                     <movement>5</movement>
@@ -287,7 +287,7 @@
                 <include>Size_Group_Body</include>
                 <control type="group">
                     <include content="Object_Top" condition="$PARAM[include_top]">
-                        <param name="top">60</param>
+                        <param name="top">120</param>
                     </include>
                     <include content="Part_PlotText">
                         <param name="id">$PARAM[text_id]</param>
@@ -327,9 +327,9 @@
                 <!-- Visible Images Based On Availability -->
                 <control type="grouplist">
                     <orientation>vertical</orientation>
-                    <itemgap>40</itemgap>
+                    <itemgap>80</itemgap>
                     <control type="group">
-                        <height>720</height>
+                        <height>1440</height>
                         <visible>!String.IsEmpty(Control.GetLabel(99981))</visible>
                         <include content="Part_Box_Outline">
                             <control type="image">
@@ -339,7 +339,7 @@
                         </include>
                     </control>
                     <control type="group">
-                        <height>480</height>
+                        <height>960</height>
                         <visible>String.IsEmpty(Control.GetLabel(99981))</visible>
                         <visible>!String.IsEmpty(Control.GetLabel(99982))</visible>
                         <include content="Part_Box_Outline">
@@ -350,7 +350,7 @@
                         </include>
                     </control>
                     <control type="group">
-                        <height>200</height>
+                        <height>400</height>
                         <visible>String.IsEmpty(Control.GetLabel(99981))</visible>
                         <control type="image">
                             <aspectratio scalediffuse="false" aligny="center">keep</aspectratio>

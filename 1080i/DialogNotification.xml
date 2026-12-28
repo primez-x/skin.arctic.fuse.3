@@ -20,18 +20,18 @@
             <include content="Furniture_ItemIcon">
                 <param name="icon">resource://resource.images.arctic.fuse.3/extras/icons/comment-dots.png</param>
                 <param name="flipped">true</param>
-                <param name="right">15</param>
+                <param name="right">30</param>
                 <param name="visible">String.StartsWith(Control.GetLabel(400),Default)</param>
-                <param name="size">50</param>
+                <param name="size">100</param>
             </include>
             <include content="Furniture_ItemIcon">
                 <param name="icon">$INFO[Control.GetLabel(400)]</param>
                 <param name="icon_colordiffuse">white</param>
-                <param name="bordersize">2</param>
+                <param name="bordersize">4</param>
                 <param name="flipped">true</param>
-                <param name="right">15</param>
+                <param name="right">30</param>
                 <param name="visible">!String.StartsWith(Control.GetLabel(400),Default)</param>
-                <param name="size">50</param>
+                <param name="size">100</param>
             </include>
         </control>
 

@@ -100,8 +100,8 @@
 
                         <include content="Object_HitRect">
                             <param name="x">view_pad</param>
-                            <param name="y">586</param>
-                            <param name="w">1640</param>
+                            <param name="y">1172</param>
+                            <param name="w">3280</param>
                             <param name="h">view_poster_item_h</param>
                         </include>
 
@@ -179,9 +179,9 @@
             <include content="$PARAM[include_movement]">
                 <param name="id">$PARAM[id]</param>
             </include>
-            <left>40</left>
+            <left>80</left>
             <centertop>0</centertop>
-            <height>80</height>
+            <height>160</height>
             <onfocus>ClearProperty(AF3.WidgetContainer)</onfocus>
             <onfocus>ClearProperty(SpecialFolderPath)</onfocus>
             <onfocus condition="![$PARAM[overlay]]">ClearProperty(Background.ShowOverlay,Home)</onfocus>
@@ -201,8 +201,8 @@
                 <param name="font">font_mini</param>
                 <param name="hitrect_x">0</param>
                 <param name="hitrect_y">0</param>
-                <param name="hitrect_w">1080</param>
-                <param name="hitrect_h">120</param>
+                <param name="hitrect_w">2160</param>
+                <param name="hitrect_h">240</param>
                 <param name="detailed">true</param>
                 <include content="View_Combined_List_Horz_Selector_Content">
                     <param name="id">$PARAM[id]</param>
@@ -229,12 +229,12 @@
 
     <!-- List Layout -->
     <include name="View_ComboList_Loading_Item">
-        <param name="height">165</param>
-        <param name="width">284.44</param>
+        <param name="height">330</param>
+        <param name="width">568.88</param>
         <definition>
             <control type="group">
-                <top>40</top>
-                <left>40</left>
+                <top>80</top>
+                <left>80</left>
                 <height>$PARAM[height]</height>
                 <control type="group">
                     <width>$PARAM[width]</width>
@@ -246,35 +246,35 @@
 
                 <control type="group">
                     <left>$PARAM[width]</left>
-                    <top>-10</top>
+                    <top>-20</top>
                     <control type="group">
-                        <left>40</left>
-                        <top>20</top>
-                        <height>24</height>
+                        <left>80</left>
+                        <top>40</top>
+                        <height>48</height>
                         <width>40%</width>
                         <include content="Object_Control">
                             <param name="control">image</param>
                             <include content="Dimension_Padding">
-                                <param name="pad">-20</param>
+                                <param name="pad">-40</param>
                             </include>
-                            <bordersize>20</bordersize>
-                            <bordertexture colordiffuse="shadow_soft" border="32">common/widget_text_shadow_20.png</bordertexture>
-                            <texture colordiffuse="main_fg_12" border="12">common/widget_text.png</texture>
+                            <bordersize>40</bordersize>
+                            <bordertexture colordiffuse="shadow_soft" border="64">common/widget_text_shadow_20.png</bordertexture>
+                            <texture colordiffuse="main_fg_12" border="24">common/widget_text.png</texture>
                         </include>
                     </control>
                     <control type="group">
-                        <left>40</left>
-                        <top>70</top>
+                        <left>80</left>
+                        <top>140</top>
                         <bottom>0</bottom>
                         <width>80%</width>
                         <include content="Object_Control">
                             <param name="control">image</param>
                             <include content="Dimension_Padding">
-                                <param name="pad">-20</param>
+                                <param name="pad">-40</param>
                             </include>
-                            <bordersize>20</bordersize>
-                            <bordertexture colordiffuse="shadow_soft" border="32">common/widget_text_shadow_20.png</bordertexture>
-                            <texture colordiffuse="main_fg_12" border="12">common/widget_text.png</texture>
+                            <bordersize>40</bordersize>
+                            <bordertexture colordiffuse="shadow_soft" border="64">common/widget_text_shadow_20.png</bordertexture>
+                            <texture colordiffuse="main_fg_12" border="24">common/widget_text.png</texture>
                         </include>
                     </control>
                 </control>
@@ -283,7 +283,7 @@
     </include>
 
     <include name="View_ComboList_Include">
-        <param name="width">572</param>
+        <param name="width">1144</param>
         <definition>
 
             <control type="group">
@@ -294,8 +294,8 @@
 
                 <control type="group">
                     <width>$PARAM[width]</width>
-                    <top>130</top>
-                    <bottom>-5</bottom>
+                    <top>260</top>
+                    <bottom>-10</bottom>
 
                     <include content="List_DialogSelect">
                         <param name="id">52$PARAM[id]</param>
@@ -303,10 +303,10 @@
                         <param name="control">list</param>
                         <param name="itemlayout_include">Layout_MediaList</param>
                         <param name="variation">true</param>
-                        <param name="item_height">85</param>
+                        <param name="item_height">170</param>
 
-                        <left>-20</left>
-                        <right>-80</right>
+                        <left>-40</left>
+                        <right>-160</right>
 
                         <onleft>600</onleft>
                         <onright>53$PARAM[id]</onright>
@@ -328,23 +328,23 @@
                     <left>$PARAM[width]</left>
                     <control type="group">
 
-                        <top>88</top>
-                        <bottom>-45</bottom>
-                        <left>40</left>
-                        <right>-100</right>
+                        <top>176</top>
+                        <bottom>-90</bottom>
+                        <left>80</left>
+                        <right>-200</right>
                         <include content="View_ComboList_Expanded">
                             <param name="id">$PARAM[id]</param>
-                            <param name="variation">-8</param>
-                            <param name="item_height">225</param>
-                            <param name="misc">284.44</param>
+                            <param name="variation">-16</param>
+                            <param name="item_height">450</param>
+                            <param name="misc">568.88</param>
                             <param name="diffuse">diffuse/medialist_expanded_combined.png</param>
                             <onleft>52$PARAM[id]</onleft>
                             <onfocus>SetProperty(InfoPanel.FullSwitch,List,Home)</onfocus>
                         </include>
 
                         <control type="grouplist">
-                            <top>-20</top>
-                            <left>20</left>
+                            <top>-40</top>
+                            <left>40</left>
                             <orientation>vertical</orientation>
 
                             <animation type="Conditional" reversible="false" condition="Container(53$PARAM[id]).IsUpdating">
@@ -354,7 +354,7 @@
                                 <effect type="fade" start="100" end="0" time="0" delay="0" />
                             </animation>
 
-                            <itemgap>20</itemgap>
+                            <itemgap>40</itemgap>
 
                             <include>View_ComboList_Loading_Item</include>
                             <include>View_ComboList_Loading_Item</include>
@@ -465,15 +465,15 @@
     <!-- Combined List -->
     <include name="View_528_List_Combined">
         <control type="group">
-            <left>20</left>
-            <right>490</right>
-            <top>310</top>
-            <bottom>140</bottom>
+            <left>40</left>
+            <right>980</right>
+            <top>620</top>
+            <bottom>280</bottom>
             <visible>Control.IsVisible(528)</visible>
             <include content="View_ComboList_Expanded">
                 <param name="id">8</param>
-                <param name="item_height">205</param>
-                <param name="misc">248.88</param>
+                <param name="item_height">410</param>
+                <param name="misc">497.76</param>
                 <param name="diffuse">diffuse/landscape_w237_h133.png</param>
                 <onup>528</onup>
                 <ondown>SetFocus(538,0,absolute)</ondown>
@@ -481,9 +481,9 @@
                 <onfocus>SetProperty(InfoPanel.FullSwitch,List,Home)</onfocus>
             </include>
             <control type="grouplist">
-                <top>-20</top>
-                <left>20</left>
-                <right>-80</right>
+                <top>-40</top>
+                <left>40</left>
+                <right>-160</right>
                 <orientation>vertical</orientation>
 
                 <animation type="Conditional" reversible="false" condition="Container(538).IsUpdating">
@@ -493,24 +493,24 @@
                     <effect type="fade" start="100" end="0" time="0" delay="0" />
                 </animation>
 
-                <itemgap>25</itemgap>
+                <itemgap>50</itemgap>
 
                 <include content="View_ComboList_Loading_Item">
-                    <param name="height">140</param>
-                    <param name="width">248.88</param>
+                    <param name="height">280</param>
+                    <param name="width">497.76</param>
                 </include>
                 <include content="View_ComboList_Loading_Item">
-                    <param name="height">140</param>
-                    <param name="width">248.88</param>
+                    <param name="height">280</param>
+                    <param name="width">497.76</param>
                 </include>
                 <include content="View_ComboList_Loading_Item">
-                    <param name="height">140</param>
-                    <param name="width">248.88</param>
+                    <param name="height">280</param>
+                    <param name="width">497.76</param>
                 </include>
             </control>
         </control>
         <control type="group">
-            <bottom>180</bottom>
+            <bottom>360</bottom>
             <right>view_pad</right>
             <control type="group">
                 <visible>!Container(538).IsUpdating</visible>
@@ -547,8 +547,8 @@
 
     <include name="View_Combined_Row_Horz_Selector">
         <control type="group">
-            <top>520</top>
-            <height>40</height>
+            <top>1040</top>
+            <height>80</height>
             <control type="group">
                 <left>view_pad</left>
                 <include>View_Line_Divider</include>
@@ -585,8 +585,8 @@
 
     <include name="View_Combined_List_Horz_Selector">
         <control type="group">
-            <top>260</top>
-            <height>40</height>
+            <top>520</top>
+            <height>80</height>
             <control type="group">
                 <left>view_pad</left>
                 <include>View_Line_Divider</include>

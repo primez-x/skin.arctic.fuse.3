@@ -17,8 +17,8 @@
                 <visible>Integer.IsEqual(Container(11).NumItems,0)</visible>
                 <include>Object_ItemBack</include>
                 <control type="image">
-                    <width>128</width>
-                    <height>128</height>
+                    <width>256</width>
+                    <height>256</height>
                     <centerleft>50%</centerleft>
                     <centertop>50%</centertop>
                     <texture colordiffuse="panel_fg_70">resource://resource.images.arctic.fuse.3/extras/icons/image.png</texture>
@@ -36,10 +36,10 @@
             </include>
 
             <control type="button" id="4000">
-                <top>340</top>
-                <left>60</left>
-                <height>80</height>
-                <width>440</width>
+                <top>680</top>
+                <left>120</left>
+                <height>160</height>
+                <width>880</width>
                 <onup>11</onup>
                 <texturenofocus />
                 <onclick>NextChannelGroup</onclick>

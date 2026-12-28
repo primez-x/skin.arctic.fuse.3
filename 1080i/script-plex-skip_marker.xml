@@ -9,19 +9,19 @@
 
     <controls>
         <control type="group">
-            <left>60</left>
-            <bottom>60</bottom>
-            <height>60</height>
+            <left>120</left>
+            <bottom>120</bottom>
+            <height>120</height>
             <width>auto</width>
 
             <control type="button" id="3002">
                 <width>auto</width>
-                <minwidth>180</minwidth>
-                <maxwidth>500</maxwidth>
+                <minwidth>360</minwidth>
+                <maxwidth>1000</maxwidth>
                 <height>100%</height>
                 
-                <texturefocus border="30" colordiffuse="panel_bg_100">common/dialog.png</texturefocus>
-                <texturenofocus border="30" colordiffuse="panel_bg_70">common/dialog.png</texturenofocus>
+                <texturefocus border="60" colordiffuse="panel_bg_100">common/dialog.png</texturefocus>
+                <texturenofocus border="60" colordiffuse="panel_bg_70">common/dialog.png</texturenofocus>
                 
                 <label>[COLOR 00000000]     [/COLOR]$INFO[Window.Property(marker_message)]</label>
                 
@@ -32,14 +32,14 @@
                 <align>left</align>
                 <aligny>center</aligny>
                 
-                <textoffsetx>20</textoffsetx>
+                <textoffsetx>40</textoffsetx>
             </control>
 
             <control type="image">
                 <left>0</left>
                 <centertop>50%</centertop>
-                <width>60</width>
-                <height>60</height>
+                <width>120</width>
+                <height>120</height>
                 <texture colordiffuse="panel_fg_70">resource://resource.images.arctic.fuse.3/extras/icons/forward-step.png</texture>
                 <visible>!Control.HasFocus(3002)</visible>
             </control>
@@ -47,8 +47,8 @@
             <control type="image">
                 <left>0</left>
                 <centertop>50%</centertop>
-                <width>60</width>
-                <height>60</height>
+                <width>120</width>
+                <height>120</height>
                 <texture colordiffuse="$VAR[ColorSelected]">resource://resource.images.arctic.fuse.3/extras/icons/forward-step.png</texture>
                 <visible>Control.HasFocus(3002)</visible>
             </control>

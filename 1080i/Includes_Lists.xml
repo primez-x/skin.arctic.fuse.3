@@ -55,22 +55,22 @@
     </include>
 
     <include name="List_EPGGrid">
-        <param name="programheight">80</param>
-        <param name="programwidth">480</param>
-        <param name="channelheight">80</param>
-        <param name="channelwidth">420</param>
-        <param name="rulerheight">55</param>
-        <param name="rulerdateheight">105</param>
+        <param name="programheight">160</param>
+        <param name="programwidth">960</param>
+        <param name="channelheight">160</param>
+        <param name="channelwidth">840</param>
+        <param name="rulerheight">110</param>
+        <param name="rulerdateheight">210</param>
         <param name="include_channels">Layout_PVRGuide_Channels</param>
         <param name="include_programs">Layout_PVRGuide_Programs</param>
         <param name="include_ruler">Layout_PVRGuide_Ruler</param>
         <param name="channelbottom">0</param>
-        <param name="channelright">20</param>
+        <param name="channelright">40</param>
         <param name="rulerunit">6</param>
         <param name="timeblocks">24</param>
         <param name="programs_left">0</param>
-        <param name="programs_left_text">40</param>
-        <param name="programs_left_text_slide">70</param>
+        <param name="programs_left_text">80</param>
+        <param name="programs_left_text_slide">140</param>
         <definition>
             <control type="epggrid" id="$PARAM[id]">
                 <nested />
@@ -143,8 +143,8 @@
     </include>
 
     <include name="List_SettingsWidget">
-        <param name="item_h">120</param>
-        <param name="itemlayout_h">175</param>
+        <param name="item_h">240</param>
+        <param name="itemlayout_h">350</param>
         <param name="detailed">false</param>
         <param name="itemlayout_include">Layout_SettingsSelect</param>
         <param name="control">panel</param>
@@ -210,10 +210,10 @@
     </include>
 
     <include name="List_IconBrowser">
-        <param name="item_w">520</param>
-        <param name="item_h">140</param>
-        <param name="itemlayout_w">560</param>
-        <param name="itemlayout_h">180</param>
+        <param name="item_w">1040</param>
+        <param name="item_h">280</param>
+        <param name="itemlayout_w">1120</param>
+        <param name="itemlayout_h">360</param>
         <definition>
             <include content="List_Core">
                 <param name="orientation">vertical</param>
@@ -225,8 +225,8 @@
                 <param name="itemlayout_h">$PARAM[itemlayout_h]</param>
                 <param name="itemlayout_include">Layout_IconBrowser</param>
                 <param name="detailed">$PARAM[detailed]</param>
-                <param name="offset_y">40</param>
-                <param name="offset_x">40</param>
+                <param name="offset_y">80</param>
+                <param name="offset_x">80</param>
                 <nested />
             </include>
         </definition>
@@ -234,8 +234,8 @@
 
     <include name="List_AddonCategories">
         <param name="itemlayout_include">Layout_Iconic</param>
-        <param name="width">440</param>
-        <param name="height">80</param>
+        <param name="width">880</param>
+        <param name="height">160</param>
         <param name="detailed">false</param>
         <param name="orientation">vertical</param>
         <param name="control">list</param>
@@ -416,9 +416,9 @@
                 <param name="control">wraplist</param>
                 <param name="id">$PARAM[id]</param>
                 <param name="item_w">view_banner_item_w</param>
-                <param name="item_h">750</param>
+                <param name="item_h">1500</param>
                 <param name="itemlayout_w">view_banner_itemlayout_w</param>
-                <param name="itemlayout_h">790</param>
+                <param name="itemlayout_h">1580</param>
                 <param name="itemlayout_include">Layout_Gallery</param>
                 <param name="focusedlayout_dynamic">$PARAM[focusedlayout_dynamic]</param>
                 <param name="offset_y">$PARAM[offset_y]</param>
@@ -640,12 +640,12 @@
 
     <include name="List_ButtonMenu_Row">
         <param name="control">list</param>
-        <param name="itemlayout_w">240</param>
+        <param name="itemlayout_w">480</param>
         <param name="font">font_mini_bold</param>
         <param name="color_fo">main_fg_100</param>
         <param name="color_nf">main_fg_30</param>
         <param name="altfocus">false</param>
-        <param name="offset_x">40</param>
+        <param name="offset_x">80</param>
         <param name="hidden_button">Include_Empty</param>
         <param name="hidden_button_enabled">false</param>
         <param name="backing">false</param>
@@ -661,20 +661,20 @@
                 </include>
                 <orientation>horizontal</orientation>
                 <scrolltime tween="quadratic">400</scrolltime>
-                <itemlayout height="120" width="$PARAM[itemlayout_w]">
+                <itemlayout height="240" width="$PARAM[itemlayout_w]">
                     <control type="group">
                         <animation effect="fadediffuse" start="FFFFFFFF" end="FFFF0000" condition="String.IsEqual(ListItem.Property(disabled),True)">Conditional</animation>
                         <left>$PARAM[offset_x]</left>
                         <right>-$PARAM[offset_x]</right>
-                        <height>120</height>
+                        <height>240</height>
 
                         <control type="group">
-                            <right>40</right>
-                            <height>40</height>
+                            <right>80</right>
+                            <height>80</height>
                             <centertop>50%</centertop>
                             <control type="label">
-                                <height>20</height>
-                                <centertop>18</centertop>
+                                <height>40</height>
+                                <centertop>36</centertop>
                                 <aligny>center</aligny>
                                 <align>center</align>
                                 <font>$PARAM[font]</font>
@@ -684,7 +684,7 @@
                         </control>
                     </control>
                 </itemlayout>
-                <focusedlayout height="120" width="$PARAM[itemlayout_w]">
+                <focusedlayout height="240" width="$PARAM[itemlayout_w]">
                     <include content="$PARAM[hidden_button]" condition="$PARAM[hidden_button_enabled]">
                         <param name="id">$PARAM[id]</param>
                         <param name="prefix">$PARAM[hidden_button_prefix]</param>
@@ -692,10 +692,10 @@
                     <control type="group">
                         <left>$PARAM[offset_x]</left>
                         <right>-$PARAM[offset_x]</right>
-                        <height>120</height>
+                        <height>240</height>
                         <control type="group">
-                            <right>40</right>
-                            <height>40</height>
+                            <right>80</right>
+                            <height>80</height>
                             <centertop>50%</centertop>
                             <visible>![Control.HasFocus($PARAM[id]) | $PARAM[altfocus]]</visible>
                             <animation effect="fadediffuse" start="FFFFFFFF" end="FFFF0000" condition="String.IsEqual(ListItem.Property(disabled),True)">Conditional</animation>
@@ -703,8 +703,8 @@
                             <control type="group">
                                 <visible>$PARAM[label_fo]</visible>
                                 <control type="label">
-                                    <height>20</height>
-                                    <centertop>18</centertop>
+                                    <height>40</height>
+                                    <centertop>36</centertop>
                                     <aligny>center</aligny>
                                     <align>center</align>
                                     <font>$PARAM[font]</font>
@@ -714,10 +714,10 @@
                                 <control type="group">
                                     <control type="image">
                                         <include>Texture_Highlight_Scrollbar_V</include>
-                                        <height>8</height>
-                                        <width>40</width>
+                                        <height>16</height>
+                                        <width>80</width>
                                         <centerleft>50%</centerleft>
-                                        <centerbottom>-5</centerbottom>
+                                        <centerbottom>-10</centerbottom>
                                         <visible>$PARAM[underline]</visible>
                                     </control>
                                 </control>
@@ -725,8 +725,8 @@
                             <control type="group">
                                 <visible>![$PARAM[label_fo]]</visible>
                                 <control type="label">
-                                    <height>20</height>
-                                    <centertop>18</centertop>
+                                    <height>40</height>
+                                    <centertop>36</centertop>
                                     <aligny>center</aligny>
                                     <align>center</align>
                                     <font>$PARAM[font]</font>
@@ -736,18 +736,18 @@
                             </control>
                         </control>
                         <control type="group">
-                            <right>40</right>
-                            <height>40</height>
+                            <right>80</right>
+                            <height>80</height>
                             <visible>[Control.HasFocus($PARAM[id]) | $PARAM[altfocus]]</visible>
                             <centertop>50%</centertop>
                             <control type="image">
-                                <left>-20</left>
-                                <right>-20</right>
+                                <left>-40</left>
+                                <right>-40</right>
                                 <include>Texture_Menu_Highlight_Row</include>
                             </control>
                             <control type="label">
-                                <height>20</height>
-                                <centertop>18</centertop>
+                                <height>40</height>
+                                <centertop>36</centertop>
                                 <aligny>center</aligny>
                                 <align>center</align>
                                 <font>$PARAM[font]</font>

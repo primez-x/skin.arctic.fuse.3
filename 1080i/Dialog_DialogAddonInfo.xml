@@ -48,30 +48,30 @@
                             <control type="grouplist">
                                 <include>Size_Group_PlotText</include>
                                 <orientation>vertical</orientation>
-                                <itemgap>20</itemgap>
+                                <itemgap>40</itemgap>
                                 <pagecontrol>61</pagecontrol>
                                 <control type="label">
                                     <font>font_midi_bold</font>
-                                    <height>40</height>
+                                    <height>80</height>
                                     <textcolor>main_fg_90</textcolor>
                                     <label>$LOCALIZE[20037]</label>
                                 </control>
                                 <control type="group">
-                                    <top>10</top>
-                                    <height>210</height>
+                                    <top>20</top>
+                                    <height>420</height>
                                     <include content="Part_Box_Outline">
                                         <left>0</left>
-                                        <height>220</height>
-                                        <width>220</width>
+                                        <height>440</height>
+                                        <width>440</width>
                                         <control type="image">
                                             <aspectratio scalediffuse="false">keep</aspectratio>
                                             <texture background="true" diffuse="diffuse/square_w217_h217.png">$INFO[ListItem.Icon]</texture>
                                         </control>
                                     </include>
                                     <control type="grouplist">
-                                        <left>260</left>
-                                        <bottom>-10</bottom>
-                                        <itemgap>20</itemgap>
+                                        <left>520</left>
+                                        <bottom>-20</bottom>
+                                        <itemgap>40</itemgap>
                                         <orientation>vertical</orientation>
                                         <include content="Part_AddonDetails">
                                             <param name="icon">resource://resource.images.arctic.fuse.3/extras/icons/id-card.png</param>
@@ -92,9 +92,9 @@
                                     </control>
                                 </control>
                                 <control type="label">
-                                    <top>40</top>
+                                    <top>80</top>
                                     <font>font_midi_bold</font>
-                                    <height>40</height>
+                                    <height>80</height>
                                     <textcolor>main_fg_90</textcolor>
                                     <label>$LOCALIZE[21821]</label>
                                     <visible>!String.IsEmpty(ListItem.AddonDescription)</visible>
@@ -107,9 +107,9 @@
                                     <visible>!String.IsEmpty(ListItem.AddonDescription)</visible>
                                 </control>
                                 <control type="label">
-                                    <top>40</top>
+                                    <top>80</top>
                                     <font>font_midi_bold</font>
-                                    <height>40</height>
+                                    <height>80</height>
                                     <textcolor>main_fg_90</textcolor>
                                     <label>$LOCALIZE[29916]</label>
                                     <visible>!String.IsEmpty(ListItem.AddonNews)</visible>

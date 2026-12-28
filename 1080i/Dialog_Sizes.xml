@@ -2,17 +2,17 @@
 <includes>
 
 
-    <constant name="-constant_group_small_slide">-160</constant>
-    <constant name="constant_group_small_slide">160</constant>
-    <constant name="-constant_group_small_w">-320</constant>
-    <constant name="constant_group_small_w">320</constant>
-    <constant name="-constant_group_large_w">-560</constant>
-    <constant name="constant_group_large_w">560</constant>
-    <constant name="constant_grouplist_pad">20</constant>
-    <constant name="constant_dialog_header_right">120</constant>
-    <constant name="constant_dialog_top">120</constant>
-    <constant name="-constant_dialog_top">-120</constant>
-    <constant name="constant_addonsettings_category_w">280</constant>
+    <constant name="-constant_group_small_slide">-320</constant>
+    <constant name="constant_group_small_slide">320</constant>
+    <constant name="-constant_group_small_w">-640</constant>
+    <constant name="constant_group_small_w">640</constant>
+    <constant name="-constant_group_large_w">-1120</constant>
+    <constant name="constant_group_large_w">1120</constant>
+    <constant name="constant_grouplist_pad">40</constant>
+    <constant name="constant_dialog_header_right">240</constant>
+    <constant name="constant_dialog_top">240</constant>
+    <constant name="-constant_dialog_top">-240</constant>
+    <constant name="constant_addonsettings_category_w">560</constant>
 
 	<include name="Size_Grouplist_Pad">
         <left>constant_grouplist_pad</left>
@@ -71,10 +71,10 @@
     </include>
 
     <include name="Size_Group_PlotText">
-        <top>32</top>
-        <bottom>30</bottom>
-        <right>40</right>
-        <left>40</left>
+        <top>64</top>
+        <bottom>60</bottom>
+        <right>80</right>
+        <left>80</left>
     </include>
 
     <include name="Size_SlideOver_Conditional_Buttons">

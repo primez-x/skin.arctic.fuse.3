@@ -22,9 +22,9 @@
                     <left>view_pad</left>
                     <right>view_pad</right>
                     <control type="grouplist" id="6091">
-                        <centerbottom>80</centerbottom>
-                        <height>120</height>
-                        <left>-20</left>
+                        <centerbottom>160</centerbottom>
+                        <height>240</height>
+                        <left>-40</left>
                         <orientation>horizontal</orientation>
                         <itemgap>osd_itemgap</itemgap>
                         <onleft>6008</onleft>
@@ -108,9 +108,9 @@
 
                     <!-- Right Side Buttons -->
                     <control type="grouplist" id="6092">
-                        <centerbottom>80</centerbottom>
-                        <height>120</height>
-                        <right>-20</right>
+                        <centerbottom>160</centerbottom>
+                        <height>240</height>
+                        <right>-40</right>
                         <orientation>horizontal</orientation>
                         <itemgap>osd_itemgap</itemgap>
                         <align>right</align>
@@ -189,11 +189,11 @@
             <control type="group">
                 <left>view_osd_l</left>
                 <right>view_osd_r</right>
-                <height>112</height>
-                <centerbottom>180</centerbottom>
+                <height>224</height>
+                <centerbottom>360</centerbottom>
                 <control type="group">
-                    <left>-56</left>
-                    <right>-56</right>
+                    <left>-112</left>
+                    <right>-112</right>
                     <control type="progress">
                         <texturebg colordiffuse="00ffffff">progress/slider_bg.png</texturebg>
                         <righttexture colordiffuse="panel_fg_100">progress/slider_nib.png</righttexture>
