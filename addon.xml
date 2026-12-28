@@ -1,4 +1,4 @@
-<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.13.0">
+<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.13.1">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
         <import addon="xbmc.python" version="3.0.0" />
@@ -38,7 +38,10 @@
         <license>Creative Commons Attribution Non-Commercial Share-Alike 4.0</license>
         <forum />
         <source>https://github.com/primez-x/skin.arctic.fuse.3</source>
-        <news>v4.13.0
+        <news>v4.13.1
+- Make the Plex Watchlist badge on posters easy to see: a larger bookmark on a yellow circle. The favourites heart gets a red circle in the same style.
+
+v4.13.0
 - Type on the Search page with a full key grid (letters, digits, space, backspace, clear) instead of the letter strip. Two quick letters from the same phone key, such as H and I, both arrive.
 - Search faster: only the selected tab searches while you type. The old results stay until the new results arrive, and new results start at the first title.
 - Keep all search tabs in place. The Plex tabs come first with short names, and your library tabs are My Movies and My TV Shows. The saved tabs change once.

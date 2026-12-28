@@ -623,7 +623,7 @@ class PlexSkinContracts(unittest.TestCase):
             params = {node.get("name"): node.text for node in badge.findall("param")}
             slots[(params["kind"], params["type"])] = params.get("top", "0")
         self.assertEqual({("Watchlist", "movie"): "0", ("Watchlist", "tvshow"): "0",
-                          ("Favourites", "movie"): "48", ("Favourites", "tvshow"): "48",
+                          ("Favourites", "movie"): "64", ("Favourites", "tvshow"): "64",
                           ("Favourites", "season"): "0", ("Favourites", "episode"): "0"}, slots)
         badge = root.find("include[@name='Object_PlexMembershipBadge']")
         self.assertEqual("$PARAM[top]", badge.findtext("definition/control/top"))
