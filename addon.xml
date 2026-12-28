@@ -1,9 +1,9 @@
-<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.19.0">
+<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.19.1">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
         <import addon="xbmc.python" version="3.0.0" />
-        <import addon="plugin.video.plexkodiconnect" version="4.3.0" />
-        <import addon="script.plexhelper" version="1.0.0" />
+        <import addon="plugin.video.plexkodiconnect" version="4.3.1" />
+        <import addon="script.plexhelper" version="1.0.1" />
         <import addon="script.skinvariables" version="2.2.2.1" />
         <import addon="script.cu.lrclyrics" version="6.7.7" />
         <import addon="script.texturemaker" version="0.2.9" />
@@ -38,7 +38,12 @@
         <license>Creative Commons Attribution Non-Commercial Share-Alike 4.0</license>
         <forum />
         <source>https://github.com/primez-x/skin.arctic.fuse.3</source>
-        <news>v4.19.0
+        <news>v4.19.1
+- Fill the download ring in steps of 1 percent.
+- Draw icons and rounded corners from exact shapes, without uneven edges.
+- Fix the genre colours in the TV guide, which were too large.
+
+v4.19.0
 - Show the search and the download of a Watchlist title on its poster: a comet while Radarr or Sonarr searches, then a ring that fills. Needs the Plex Helper server.
 - A show from Plex Discover has the Episodes, Cast and Seasons rows of a library show, with the same badges on each season and episode.
 - Sharper images on a 4K screen: the badges, player buttons, icons and rounded corners have twice the pixels. All badge rings have the same width.
