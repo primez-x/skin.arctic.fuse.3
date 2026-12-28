@@ -320,10 +320,6 @@ msgctxt "#31063"
 msgid "Watched episodes"
 msgstr "Episódios assistidos"
 
-msgctxt "#31064"
-msgid "Awards"
-msgstr "Prêmios"
-
 msgctxt "#31065"
 msgid "Creator"
 msgstr "Criador"
@@ -1175,10 +1171,6 @@ msgid "Played"
 msgstr "Reproduzido"
 
 #: /1080i/Includes_Labels.xml
-msgctxt "#31284"
-msgid "Discover movies and tvshows on TMDb."
-msgstr "Descobrir filmes e séries no TMDb."
-
 msgctxt "#31285"
 msgid "Classification (MPAA)"
 msgstr "Classificação (MPAA)"
@@ -1717,10 +1709,6 @@ msgid "Video OSD"
 msgstr "OSD no Vídeo"
 
 #: /1080i/SkinSettings.xml
-msgctxt "#31435"
-msgid "TMDbHelper lookups"
-msgstr "Pesquisas TMDbHelper"
-
 #: /1080i/Includes_Labels.xml
 msgctxt "#31438"
 msgid "Simple"

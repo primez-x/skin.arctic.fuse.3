@@ -320,10 +320,6 @@ msgctxt "#31063"
 msgid "Watched episodes"
 msgstr "Megnézett részek"
 
-msgctxt "#31064"
-msgid "Awards"
-msgstr "Díjak"
-
 msgctxt "#31065"
 msgid "Creator"
 msgstr "Rendező"
@@ -1119,10 +1115,6 @@ msgid "Played"
 msgstr "Lejátszva"
 
 #: /1080i/Includes_Labels.xml
-msgctxt "#31284"
-msgid "Discover movies and tvshows on TMDb."
-msgstr "Fedezz fel filmeket és sorozatokat a TMDb-n."
-
 msgctxt "#31285"
 msgid "Classification (MPAA)"
 msgstr "Minősítés (MPAA)"
@@ -1661,10 +1653,6 @@ msgid "Video OSD"
 msgstr "Videó OSD"
 
 #: /1080i/SkinSettings.xml
-msgctxt "#31435"
-msgid "TMDbHelper lookups"
-msgstr "TMDbHelper keresések"
-
 #: /1080i/Includes_Labels.xml
 msgctxt "#31438"
 msgid "Simple"

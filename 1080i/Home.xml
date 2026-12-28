@@ -6,8 +6,6 @@
     <!-- Each Skin.Set* call saves guisettings.xml, so only write a value that differs.
          A condition cannot hold the "|" of the window ID list, so Init.HomeVersion
          stamps that list once per skin version. -->
-    <onload condition="!Skin.String(TMDbHelper.Corner.Radius,20)">Skin.SetString(TMDbHelper.Corner.Radius,20)</onload>
-    <onload condition="!String.IsEqual(Skin.String(Init.HomeVersion),System.AddonVersion(skin.arctic.fuse.3))">Skin.SetString(TMDbHelper.UseLocalWindowIDs,10000|11101|11102|11103|11104|11105|11106|11107|11108|11109|11110)</onload>
     <onload condition="!String.IsEqual(Skin.String(Init.HomeVersion),System.AddonVersion(skin.arctic.fuse.3))">Skin.SetString(Init.HomeVersion,$INFO[System.AddonVersion(skin.arctic.fuse.3)])</onload>
     <include>Action_ButtonMenu_Onload</include>
     <include>Action_BuildShortcuts_OnLoad</include>

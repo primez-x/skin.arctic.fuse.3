@@ -28,10 +28,8 @@
                         "String.IsEmpty(Window.Property(ReloadDone))",
                         "!Skin.HasSetting(DefaultConfig.InitDone)"],
                     "value": [
-                        "Skin.SetBool(TMDbHelper.EnableData)",
-                        "Skin.SetBool(TMDbHelper.EnableCrop)",
-                        "Skin.SetBool(TMDbHelper.EnableBlur)",
-                        "Skin.SetBool(TMDbHelper.Service)",
+                        "Skin.SetBool(PlexHelper.EnableCrop)",
+                        "Skin.SetBool(PlexHelper.EnableBlur)",
                         "Skin.SetString(Background.DialogImage,Adaptive)",
                         "Skin.SetString(Background.Image,resource://resource.images.arctic.fuse.3/extras/backgrounds/blur/purple_blur.jpg)",
                         "Skin.SetString(HomeSwitcher.1107.Toggle,true)",
@@ -41,34 +39,6 @@
                         "Skin.SetString(HomeSwitcher.Home.Spotlight.Label,Random Movies)",
                         "Skin.SetBool(DefaultConfig.InitDone)"
                     ]
-                }],
-                [{
-                    "rules": ["!Skin.HasSetting(TMDbHelper.UseLocalWidgetContainer)"],
-                    "value": "Skin.SetBool(TMDbHelper.UseLocalWidgetContainer)"
-                }],
-                [{
-                    "rules": ["!Skin.HasSetting(TMDbHelper.DisableExtendedProperties)"],
-                    "value": "Skin.SetBool(TMDbHelper.DisableExtendedProperties)"
-                }],
-                [{
-                    "rules": ["!Skin.HasSetting(TMDbHelper.EnableCurrentWindowImages)"],
-                    "value": "Skin.SetBool(TMDbHelper.EnableCurrentWindowImages)"
-                }],
-                [{
-                    "rules": ["!Skin.HasSetting(TMDbHelper.DirectCallAuto)"],
-                    "value": "Skin.SetBool(TMDbHelper.DirectCallAuto)"
-                }],
-                [{
-                    "rules": ["!String.IsEmpty(Skin.String(TMDbHelper.MonitorContainer))"],
-                    "value": "Skin.Reset(TMDbHelper.MonitorContainer)"
-                }],
-                [{
-                    "rules": ["Skin.HasSetting(TMDbHelper.DisableArtwork)"],
-                    "value": "Skin.Reset(TMDbHelper.DisableArtwork)"
-                }],
-                [{
-                    "rules": ["!Skin.String(TMDbHelper.Corner.Radius,20)"],
-                    "value": "Skin.SetString(TMDbHelper.Corner.Radius,20)"
                 }],
 
                 [{
@@ -135,7 +105,7 @@
                 }],
                 [{
                     "rules": ["String.IsEmpty(Skin.String(CustomRating.Movies.Item02))"],
-                    "value": "Skin.SetString(CustomRating.Movies.Item02,Metacritic)"
+                    "value": "Skin.SetString(CustomRating.Movies.Item02,RottenTomatoesCritic)"
                 }],
                 [{
                     "rules": ["String.IsEmpty(Skin.String(CustomRating.TVShows.Item01))"],
@@ -143,7 +113,7 @@
                 }],
                 [{
                     "rules": ["String.IsEmpty(Skin.String(CustomRating.TVShows.Item02))"],
-                    "value": "Skin.SetString(CustomRating.TVShows.Item02,Metacritic)"
+                    "value": "Skin.SetString(CustomRating.TVShows.Item02,RottenTomatoesCritic)"
                 }],
                 [{
                     "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.Home.Mode))"],
@@ -197,12 +167,8 @@
                     "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.1108.Mode))"],
                     "value": "Skin.SetString(HomeSwitcher.1108.Mode,Wall)"
                 }],
-                [{
-                    "rules": ["Skin.HasSetting(TMDbHelper.Service)", "!Skin.HasSetting(TMDbHelper.EnableData)"],
-                    "value": "Skin.SetBool(TMDbHelper.EnableData)"
-                }],
                 "SetProperty(InitStatus,Reticulating Splines,1198)",
-                "RunScript(plugin.video.themoviedb.helper,blur_image={var_image_simplebackground},prefix=SimpleBackground)"
+                "SetProperty(AF3.SimpleBackground,{var_image_simplebackground},Home)"
             ]
         }],
 

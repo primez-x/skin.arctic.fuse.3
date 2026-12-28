@@ -55,6 +55,36 @@ class PlexSourceMigrationTests(unittest.TestCase):
         self.assertTrue(callable(getattr(self.service, "_migrate_plex_sources", None)), "Plex profile migration is absent")
         return self.service._migrate_plex_sources()[0]
 
+    def test_plex_only_removes_unmapped_nodes_and_keeps_preferences_once(self):
+        old = "plugin://plugin.video.themoviedb.helper/?info="
+        path = self.nodes / "custom.json"
+        menu = [{"label": "Keep", "widgets": [{"path": old + "random_keyword"},
+                                                {"path": "DefaultSearch-TMDBPeople"},
+                                                {"path": "videodb://movies/"}]},
+                {"path": "RunPlugin(" + old + "trakt_list)"}]
+        path.write_text(json.dumps(menu))
+        self.write_settings({"tmdbhelper.enableblur": "false", "TMDbHelper.EnableCrop": "true",
+                             "TMDbHelper.Blur.Size": "720", "TMDbHelper.DisableRatings": "true",
+                             "TMDbHelper.Service": "true", "other": "safe"})
+        self.assertTrue(self.service._migrate_plex_only())
+        self.assertEqual([{"label": "Keep", "widgets": [{"path": "DefaultSearch-PlexPeople"},
+                                                        {"path": "videodb://movies/"}]}], json.loads(path.read_text()))
+        self.assertEqual(menu, json.loads(Path(str(path) + ".before-plex-only").read_text()))
+        self.assertEqual("true", self.values["PlexHelper.EnableCrop"])
+        self.assertEqual("true", self.values["PlexHelper.DisableRatings"])
+        self.assertEqual("720", self.values["PlexHelper.Blur.Size"])
+        self.assertIn("Skin.Reset(PlexHelper.EnableBlur)", self.commands)
+        self.assertEqual("", self.values["TMDbHelper.Service"])
+        self.assertEqual("safe", self.values["other"])
+        self.commands.clear()
+        self.assertFalse(self.service._migrate_plex_only())
+        self.assertEqual([], self.commands)
+
+    def test_plex_only_does_not_mark_partial_migration(self):
+        (self.nodes / "invalid.json").write_text("[")
+        self.service._migrate_plex_only()
+        self.assertNotIn("Migration.PlexOnly", self.values)
+
     def test_all_six_rating_slots_migrate_and_second_run_has_no_commands(self):
         slots = [f"CustomRating.{content}.Item{index:02}" for content in ("Movies", "TVShows") for index in (1, 2, 3)]
         self.write_settings(dict.fromkeys(slots, "Trakt"))
@@ -249,7 +279,7 @@ class PlexSourceMigrationTests(unittest.TestCase):
         self.write_settings({"CustomRating.Movies.Item01": "Trakt"})
         self.prepare_startup()
         active, sibling = self.nodes / "a.json", self.nodes / "b.json"
-        original = json.dumps({"path": "DefaultSearch-TMDBListsTrakt", "label": "Old List"})
+        original = json.dumps({"path": "DefaultSearch-PlexLists", "label": "Old List"})
         active.write_text(original)
         sibling.write_text(original)
         rollback = active.with_name(active.name + ".before-plex-source-migration")
@@ -290,7 +320,7 @@ class PlexSourceMigrationTests(unittest.TestCase):
 
     def test_startup_retries_read_decode_and_parse_failures(self):
         active, sibling = self.nodes / "a.json", self.nodes / "b.json"
-        original = json.dumps({"path": "DefaultSearch-TMDBListsTrakt"})
+        original = json.dumps({"path": "DefaultSearch-PlexLists"})
         normal_open = open
         for target in (self.settings, active):
             for failure in ("read", "decode", "parse", "empty"):
@@ -333,7 +363,7 @@ class PlexSourceMigrationTests(unittest.TestCase):
         self.nodes.rmdir()
         self.service.main()
         self.assertEqual("3.9.0", self.marker.read_text())
-        self.assertEqual(["Skin.SetString(Migration.PlexDiscover,1)", "Skin.SetString(Migration.SearchTabs,1)",
+        self.assertEqual(["Skin.SetString(Migration.PlexOnly,1)", "Skin.SetString(Migration.PlexDiscover,1)", "Skin.SetString(Migration.SearchTabs,1)",
                           "Skin.SetString(Migration.DiscoverShortcuts,1)"], self.commands)
 
     def test_unreadable_shortcut_folder_keeps_completion_pending(self):
@@ -356,7 +386,7 @@ class PlexSourceMigrationTests(unittest.TestCase):
         self.write_settings({})
         self.prepare_startup()
         active, sibling = self.nodes / "a.json", self.nodes / "b.json"
-        original = json.dumps({"path": "DefaultSearch-TMDBListsTrakt"})
+        original = json.dumps({"path": "DefaultSearch-PlexLists"})
         active.write_text(original)
         sibling.write_text(original)
         stat = self.service.os.stat
@@ -439,6 +469,8 @@ class RatingRenderer:
             return self.condition(self.expressions[expression[5:-1]])
         name, arguments = expression.split("(", 1)
         args = self.split(arguments[:-1], ",")
+        if name == "System.AddonIsEnabled":
+            return self.settings.get(args[0], "true") == "true"
         if name == "Skin.HasSetting":
             return self.settings.get(args[0], "false").lower() == "true"
         if name == "Skin.String":
@@ -478,19 +510,18 @@ class RatingRenderer:
 class PlexRatingContracts(unittest.TestCase):
     PROVIDERS = (
         ("imdb", "IMDb", "IMDb", "IMDb_Rating"),
-        ("themoviedb", "TMDb", "TMDb", "TMDb_Rating"),
         ("tvdb", "TVDB", "TVDB", None),
         ("tomatometerallaudience", "Rotten Tomatoes Audience", "RottenTomatoesUser", "RottenTomatoes_UserMeter"),
         ("tomatometerallcritics", "Rotten Tomatoes Critics", "RottenTomatoesCritic", "RottenTomatoes_Rating"),
     )
 
     def render(self, labels, other=None, item="Item01", content="Movies"):
-        settings = {"CustomRating." + content + "." + item: "Plex", "TMDbHelper.EnableData": "true"}
+        settings = {"CustomRating." + content + "." + item: "Plex", "script.plexhelper": "true"}
         settings.update(other or {})
         return RatingRenderer(settings, labels).render(params={"content": content, "item": item, "listitem": "ListItem", "container": "", "visible": "true", "colordiffuse": "main_fg"})
 
     def test_each_public_provider_keeps_source_and_ten_point_scale(self):
-        for key, source in (("imdb", "IMDb"), ("themoviedb", "TMDb"), ("tvdb", "TVDB"), ("tomatometerallaudience", "Rotten Tomatoes Audience"), ("tomatometerallcritics", "Rotten Tomatoes Critics")):
+        for key, source in (("imdb", "IMDb"), ("tvdb", "TVDB"), ("tomatometerallaudience", "Rotten Tomatoes Audience"), ("tomatometerallcritics", "Rotten Tomatoes Critics")):
             with self.subTest(key=key):
                 self.assertEqual([source + ": 8.4/10"], self.render({f"ListItem.Rating({key})": "8.4"}))
 
@@ -501,7 +532,6 @@ class PlexRatingContracts(unittest.TestCase):
         labels = {"ListItem.Rating(imdb)": "8.4"}
         self.assertEqual(["IMDb: 8.4/10"], self.render(labels, {"CustomRating.Movies.Item02": "IMDb"}))
         self.assertEqual([], self.render(labels, {"CustomRating.Movies.Item01": "Plex"}, "Item03"))
-        self.assertEqual(["TMDb: 7.1/10"], self.render({"ListItem.Property(PlexRating)": "7.1", "ListItem.Property(PlexRatingSource)": "themoviedb"}, {"CustomRating.Movies.Item02": "TMDb"}))
 
     def test_provider_siblings_suppress_only_when_competing_slot_can_render(self):
         for content in ("Movies", "TVShows"):
@@ -517,8 +547,8 @@ class PlexRatingContracts(unittest.TestCase):
                                 with self.subTest(content=content, plex_slot=plex_slot, provider_slot=provider_slot, provider=provider, explicit=explicit, enabled=enabled, value=value):
                                     data = dict(labels)
                                     if helper_key and value is not None:
-                                        data[f"Window(Home).Property(TMDbHelper.ListItem.{helper_key})"] = value
-                                    settings = {f"CustomRating.{content}.{provider_slot}": provider, "TMDbHelper.EnableData": str(enabled).lower()}
+                                        data[f"Window(Home).Property(PlexHelper.ListItem.{helper_key})"] = value
+                                    settings = {f"CustomRating.{content}.{provider_slot}": provider, "script.plexhelper": str(enabled).lower()}
                                     expected = [] if helper_key and enabled and value else [label + ": 7.1/10"]
                                     self.assertEqual(expected, self.render(data, settings, plex_slot, content))
                                     if helper_key:
@@ -533,16 +563,16 @@ class PlexRatingContracts(unittest.TestCase):
                 for source, label, provider, helper_key in self.PROVIDERS:
                     for service in ("ListItem", "Player"):
                         with self.subTest(content=content, slot=slot, provider=provider, service=service):
-                            settings = {f"CustomRating.{content}.{slot}": "Plex", f"CustomRating.{content}.{other_slot}": provider, "TMDbHelper.EnableData": "true"}
+                            settings = {f"CustomRating.{content}.{slot}": "Plex", f"CustomRating.{content}.{other_slot}": provider, "script.plexhelper": "true"}
                             labels = {"ListItem.Property(PlexRating)": "7.1", "ListItem.Property(PlexRatingSource)": source}
                             renderer = RatingRenderer(settings, labels)
                             params = {"content": content, "item": slot, "service": service}
                             expected = [label + ": 7.1/10"]
                             self.assertEqual(expected, renderer.render(params=params))
                             if helper_key:
-                                labels[f"Window(Home).Property(TMDbHelper.{service}.{helper_key})"] = "8.4"
+                                labels[f"Window(Home).Property(PlexHelper.{service}.{helper_key})"] = "8.4"
                             self.assertEqual([] if helper_key else expected, renderer.render(params=params))
-                            settings["TMDbHelper.EnableData"] = "false"
+                            settings["script.plexhelper"] = "false"
                             self.assertEqual(expected, renderer.render(params=params))
                             labels.clear()
                             labels[f"ListItem.Rating({source})"] = "7.1"
@@ -592,7 +622,7 @@ class PlexSkinContracts(unittest.TestCase):
             for index in (1, 2, 3):
                 key = f"CustomRating.{content}.Item{index:02}"
                 self.assertTrue(any(f"Skin.String({key},Trakt)" in row["rules"] and row["value"] == f"Skin.SetString({key},Plex)" for row in records), key)
-            for index, source in ((1, "Plex"), (2, "Metacritic")):
+            for index, source in ((1, "Plex"), (2, "RottenTomatoesCritic")):
                 key = f"CustomRating.{content}.Item{index:02}"
                 self.assertTrue(any(f"String.IsEmpty(Skin.String({key}))" in row["rules"] and row["value"] == f"Skin.SetString({key},{source})" for row in records), key)
             self.assertFalse(any(f"String.IsEmpty(Skin.String(CustomRating.{content}.Item03))" in row.get("rules", []) for row in records))
@@ -653,8 +683,8 @@ class PlexSkinContracts(unittest.TestCase):
 
     def test_nextaired_uses_local_calendar_independent_of_stored_mode(self):
         root = ET.parse(SKIN_ROOT / "1080i/Includes_NextAired.xml")
-        info = root.find("include[@name='NextAired_Content']//param[@name='info']")
-        self.assertEqual("library_nextaired", info.text)
+        self.assertEqual([f"plugin://plugin.video.plexkodiconnect/starlight/calendar?day={day}&reload=$INFO[System.Time(hh)]"
+                          for day in range(-1, 7)], [node.text for node in root.iter("content")])
 
 
 if __name__ == "__main__":

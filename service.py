@@ -7,7 +7,7 @@ import stat
 import tempfile
 import time
 import xml.etree.ElementTree as ET
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, quote_plus, urlsplit
 
 import xbmc
 import xbmcaddon
@@ -178,7 +178,8 @@ def _rewrite_saved_values(value, rewrite_value, rewrite_record=None):
         rewritten = {}
         for key, child in value.items():
             rewritten_child, child_changed = _rewrite_saved_values(child, rewrite_value, rewrite_record)
-            rewritten[key] = rewritten_child
+            if rewritten_child is not _REMOVED:
+                rewritten[key] = rewritten_child
             changed = changed or child_changed
         if rewrite_record:
             rewritten, record_changed = rewrite_record(value, rewritten)
@@ -189,7 +190,8 @@ def _rewrite_saved_values(value, rewrite_value, rewrite_record=None):
         rewritten = []
         for child in value:
             rewritten_child, child_changed = _rewrite_saved_values(child, rewrite_value, rewrite_record)
-            rewritten.append(rewritten_child)
+            if rewritten_child is not _REMOVED:
+                rewritten.append(rewritten_child)
             changed = changed or child_changed
         return rewritten, changed
     replacement = rewrite_value(value)
@@ -212,7 +214,7 @@ def _write_json_atomically(path, value):
             os.unlink(temporary_path)
 
 
-def _migrate_saved_shortcut_values(rewrite_value, rollback_suffix, rewrite_record=None):
+def _migrate_saved_shortcut_values(rewrite_value, rollback_suffix, rewrite_record=None, pending_plex_only=False):
     """Return (changed, complete) while preserving successful sibling migrations."""
     folder = xbmcvfs.translatePath(SKINVARIABLES_NODES)
     try:
@@ -239,7 +241,13 @@ def _migrate_saved_shortcut_values(rewrite_value, rollback_suffix, rewrite_recor
             complete = False
             continue
 
+        if pending_plex_only and _rewrite_saved_values(saved, _plex_only_value, _plex_only_record)[1]:
+            # A failed save must not send a retired list through an older mapping.
+            complete = False
+            continue
         rewritten, file_changed = _rewrite_saved_values(saved, rewrite_value, rewrite_record)
+        if rewritten is _REMOVED:
+            rewritten = []
         if not file_changed:
             continue
 
@@ -329,7 +337,7 @@ def _rewrite_plex_shortcut_record(original, rewritten):
     return rewritten, changed
 
 
-def _migrate_plex_skin_settings():
+def _migrate_plex_skin_settings(pending_plex_only=False):
     root, complete = _read_migration_settings()
     if root is None:
         return False, complete
@@ -342,6 +350,8 @@ def _migrate_plex_skin_settings():
         if not setting_id or not re.fullmatch(r"[A-Za-z0-9_.-]+", setting_id):
             continue
         current = xbmc.getInfoLabel(f"Skin.String({setting_id})")
+        if pending_plex_only and _plex_only_value(current) is not None:
+            continue
         replacement = None
         if re.fullmatch(r"customrating\.(movies|tvshows)\.item0[123]", normalized_id) and current == "Trakt":
             replacement = "Plex"
@@ -376,10 +386,10 @@ def _migrate_plex_skin_settings():
     return changed, True
 
 
-def _migrate_plex_sources():
-    settings_changed, settings_complete = _migrate_plex_skin_settings()
+def _migrate_plex_sources(pending_plex_only=False):
+    settings_changed, settings_complete = _migrate_plex_skin_settings(pending_plex_only)
     shortcuts_changed, shortcuts_complete = _migrate_saved_shortcut_values(
-        _plex_source_path, ".before-plex-source-migration", _rewrite_plex_shortcut_record)
+        _plex_source_path, ".before-plex-source-migration", _rewrite_plex_shortcut_record, pending_plex_only)
     if shortcuts_changed:
         xbmc.executebuiltin("ClearProperty(Shortcuts.Checked.Version,Home)")
     if settings_changed or shortcuts_changed:
@@ -445,6 +455,125 @@ def _migrate_plex_discover():
                 xbmc.executebuiltin(f"ClearProperty(SkinVariables.ShortcutsNode.{ADDON_ID}-{filename},Home)")
         _request_menu_build()
         _log("Changed the saved TMDb search and discover rows to Plex Discover.")
+    return changed
+
+
+PLEX_ONLY_MARKER = "Migration.PlexOnly"
+_REMOVED = object()
+
+
+def _plex_only_value(value):
+    if not isinstance(value, str):
+        return None
+    searches = {"DefaultSearch-TMDBPeople": "DefaultSearch-PlexPeople",
+                "DefaultSearch-TMDBSets": "DefaultSearch-PlexSets",
+                **{key: row[0] for key, row in PLEX_DISCOVER_SEARCHES.items()}}
+    if value in searches:
+        return searches[value]
+    if value.startswith("DefaultSearch-TMDB"):
+        return _REMOVED
+    if not re.search(r"themoviedb\.helper|tmdbhelper", value, re.I):
+        return None
+    if len(value) > 1 and value[0] in {'"', "'"} and value[0] == value[-1]:
+        path = _plex_only_value(value[1:-1])
+        return value[0] + path + value[-1] if isinstance(path, str) else _REMOVED
+    action = SHORTCUT_ACTION.fullmatch(value)
+    if action:
+        path = _plex_only_value(action[2])
+        if isinstance(path, str) and re.fullmatch(r"ActivateWindow\([a-z0-9]+,", action[1], re.I):
+            return action[1] + path + action[3]
+        return _REMOVED
+    try:
+        url = urlsplit(value)
+    except ValueError:
+        return _REMOVED
+    if url.scheme == "plugin" and url.netloc == "plugin.video.themoviedb.helper":
+        args = parse_qs(url.query)
+        if any(len(values) != 1 for values in args.values()):
+            return _REMOVED
+        info = args.get("info", [""])[0]
+        if info == "genres" and not (set(args) - {"info", "widget", "reload", "nextpage"}):
+            return "plugin://plugin.video.plexkodiconnect/?mode=discover_hub&hub_id=genres"
+        if (info == "search" and len(args.get("query", [])) == 1
+                and not (set(args) - {"info", "tmdb_type", "query", "widget", "reload", "nextpage"})):
+            kind = args.get("tmdb_type", [""])[0]
+            query = quote_plus(args["query"][0])
+            if kind == "collection":
+                return "plugin://plugin.video.plexkodiconnect/?mode=browseplex&key=/hubs/search&plex_type=collection&query=" + query
+            if kind == "person":
+                return "plugin://plugin.video.plexkodiconnect/starlight/people?native=1&query=" + query
+            if kind in ("movie", "tv"):
+                target = "movie" if kind == "movie" else "show"
+                return f"plugin://plugin.video.plexkodiconnect/?mode=discover_search&plex_type={target}&text={query}"
+    return _REMOVED
+
+
+def _plex_only_record(original, rewritten):
+    if any(original.get(key) and key not in rewritten for key in ("path", "widget_path", "action")):
+        return _REMOVED, True
+    if original.get("path") != rewritten.get("path"):
+        for name in ("label", "name"):
+            if name in rewritten and isinstance(rewritten[name], str):
+                rewritten[name] = rewritten[name].replace("TMDb", "Plex")
+        return rewritten, True
+    return rewritten, False
+
+
+def _migrate_plex_only():
+    if xbmc.getInfoLabel(f"Skin.String({PLEX_ONLY_MARKER})") == "1":
+        return False
+    changed, complete = _migrate_saved_shortcut_values(
+        _plex_only_value, ".before-plex-only", _plex_only_record)
+    if changed:
+        for name in os.listdir(xbmcvfs.translatePath(SKINVARIABLES_NODES)):
+            if name.endswith(".json"):
+                xbmc.executebuiltin(f"ClearProperty(SkinVariables.ShortcutsNode.{ADDON_ID}-{name},Home)")
+        _request_menu_build()
+    settings, read_ok = _read_migration_settings()
+    if settings is not None:
+        backup = xbmcvfs.translatePath(SKIN_SETTINGS_FILE) + ".before-plex-only"
+        transfers = {name.lower(): name for name in (
+            "EnableBlur", "EnableCrop", "DisableRatings", "Blur.Size", "Blur.Radius")}
+        for node in settings.iter("setting"):
+            name = node.get("id", "")
+            if not re.fullmatch(r"[A-Za-z0-9_.-]+", name):
+                continue
+            value = node.get("value", node.text or "")
+            retired_rating = name.lower().startswith("customrating.") and value.lower() in (
+                "tmdb", "mdblist", "letterboxd", "metacritic", "awards")
+            replacement = _plex_only_value(value)
+            legacy = name.lower().startswith("tmdbhelper.")
+            if not (legacy or retired_rating or replacement):
+                continue
+            if not os.path.exists(backup):
+                try:
+                    shutil.copy2(xbmcvfs.translatePath(SKIN_SETTINGS_FILE), backup)
+                except OSError as error:
+                    _log(f"Could not back up skin settings: {error}", xbmc.LOGWARNING)
+                    return None
+            if legacy:
+                target = transfers.get(name.partition(".")[2].lower())
+                if target in ("Blur.Size", "Blur.Radius"):
+                    if re.fullmatch(r"[0-9]{1,4}", value):
+                        xbmc.executebuiltin(f"Skin.SetString(PlexHelper.{target},{value})")
+                elif target:
+                    action = "SetBool" if value.lower() == "true" else "Reset"
+                    xbmc.executebuiltin(f"Skin.{action}(PlexHelper.{target})")
+                xbmc.executebuiltin(f"Skin.Reset({name})")
+                changed = True
+            elif retired_rating:
+                xbmc.executebuiltin(f"Skin.SetString({name},Plex)")
+                changed = True
+            else:
+                if replacement is _REMOVED:
+                    xbmc.executebuiltin(f"Skin.Reset({name})")
+                    changed = True
+                elif replacement:
+                    xbmc.executebuiltin(f"Skin.SetString({name},{replacement})")
+                    changed = True
+    if not complete or not read_ok:
+        return None
+    xbmc.executebuiltin(f"Skin.SetString({PLEX_ONLY_MARKER},1)")
     return changed
 
 
@@ -952,16 +1081,18 @@ def main():
         return
 
     version_changed = previous_version != version
-    migrations_complete = True
+    plex_only_complete = _migrate_plex_only() is not None
+    migrations_complete = plex_only_complete
     if version_changed:
         _, images_complete = _migrate_legacy_image_paths()
-        _, plex_complete = _migrate_plex_sources()
-        migrations_complete = images_complete and plex_complete
+        _, plex_complete = _migrate_plex_sources(pending_plex_only=not plex_only_complete)
+        migrations_complete = migrations_complete and images_complete and plex_complete
         # Before script.skinvariables regenerates and reloads the skin, so that reload
         # picks the user's includes up (no reload of our own: a version change alone must not
         # reset the GUI, see below)
         _restore_skin_user_includes()
-    _migrate_plex_discover()
+    if plex_only_complete:
+        _migrate_plex_discover()
     _add_youtube_search_widget()
     _migrate_ytm4k_music()
     _migrate_search_tabs()

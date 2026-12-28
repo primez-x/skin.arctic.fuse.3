@@ -2,17 +2,16 @@
 <includes>
 
     <variable name="Image_Clearlogo_Title">
-        <value condition="$EXP[Exp_TMDbHelper_IsData] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListITem.CropImage))">$INFO[Window(Home).Property(TMDbHelper.ListITem.CropImage)]</value>
-        <value condition="$EXP[Exp_TMDbHelper_IsData] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListITem.Current.CropImage)) + $EXP[Exp_InfoDialogs]">$INFO[Window(Home).Property(TMDbHelper.ListITem.Current.CropImage)]</value>
+        <value condition="$EXP[Exp_PlexHelper_IsData] + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.CropImage))">$INFO[Window(Home).Property(PlexHelper.ListItem.CropImage)]</value>
         <value condition="!String.IsEmpty(ListITem.Art(clearlogo))">$INFO[ListITem.Art(clearlogo)]</value>
         <value condition="!String.IsEmpty(ListITem.Art(tvshow.clearlogo))">$INFO[ListITem.Art(tvshow.clearlogo)]</value>
         <value condition="!String.IsEmpty(ListITem.Art(artist.clearlogo))">$INFO[ListITem.Art(artist.clearlogo)]</value>
     </variable>
 
     <variable name="Image_Overlay_Poster">
-        <value condition="!$EXP[Exp_TMDbHelper_IsData]">$INFO[ListItem.Art(poster)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Base_Icon)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.TMDb_Type),person)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Base_Icon)]</value>
-        <value>$INFO[Window(Home).Property(TMDbHelper.ListItem.Base_Poster)]</value>
+        <value condition="!$EXP[Exp_PlexHelper_IsData]">$INFO[ListItem.Art(poster)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Base_Icon)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Monitor.Type),person)">$INFO[Window(Home).Property(PlexHelper.ListItem.Base_Icon)]</value>
+        <value>$INFO[Window(Home).Property(PlexHelper.ListItem.Base_Poster)]</value>
     </variable>
 
     <variable name="Image_Blur_Fallback">
@@ -36,7 +35,7 @@
     </variable>
 
     <variable name="Image_1114_Poster">
-        <value condition="Control.HasFocus(7001) + String.IsEqual(Container(7001).ListITem.Property(tmdb_type),person)">$INFO[Container(7001).ListItem.Art(thumb)]</value>
+        <value condition="Control.HasFocus(7001) + String.IsEqual(Container(7001).ListITem.Property(PlexType),person)">$INFO[Container(7001).ListItem.Art(thumb)]</value>
         <value condition="Control.HasFocus(7001)">$INFO[Container(7001).ListItem.Art(poster)]</value>
         <value>$INFO[Window.Property(poster)]</value>
     </variable>
@@ -135,7 +134,7 @@
     <variable name="Image_OSD_Clearart">
         <value condition="!String.IsEmpty(VideoPlayer.Art(clearart))">$INFO[VideoPlayer.Art(clearart)]</value>
         <value condition="!String.IsEmpty(VideoPlayer.Art(tvshow.clearart))">$INFO[VideoPlayer.Art(tvshow.clearart)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.ClearArt))">$INFO[Window(Home).Property(TMDbHelper.Player.ClearArt)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.ClearArt))">$INFO[Window(Home).Property(PlexHelper.Player.ClearArt)]</value>
     </variable>
 
     <variable name="Image_LandscapeOnly_Container">
@@ -179,35 +178,35 @@
     </variable>
 
     <variable name="Image_Player_Status">
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Returning Series)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Post Production)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Canceled)">flags/$VAR[Color_Directory]/status/calendar-xmark.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Ended)">flags/$VAR[Color_Directory]/status/calendar-check.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Released)">flags/$VAR[Color_Directory]/status/calendar-check.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),In Production)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Planned)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.Player.Status),Returning Series)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.Player.Status),Post Production)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.Player.Status),Canceled)">flags/$VAR[Color_Directory]/status/calendar-xmark.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.Player.Status),Ended)">flags/$VAR[Color_Directory]/status/calendar-check.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.Player.Status),Released)">flags/$VAR[Color_Directory]/status/calendar-check.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.Player.Status),In Production)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.Player.Status),Planned)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
         <value>flags/$VAR[Color_Directory]/status/calendar-day.png</value>
     </variable>
 
     <variable name="Image_ListItem_Status">
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Post Production)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Canceled)">flags/$VAR[Color_Directory]/status/calendar-xmark.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Ended)">flags/$VAR[Color_Directory]/status/calendar-check.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Released)">flags/$VAR[Color_Directory]/status/calendar-check.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),In Production)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Planned)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Status),Returning Series)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Status),Post Production)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Status),Canceled)">flags/$VAR[Color_Directory]/status/calendar-xmark.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Status),Ended)">flags/$VAR[Color_Directory]/status/calendar-check.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Status),Released)">flags/$VAR[Color_Directory]/status/calendar-check.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Status),In Production)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Status),Planned)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
         <value>flags/$VAR[Color_Directory]/status/calendar-day.png</value>
     </variable>
 
     <variable name="Image_DialogInfo_Status">
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-day.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Post Production)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-day.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Canceled)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-xmark.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Ended)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-check.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Released)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-check.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),In Production)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-day.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Planned)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Status),Returning Series)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Status),Post Production)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Status),Canceled)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-xmark.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Status),Ended)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-check.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Status),Released)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-check.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Status),In Production)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Status),Planned)">resource://resource.images.arctic.fuse.3/extras/icons/calendar-day.png</value>
         <value>resource://resource.images.arctic.fuse.3/extras/icons/calendar.png</value>
     </variable>
 
@@ -243,76 +242,74 @@
     </variable>
 
     <variable name="Image_Current_Background">
-        <value condition="$EXP[Exp_BackgroundArtwork_IsSimple]">$INFO[Window(Home).Property(TMDbHelper.SimpleBackground.BlurImage)]</value>
-        <value>$INFO[Window(Home).Property(TMDbHelper.ListItem.Current.BlurImage)]</value>
+        <value condition="$EXP[Exp_BackgroundArtwork_IsSimple]">$INFO[Window(Home).Property(PlexHelper.SimpleBackground.BlurImage)]</value>
+        <value>$INFO[Window(Home).Property(PlexHelper.ListItem.BlurImage)]</value>
     </variable>
 
     <variable name="Image_Background">
-        <value condition="$EXP[Exp_BackgroundArtwork_IsSimple]">$INFO[Window(Home).Property(TMDbHelper.SimpleBackground.BlurImage)]</value>
-        <value condition="!String.IsEmpty(Window.Property(TMDbHelper.ListItem.BlurImage))">$INFO[Window.Property(TMDbHelper.ListItem.BlurImage)]</value>
-        <value>$INFO[Window(Home).Property(TMDbHelper.ListItem.Current.BlurImage)]</value>
+        <value condition="$EXP[Exp_BackgroundArtwork_IsSimple]">$INFO[Window(Home).Property(PlexHelper.SimpleBackground.BlurImage)]</value>
+        <value>$INFO[Window(Home).Property(PlexHelper.ListItem.BlurImage)]</value>
     </variable>
 
     <variable name="Image_Foreground_NoService">
         <value condition="!String.IsEmpty(Container.ListItem.Art(fanart))">$INFO[Container.ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),301)">$INFO[Container(301).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),501)">$INFO[Container(501).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),502)">$INFO[Container(502).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),503)">$INFO[Container(503).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),504)">$INFO[Container(504).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),505)">$INFO[Container(505).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),506)">$INFO[Container(506).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),507)">$INFO[Container(507).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),508)">$INFO[Container(508).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),509)">$INFO[Container(509).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),510)">$INFO[Container(510).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),511)">$INFO[Container(511).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),512)">$INFO[Container(512).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),513)">$INFO[Container(513).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),514)">$INFO[Container(514).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),515)">$INFO[Container(515).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),516)">$INFO[Container(516).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),517)">$INFO[Container(517).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),518)">$INFO[Container(518).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),519)">$INFO[Container(519).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),520)">$INFO[Container(520).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),521)">$INFO[Container(521).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),522)">$INFO[Container(522).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),523)">$INFO[Container(523).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),524)">$INFO[Container(524).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),525)">$INFO[Container(525).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),526)">$INFO[Container(526).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),527)">$INFO[Container(527).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),528)">$INFO[Container(528).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),529)">$INFO[Container(529).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),530)">$INFO[Container(530).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),531)">$INFO[Container(531).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),532)">$INFO[Container(532).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),533)">$INFO[Container(533).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),534)">$INFO[Container(534).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),535)">$INFO[Container(535).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),536)">$INFO[Container(536).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),537)">$INFO[Container(537).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),538)">$INFO[Container(538).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),539)">$INFO[Container(539).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),540)">$INFO[Container(540).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),541)">$INFO[Container(541).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),542)">$INFO[Container(542).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),543)">$INFO[Container(543).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),544)">$INFO[Container(544).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),545)">$INFO[Container(545).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),546)">$INFO[Container(546).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),547)">$INFO[Container(547).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),548)">$INFO[Container(548).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),549)">$INFO[Container(549).ListItem.Art(fanart)]</value>
-        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),550)">$INFO[Container(550).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),301)">$INFO[Container(301).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),501)">$INFO[Container(501).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),502)">$INFO[Container(502).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),503)">$INFO[Container(503).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),504)">$INFO[Container(504).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),505)">$INFO[Container(505).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),506)">$INFO[Container(506).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),507)">$INFO[Container(507).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),508)">$INFO[Container(508).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),509)">$INFO[Container(509).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),510)">$INFO[Container(510).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),511)">$INFO[Container(511).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),512)">$INFO[Container(512).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),513)">$INFO[Container(513).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),514)">$INFO[Container(514).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),515)">$INFO[Container(515).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),516)">$INFO[Container(516).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),517)">$INFO[Container(517).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),518)">$INFO[Container(518).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),519)">$INFO[Container(519).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),520)">$INFO[Container(520).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),521)">$INFO[Container(521).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),522)">$INFO[Container(522).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),523)">$INFO[Container(523).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),524)">$INFO[Container(524).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),525)">$INFO[Container(525).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),526)">$INFO[Container(526).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),527)">$INFO[Container(527).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),528)">$INFO[Container(528).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),529)">$INFO[Container(529).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),530)">$INFO[Container(530).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),531)">$INFO[Container(531).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),532)">$INFO[Container(532).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),533)">$INFO[Container(533).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),534)">$INFO[Container(534).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),535)">$INFO[Container(535).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),536)">$INFO[Container(536).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),537)">$INFO[Container(537).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),538)">$INFO[Container(538).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),539)">$INFO[Container(539).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),540)">$INFO[Container(540).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),541)">$INFO[Container(541).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),542)">$INFO[Container(542).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),543)">$INFO[Container(543).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),544)">$INFO[Container(544).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),545)">$INFO[Container(545).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),546)">$INFO[Container(546).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),547)">$INFO[Container(547).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),548)">$INFO[Container(548).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),549)">$INFO[Container(549).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(AF3.WidgetContainer),550)">$INFO[Container(550).ListItem.Art(fanart)]</value>
     </variable>
 
     <variable name="Image_Foreground">
-        <value condition="$EXP[Exp_BackgroundArtwork_IsSimple]">$INFO[Window(Home).Property(TMDbHelper.SimpleBackground.BlurImage.Original)]</value>
-        <value condition="!$EXP[Exp_TMDbHelper_IsBlur]">$VAR[Image_Foreground_NoService]</value>
-        <value condition="!String.IsEmpty(Window.Property(TMDbHelper.ListItem.BlurImage.Original))">$INFO[Window.Property(TMDbHelper.ListItem.BlurImage.Original)]</value>
-        <value>$INFO[Window(Home).Property(TMDbHelper.ListItem.Current.BlurImage.Original)]</value>
+        <value condition="$EXP[Exp_BackgroundArtwork_IsSimple]">$INFO[Window(Home).Property(PlexHelper.SimpleBackground.BlurImage.Original)]</value>
+        <value condition="!$EXP[Exp_PlexHelper_IsBlur]">$VAR[Image_Foreground_NoService]</value>
+        <value>$INFO[Window(Home).Property(PlexHelper.ListItem.BlurImage.Original)]</value>
     </variable>
 
     <variable name="Image_OtherIcon">
@@ -349,7 +346,7 @@
     <variable name="Image_PVRPoster">
         <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(tvshow.poster))">$INFO[ListItem.Art(tvshow.poster)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Poster))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Poster)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Poster))">$INFO[Window(Home).Property(PlexHelper.ListItem.Poster)]</value>
     </variable>
 
     <variable name="Image_GenreIcon">
@@ -447,81 +444,81 @@
 
     <variable name="Image_CombinedStudio">
         <value condition="!String.IsEmpty(ListItem.Studio) + !String.Contains(ListItem.Studio,/)">$INFO[ListItem.Studio,resource://resource.images.studios.coloured/,.png]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.base_first_studio))">$INFO[Window(Home).Property(TMDbHelper.ListItem.base_first_studio),resource://resource.images.studios.coloured/,.png]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Network.1.Name))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Network.1.Name),resource://resource.images.studios.coloured/,.png]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Studio.1.Name))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Studio.1.Name),resource://resource.images.studios.coloured/,.png]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.base_first_studio))">$INFO[Window(Home).Property(PlexHelper.ListItem.base_first_studio),resource://resource.images.studios.coloured/,.png]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Network.1.Name))">$INFO[Window(Home).Property(PlexHelper.ListItem.Network.1.Name),resource://resource.images.studios.coloured/,.png]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Studio.1.Name))">$INFO[Window(Home).Property(PlexHelper.ListItem.Studio.1.Name),resource://resource.images.studios.coloured/,.png]</value>
     </variable>
 
     <variable name="Image_OSD_CombinedStudio">
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Network.1.Name))">$INFO[Window(Home).Property(TMDbHelper.Player.Network.1.Name),resource://resource.images.studios.coloured/,.png]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Studio.1.Name))">$INFO[Window(Home).Property(TMDbHelper.Player.Studio.1.Name),resource://resource.images.studios.coloured/,.png]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.Network.1.Name))">$INFO[Window(Home).Property(PlexHelper.Player.Network.1.Name),resource://resource.images.studios.coloured/,.png]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.Studio.1.Name))">$INFO[Window(Home).Property(PlexHelper.Player.Studio.1.Name),resource://resource.images.studios.coloured/,.png]</value>
     </variable>
 
     <variable name="Image_FromWriter">
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.1.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.1.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.1.job),Screenplay)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.1.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.2.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.2.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.2.job),Screenplay)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.2.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.3.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.3.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.3.job),Screenplay)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.3.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.4.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.4.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.4.job),Screenplay)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.4.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.5.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.5.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.5.job),Screenplay)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.5.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.6.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.6.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.6.job),Screenplay)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.6.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.7.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.7.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.7.job),Screenplay)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.7.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.8.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.8.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.8.job),Screenplay)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.8.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.9.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.9.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.9.job),Screenplay)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.9.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.1.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.1.job)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.1.job),Screenplay)">$INFO[Window(Home).Property(PlexHelper.ListItem.Writer.1.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.2.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.2.job)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.2.job),Screenplay)">$INFO[Window(Home).Property(PlexHelper.ListItem.Writer.2.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.3.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.3.job)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.3.job),Screenplay)">$INFO[Window(Home).Property(PlexHelper.ListItem.Writer.3.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.4.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.4.job)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.4.job),Screenplay)">$INFO[Window(Home).Property(PlexHelper.ListItem.Writer.4.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.5.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.5.job)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.5.job),Screenplay)">$INFO[Window(Home).Property(PlexHelper.ListItem.Writer.5.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.6.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.6.job)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.6.job),Screenplay)">$INFO[Window(Home).Property(PlexHelper.ListItem.Writer.6.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.7.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.7.job)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.7.job),Screenplay)">$INFO[Window(Home).Property(PlexHelper.ListItem.Writer.7.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.8.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.8.job)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.8.job),Screenplay)">$INFO[Window(Home).Property(PlexHelper.ListItem.Writer.8.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.9.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.9.job)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.9.job),Screenplay)">$INFO[Window(Home).Property(PlexHelper.ListItem.Writer.9.Thumb)]</value>
     </variable>
 
     <variable name="Image_FromDirector">
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.1.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.1.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Director.1.job),Director)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Director.1.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.2.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.2.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Director.2.job),Director)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Director.2.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.3.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.3.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Director.3.job),Director)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Director.3.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.4.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.4.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Director.4.job),Director)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Director.4.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.5.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.5.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Director.5.job),Director)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Director.5.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.6.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.6.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Director.6.job),Director)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Director.6.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.7.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.7.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Director.7.job),Director)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Director.7.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.8.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.8.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Director.8.job),Director)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Director.8.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.9.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.9.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Director.9.job),Director)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Director.9.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Director.1.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Director.1.job)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Director.1.job),Director)">$INFO[Window(Home).Property(PlexHelper.ListItem.Director.1.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Director.2.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Director.2.job)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Director.2.job),Director)">$INFO[Window(Home).Property(PlexHelper.ListItem.Director.2.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Director.3.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Director.3.job)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Director.3.job),Director)">$INFO[Window(Home).Property(PlexHelper.ListItem.Director.3.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Director.4.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Director.4.job)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Director.4.job),Director)">$INFO[Window(Home).Property(PlexHelper.ListItem.Director.4.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Director.5.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Director.5.job)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Director.5.job),Director)">$INFO[Window(Home).Property(PlexHelper.ListItem.Director.5.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Director.6.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Director.6.job)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Director.6.job),Director)">$INFO[Window(Home).Property(PlexHelper.ListItem.Director.6.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Director.7.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Director.7.job)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Director.7.job),Director)">$INFO[Window(Home).Property(PlexHelper.ListItem.Director.7.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Director.8.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Director.8.job)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Director.8.job),Director)">$INFO[Window(Home).Property(PlexHelper.ListItem.Director.8.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Director.9.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Director.9.job)) + String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Director.9.job),Director)">$INFO[Window(Home).Property(PlexHelper.ListItem.Director.9.Thumb)]</value>
     </variable>
 
     <variable name="Image_OSD_DirectorIcon">
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Director.1.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Director.1.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.Player.Director.1.job),Director)">$INFO[Window(Home).Property(TMDbHelper.Player.Director.1.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Director.2.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Director.2.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.Player.Director.2.job),Director)">$INFO[Window(Home).Property(TMDbHelper.Player.Director.2.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Director.3.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Director.3.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.Player.Director.3.job),Director)">$INFO[Window(Home).Property(TMDbHelper.Player.Director.3.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Director.4.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Director.4.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.Player.Director.4.job),Director)">$INFO[Window(Home).Property(TMDbHelper.Player.Director.4.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Director.5.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Director.5.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.Player.Director.5.job),Director)">$INFO[Window(Home).Property(TMDbHelper.Player.Director.5.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.Director.1.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.Player.Director.1.job)) + String.IsEqual(Window(Home).Property(PlexHelper.Player.Director.1.job),Director)">$INFO[Window(Home).Property(PlexHelper.Player.Director.1.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.Director.2.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.Player.Director.2.job)) + String.IsEqual(Window(Home).Property(PlexHelper.Player.Director.2.job),Director)">$INFO[Window(Home).Property(PlexHelper.Player.Director.2.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.Director.3.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.Player.Director.3.job)) + String.IsEqual(Window(Home).Property(PlexHelper.Player.Director.3.job),Director)">$INFO[Window(Home).Property(PlexHelper.Player.Director.3.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.Director.4.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.Player.Director.4.job)) + String.IsEqual(Window(Home).Property(PlexHelper.Player.Director.4.job),Director)">$INFO[Window(Home).Property(PlexHelper.Player.Director.4.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.Director.5.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.Player.Director.5.job)) + String.IsEqual(Window(Home).Property(PlexHelper.Player.Director.5.job),Director)">$INFO[Window(Home).Property(PlexHelper.Player.Director.5.Thumb)]</value>
     </variable>
 
     <variable name="Image_WriterIcon">
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.1.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.1.job)) + [String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.1.job),Writer) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.1.job),Screenplay)]">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.1.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.2.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.2.job)) + [String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.2.job),Writer) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.2.job),Screenplay)]">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.2.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.3.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.3.job)) + [String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.3.job),Writer) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.3.job),Screenplay)]">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.3.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.4.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.4.job)) + [String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.4.job),Writer) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.4.job),Screenplay)]">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.4.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.5.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.5.job)) + [String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.5.job),Writer) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.5.job),Screenplay)]">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.5.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.1.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.1.job)) + [String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.1.job),Writer) | String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.1.job),Screenplay)]">$INFO[Window(Home).Property(PlexHelper.ListItem.Writer.1.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.2.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.2.job)) + [String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.2.job),Writer) | String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.2.job),Screenplay)]">$INFO[Window(Home).Property(PlexHelper.ListItem.Writer.2.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.3.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.3.job)) + [String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.3.job),Writer) | String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.3.job),Screenplay)]">$INFO[Window(Home).Property(PlexHelper.ListItem.Writer.3.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.4.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.4.job)) + [String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.4.job),Writer) | String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.4.job),Screenplay)]">$INFO[Window(Home).Property(PlexHelper.ListItem.Writer.4.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.5.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Writer.5.job)) + [String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.5.job),Writer) | String.IsEqual(Window(Home).Property(PlexHelper.ListItem.Writer.5.job),Screenplay)]">$INFO[Window(Home).Property(PlexHelper.ListItem.Writer.5.Thumb)]</value>
     </variable>
     <variable name="Image_OSD_WriterIcon">
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Writer.1.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Writer.1.job)) + [String.IsEqual(Window(Home).Property(TMDbHelper.Player.Writer.1.job),Writer) | String.IsEqual(Window(Home).Property(TMDbHelper.Player.Writer.1.job),Screenplay)]">$INFO[Window(Home).Property(TMDbHelper.Player.Writer.1.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Writer.2.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Writer.2.job)) + [String.IsEqual(Window(Home).Property(TMDbHelper.Player.Writer.2.job),Writer) | String.IsEqual(Window(Home).Property(TMDbHelper.Player.Writer.2.job),Screenplay)]">$INFO[Window(Home).Property(TMDbHelper.Player.Writer.2.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Writer.3.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Writer.3.job)) + [String.IsEqual(Window(Home).Property(TMDbHelper.Player.Writer.3.job),Writer) | String.IsEqual(Window(Home).Property(TMDbHelper.Player.Writer.3.job),Screenplay)]">$INFO[Window(Home).Property(TMDbHelper.Player.Writer.3.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Writer.4.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Writer.4.job)) + [String.IsEqual(Window(Home).Property(TMDbHelper.Player.Writer.4.job),Writer) | String.IsEqual(Window(Home).Property(TMDbHelper.Player.Writer.4.job),Screenplay)]">$INFO[Window(Home).Property(TMDbHelper.Player.Writer.4.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Writer.5.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Writer.5.job)) + [String.IsEqual(Window(Home).Property(TMDbHelper.Player.Writer.5.job),Writer) | String.IsEqual(Window(Home).Property(TMDbHelper.Player.Writer.5.job),Screenplay)]">$INFO[Window(Home).Property(TMDbHelper.Player.Writer.5.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.Writer.1.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.Player.Writer.1.job)) + [String.IsEqual(Window(Home).Property(PlexHelper.Player.Writer.1.job),Writer) | String.IsEqual(Window(Home).Property(PlexHelper.Player.Writer.1.job),Screenplay)]">$INFO[Window(Home).Property(PlexHelper.Player.Writer.1.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.Writer.2.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.Player.Writer.2.job)) + [String.IsEqual(Window(Home).Property(PlexHelper.Player.Writer.2.job),Writer) | String.IsEqual(Window(Home).Property(PlexHelper.Player.Writer.2.job),Screenplay)]">$INFO[Window(Home).Property(PlexHelper.Player.Writer.2.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.Writer.3.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.Player.Writer.3.job)) + [String.IsEqual(Window(Home).Property(PlexHelper.Player.Writer.3.job),Writer) | String.IsEqual(Window(Home).Property(PlexHelper.Player.Writer.3.job),Screenplay)]">$INFO[Window(Home).Property(PlexHelper.Player.Writer.3.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.Writer.4.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.Player.Writer.4.job)) + [String.IsEqual(Window(Home).Property(PlexHelper.Player.Writer.4.job),Writer) | String.IsEqual(Window(Home).Property(PlexHelper.Player.Writer.4.job),Screenplay)]">$INFO[Window(Home).Property(PlexHelper.Player.Writer.4.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.Writer.5.Name)) + !String.IsEmpty(Window(Home).Property(PlexHelper.Player.Writer.5.job)) + [String.IsEqual(Window(Home).Property(PlexHelper.Player.Writer.5.job),Writer) | String.IsEqual(Window(Home).Property(PlexHelper.Player.Writer.5.job),Screenplay)]">$INFO[Window(Home).Property(PlexHelper.Player.Writer.5.Thumb)]</value>
     </variable>
 
     <variable name="Image_CreatorIcon">
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Creator.1.Thumb))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Creator.1.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Creator.2.Thumb))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Creator.2.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Creator.3.Thumb))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Creator.3.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Creator.1.Thumb))">$INFO[Window(Home).Property(PlexHelper.ListItem.Creator.1.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Creator.2.Thumb))">$INFO[Window(Home).Property(PlexHelper.ListItem.Creator.2.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Creator.3.Thumb))">$INFO[Window(Home).Property(PlexHelper.ListItem.Creator.3.Thumb)]</value>
     </variable>
     <variable name="Image_OSD_CreatorIcon">
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Creator.1.Thumb))">$INFO[Window(Home).Property(TMDbHelper.Player.Creator.1.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Creator.2.Thumb))">$INFO[Window(Home).Property(TMDbHelper.Player.Creator.2.Thumb)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Creator.3.Thumb))">$INFO[Window(Home).Property(TMDbHelper.Player.Creator.3.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.Creator.1.Thumb))">$INFO[Window(Home).Property(PlexHelper.Player.Creator.1.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.Creator.2.Thumb))">$INFO[Window(Home).Property(PlexHelper.Player.Creator.2.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.Creator.3.Thumb))">$INFO[Window(Home).Property(PlexHelper.Player.Creator.3.Thumb)]</value>
     </variable>
 
     <variable name="Image_OSD_StudioIcon">
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Studio.1.Name))">$INFO[Window(Home).Property(TMDbHelper.Player.Studio.1.Name),resource://resource.images.studios.coloured/,.png]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Network.1.Name))">$INFO[Window(Home).Property(TMDbHelper.Player.Network.1.Name),resource://resource.images.studios.coloured/,.png]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.Studio.1.Name))">$INFO[Window(Home).Property(PlexHelper.Player.Studio.1.Name),resource://resource.images.studios.coloured/,.png]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.Network.1.Name))">$INFO[Window(Home).Property(PlexHelper.Player.Network.1.Name),resource://resource.images.studios.coloured/,.png]</value>
     </variable>
 
     <variable name="Image_OSD_Clearlogo">
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.CropImage))">$INFO[Window(Home).Property(TMDbHelper.Player.CropImage)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Player.CropImage))">$INFO[Window(Home).Property(PlexHelper.Player.CropImage)]</value>
         <value condition="!String.IsEmpty(Player.Art(clearlogo))">$INFO[Player.Art(clearlogo)]</value>
         <value condition="!String.IsEmpty(Player.Art(tvshow.clearlogo))">$INFO[Player.Art(tvshow.clearlogo)]</value>
         <value condition="!String.IsEmpty(Player.Art(artist.clearlogo))">$INFO[Player.Art(artist.clearlogo)]</value>
@@ -532,13 +529,13 @@
         <value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(tvshow.landscape))">$INFO[ListItem.Art(tvshow.landscape)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(artist.landscape))">$INFO[ListItem.Art(artist.landscape)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Landscape))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Landscape)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.TVShow.Landscape))">$INFO[Window(Home).Property(TMDbHelper.ListItem.TVShow.Landscape)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Landscape))">$INFO[Window(Home).Property(PlexHelper.ListItem.Landscape)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.TVShow.Landscape))">$INFO[Window(Home).Property(PlexHelper.ListItem.TVShow.Landscape)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(artist.fanart))">$INFO[ListItem.Art(artist.fanart)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Fanart))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Fanart)]</value>
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.TVShow.Fanart))">$INFO[Window(Home).Property(TMDbHelper.ListItem.TVShow.Fanart)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.Fanart))">$INFO[Window(Home).Property(PlexHelper.ListItem.Fanart)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.TVShow.Fanart))">$INFO[Window(Home).Property(PlexHelper.ListItem.TVShow.Fanart)]</value>
     </variable>
 
     <variable name="Image_Card_Fanart">
@@ -588,28 +585,28 @@
     </variable>
 
     <variable name="Image_Player_RottenTomatoes">
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.RottenTomatoes_Image),certified)">certified.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.RottenTomatoes_Image),fresh)">rtfresh.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.RottenTomatoes_Image),rotten)">rtrotten.png</value>
-        <value condition="Integer.IsGreater(Window(Home).Property(TMDbHelper.Player.RottenTomatoes_Rating),59)">rtfresh.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.Player.RottenTomatoes_Image),certified)">certified.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.Player.RottenTomatoes_Image),fresh)">rtfresh.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.Player.RottenTomatoes_Image),rotten)">rtrotten.png</value>
+        <value condition="Integer.IsGreater(Window(Home).Property(PlexHelper.Player.RottenTomatoes_Rating),59)">rtfresh.png</value>
         <value>rtrotten.png</value>
     </variable>
 
     <variable name="Image_ListItem_RottenTomatoes">
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_Image),certified)">certified.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_Image),fresh)">rtfresh.png</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_Image),rotten)">rtrotten.png</value>
-        <value condition="Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_Rating),59)">rtfresh.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.ListItem.RottenTomatoes_Image),certified)">certified.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.ListItem.RottenTomatoes_Image),fresh)">rtfresh.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.ListItem.RottenTomatoes_Image),rotten)">rtrotten.png</value>
+        <value condition="Integer.IsGreater(Window(Home).Property(PlexHelper.ListItem.RottenTomatoes_Rating),59)">rtfresh.png</value>
         <value>rtrotten.png</value>
     </variable>
 
     <variable name="Image_Player_RottenTomatoes_UserMeter">
-        <value condition="Integer.IsGreater(Window(Home).Property(TMDbHelper.Player.RottenTomatoes_UserMeter),59) | String.IsEmpty(Window(Home).Property(TMDbHelper.Player.RottenTomatoes_UserMeter))">popcorn.png</value>
+        <value condition="Integer.IsGreater(Window(Home).Property(PlexHelper.Player.RottenTomatoes_UserMeter),59) | String.IsEmpty(Window(Home).Property(PlexHelper.Player.RottenTomatoes_UserMeter))">popcorn.png</value>
         <value>popcorn_spilt.png</value>
     </variable>
 
     <variable name="Image_ListItem_RottenTomatoes_UserMeter">
-        <value condition="Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_UserMeter),59) | String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_UserMeter))">popcorn.png</value>
+        <value condition="Integer.IsGreater(Window(Home).Property(PlexHelper.ListItem.RottenTomatoes_UserMeter),59) | String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.RottenTomatoes_UserMeter))">popcorn.png</value>
         <value>popcorn_spilt.png</value>
     </variable>
 

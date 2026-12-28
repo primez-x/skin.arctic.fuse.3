@@ -4,8 +4,8 @@
     <include name="Hub_Onload_Window">
         <param name="defaultname">$LOCALIZE[636]</param>
         <definition>
-            <onload condition="String.IsEmpty(Window($PARAM[window]).Property(TMDbHelper.WidgetContainer)) + !String.IsEmpty(Skin.String(HomeSwitcher.$PARAM[window].Spotlight.Target))">SetProperty(TMDbHelper.WidgetContainer,301,$PARAM[window])</onload>
-            <onload condition="String.IsEmpty(Window($PARAM[window]).Property(TMDbHelper.WidgetContainer)) + String.IsEmpty(Skin.String(HomeSwitcher.$PARAM[window].Spotlight.Target))">SetProperty(TMDbHelper.WidgetContainer,501,$PARAM[window])</onload>
+            <onload condition="String.IsEmpty(Window($PARAM[window]).Property(AF3.WidgetContainer)) + !String.IsEmpty(Skin.String(HomeSwitcher.$PARAM[window].Spotlight.Target))">SetProperty(AF3.WidgetContainer,301,$PARAM[window])</onload>
+            <onload condition="String.IsEmpty(Window($PARAM[window]).Property(AF3.WidgetContainer)) + String.IsEmpty(Skin.String(HomeSwitcher.$PARAM[window].Spotlight.Target))">SetProperty(AF3.WidgetContainer,501,$PARAM[window])</onload>
             <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.$PARAM[window].Name))">Skin.SetString(HomeSwitcher.$PARAM[window].Name,$PARAM[defaultname])</onload>
         </definition>
     </include>
@@ -39,10 +39,10 @@
                 <param name="defaultname">YouTube</param>
             </include>
 
-            <onload condition="String.IsEmpty(Window(1105).Property(TMDbHelper.WidgetContainer))">SetProperty(TMDbHelper.WidgetContainer,501,1105)</onload>
-            <onload condition="String.IsEmpty(Window(1106).Property(TMDbHelper.WidgetContainer))">SetProperty(TMDbHelper.WidgetContainer,501,1106)</onload>
-            <onload condition="String.IsEmpty(Window(1107).Property(TMDbHelper.WidgetContainer))">SetProperty(TMDbHelper.WidgetContainer,501,1107)</onload>
-            <onload condition="String.IsEmpty(Window(1108).Property(TMDbHelper.WidgetContainer))">SetProperty(TMDbHelper.WidgetContainer,501,1108)</onload>
+            <onload condition="String.IsEmpty(Window(1105).Property(AF3.WidgetContainer))">SetProperty(AF3.WidgetContainer,501,1105)</onload>
+            <onload condition="String.IsEmpty(Window(1106).Property(AF3.WidgetContainer))">SetProperty(AF3.WidgetContainer,501,1106)</onload>
+            <onload condition="String.IsEmpty(Window(1107).Property(AF3.WidgetContainer))">SetProperty(AF3.WidgetContainer,501,1107)</onload>
+            <onload condition="String.IsEmpty(Window(1108).Property(AF3.WidgetContainer))">SetProperty(AF3.WidgetContainer,501,1108)</onload>
 
             <!-- Lazy widget rows: hubs rebuild their controls on every visit, so start
                  the next visit from the top again. Home stays in memory with its rows
@@ -212,7 +212,7 @@
             <onback condition="Player.HasMedia">309</onback>
 
             <ondown>ActivateWindow(1180)</ondown>
-            <onfocus>SetProperty(TMDbHelper.WidgetContainer,$PARAM[id])</onfocus>
+            <onfocus>SetProperty(AF3.WidgetContainer,$PARAM[id])</onfocus>
             <onfocus>SetProperty(Background.ShowOverlay,True,Home)</onfocus>
             <onfocus condition="![$PARAM[home_switcher]]">ClearProperty(HomeSwitcher.IsVisible,Home)</onfocus>
             <onfocus condition="$PARAM[home_switcher]">SetProperty(HomeSwitcher.IsVisible,True,Home)</onfocus>
@@ -338,7 +338,7 @@
                 <include>Action_Widget_LibraryTVInfo</include>
                 <ondown>ActivateWindow(1180)</ondown>
                 <onfocus condition="Window.IsVisible(1105)">SetProperty(Searchbar.IsHidden,True)</onfocus>
-                <onfocus>SetProperty(TMDbHelper.WidgetContainer,$PARAM[id])</onfocus>
+                <onfocus>SetProperty(AF3.WidgetContainer,$PARAM[id])</onfocus>
                 <onfocus>ClearProperty(Background.ShowOverlay,Home)</onfocus>
                 <onfocus>ClearProperty(HomeSwitcher.IsVisible,Home)</onfocus>
                 <onfocus>ClearProperty(InfoPanel.FullSwitch,Home)</onfocus>
@@ -416,7 +416,7 @@
         </definition>
     </include>
 
-    <expression name="Hub_Spotlight_Visible_Expression">[Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),301) + [!Integer.IsEqual(Container(301).NumItems,0) | Container(301).IsUpdating]]</expression>
+    <expression name="Hub_Spotlight_Visible_Expression">[Integer.IsEqual(Window.Property(AF3.WidgetContainer),301) + [!Integer.IsEqual(Container(301).NumItems,0) | Container(301).IsUpdating]]</expression>
 
     <include name="Hub_Wall_Info">
         <control type="group">
@@ -426,7 +426,7 @@
             <include>Home_Info_Animation</include>
             <include>Info_Panel_Dimensions</include>
             <include content="Info_Panel">
-                <param name="visible">[!$EXP[Exp_InfoDialogs] + Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),$PARAM[id])]</param>
+                <param name="visible">[!$EXP[Exp_InfoDialogs] + Integer.IsEqual(Window.Property(AF3.WidgetContainer),$PARAM[id])]</param>
                 <param name="visible_line">false</param>
                 <param name="visible_plot">false</param>
                 <param name="visible_meta">false</param>
@@ -438,7 +438,7 @@
     <include name="Hub_Combined_Info">
         <include content="Hub_Combined_Info_Panels">
             <param name="container">Container($PARAM[id]).</param>
-            <param name="visible">[!$EXP[Exp_InfoDialogs] + Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),$PARAM[id])]</param>
+            <param name="visible">[!$EXP[Exp_InfoDialogs] + Integer.IsEqual(Window.Property(AF3.WidgetContainer),$PARAM[id])]</param>
         </include>
     </include>
 
@@ -448,45 +448,45 @@
         panel tracks whichever row in grouplist 602 has focus (and keeps it while
         a dialog is open over the hub). While focus is outside the rows (main
         menu) a second panel shows the item of the first row that has items;
-        focusing the menu points TMDbHelper.WidgetContainer at that row (see
+        focusing the menu points AF3.WidgetContainer at that row (see
         Home_Control).
     -->
     <include name="Hub_Standard_Info">
         <include content="Hub_Combined_Info_Panels">
             <param name="container">Container.</param>
-            <param name="visible">[!$EXP[Exp_InfoDialogs] + ControlGroup(602).HasFocus() + Integer.IsGreaterOrEqual(Window.Property(TMDBHelper.WidgetContainer),501)]</param>
+            <param name="visible">[!$EXP[Exp_InfoDialogs] + ControlGroup(602).HasFocus() + Integer.IsGreaterOrEqual(Window.Property(AF3.WidgetContainer),501)]</param>
         </include>
         <include content="Hub_Combined_Info_Panels">
             <param name="container">Container(501).</param>
-            <param name="visible">[!$EXP[Exp_InfoDialogs] + !ControlGroup(602).HasFocus() + !Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),301) + $EXP[Exp_Hub_FirstRow_501]]</param>
+            <param name="visible">[!$EXP[Exp_InfoDialogs] + !ControlGroup(602).HasFocus() + !Integer.IsEqual(Window.Property(AF3.WidgetContainer),301) + $EXP[Exp_Hub_FirstRow_501]]</param>
         </include>
         <include content="Hub_Combined_Info_Panels">
             <param name="container">Container(502).</param>
-            <param name="visible">[!$EXP[Exp_InfoDialogs] + !ControlGroup(602).HasFocus() + !Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),301) + $EXP[Exp_Hub_FirstRow_502]]</param>
+            <param name="visible">[!$EXP[Exp_InfoDialogs] + !ControlGroup(602).HasFocus() + !Integer.IsEqual(Window.Property(AF3.WidgetContainer),301) + $EXP[Exp_Hub_FirstRow_502]]</param>
         </include>
         <include content="Hub_Combined_Info_Panels">
             <param name="container">Container(503).</param>
-            <param name="visible">[!$EXP[Exp_InfoDialogs] + !ControlGroup(602).HasFocus() + !Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),301) + $EXP[Exp_Hub_FirstRow_503]]</param>
+            <param name="visible">[!$EXP[Exp_InfoDialogs] + !ControlGroup(602).HasFocus() + !Integer.IsEqual(Window.Property(AF3.WidgetContainer),301) + $EXP[Exp_Hub_FirstRow_503]]</param>
         </include>
         <include content="Hub_Combined_Info_Panels">
             <param name="container">Container(504).</param>
-            <param name="visible">[!$EXP[Exp_InfoDialogs] + !ControlGroup(602).HasFocus() + !Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),301) + $EXP[Exp_Hub_FirstRow_504]]</param>
+            <param name="visible">[!$EXP[Exp_InfoDialogs] + !ControlGroup(602).HasFocus() + !Integer.IsEqual(Window.Property(AF3.WidgetContainer),301) + $EXP[Exp_Hub_FirstRow_504]]</param>
         </include>
         <include content="Hub_Combined_Info_Panels">
             <param name="container">Container(505).</param>
-            <param name="visible">[!$EXP[Exp_InfoDialogs] + !ControlGroup(602).HasFocus() + !Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),301) + $EXP[Exp_Hub_FirstRow_505]]</param>
+            <param name="visible">[!$EXP[Exp_InfoDialogs] + !ControlGroup(602).HasFocus() + !Integer.IsEqual(Window.Property(AF3.WidgetContainer),301) + $EXP[Exp_Hub_FirstRow_505]]</param>
         </include>
         <include content="Hub_Combined_Info_Panels">
             <param name="container">Container(506).</param>
-            <param name="visible">[!$EXP[Exp_InfoDialogs] + !ControlGroup(602).HasFocus() + !Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),301) + $EXP[Exp_Hub_FirstRow_506]]</param>
+            <param name="visible">[!$EXP[Exp_InfoDialogs] + !ControlGroup(602).HasFocus() + !Integer.IsEqual(Window.Property(AF3.WidgetContainer),301) + $EXP[Exp_Hub_FirstRow_506]]</param>
         </include>
         <include content="Hub_Combined_Info_Panels">
             <param name="container">Container(507).</param>
-            <param name="visible">[!$EXP[Exp_InfoDialogs] + !ControlGroup(602).HasFocus() + !Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),301) + $EXP[Exp_Hub_FirstRow_507]]</param>
+            <param name="visible">[!$EXP[Exp_InfoDialogs] + !ControlGroup(602).HasFocus() + !Integer.IsEqual(Window.Property(AF3.WidgetContainer),301) + $EXP[Exp_Hub_FirstRow_507]]</param>
         </include>
         <include content="Hub_Combined_Info_Panels">
             <param name="container">Container(508).</param>
-            <param name="visible">[!$EXP[Exp_InfoDialogs] + !ControlGroup(602).HasFocus() + !Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),301) + $EXP[Exp_Hub_FirstRow_508]]</param>
+            <param name="visible">[!$EXP[Exp_InfoDialogs] + !ControlGroup(602).HasFocus() + !Integer.IsEqual(Window.Property(AF3.WidgetContainer),301) + $EXP[Exp_Hub_FirstRow_508]]</param>
         </include>
     </include>
 
@@ -600,7 +600,7 @@
 
     <include name="Hub_Spotlight_Button">
         <!-- <onfocus>SetProperty(HomeSwitcher.IsVisible,True,Home)</onfocus> -->
-        <onfocus>SetProperty(TMDbHelper.WidgetContainer,301,$PARAM[window])</onfocus>
+        <onfocus>SetProperty(AF3.WidgetContainer,301,$PARAM[window])</onfocus>
         <onfocus>ClearProperty(Background.ShowOverlay,Home)</onfocus>
         <onfocus>ClearProperty(HomeSwitcher.IsVisible,Home)</onfocus>
         <!-- <onfocus>ClearProperty(InfoPanel.FullSwitch,Home)</onfocus> -->
@@ -831,7 +831,7 @@
         <definition>
             <control type="wraplist" id="301">
                 <preloaditems>2</preloaditems>
-                <onfocus>SetProperty(TMDbHelper.WidgetContainer,301,$PARAM[window])</onfocus>
+                <onfocus>SetProperty(AF3.WidgetContainer,301,$PARAM[window])</onfocus>
                 <onfocus>ClearProperty(Background.ShowOverlay,Home)</onfocus>
 
                 <onfocus condition="Integer.IsEqual(Container(301).NumItems,0)">SetFocus(300)</onfocus>
@@ -954,8 +954,8 @@
     </include>
 
     <include name="Hub_Window_Slide_OnSpotlight">
-        <animation effect="slide" start="0" end="0,240" time="400" tween="quadratic" reversible="false" condition="!ControlGroup(310).HasFocus() + !String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible)) + Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),301)">Conditional</animation>
-        <animation effect="slide" end="0" start="0,240" time="400" tween="quadratic" reversible="false" condition="![!ControlGroup(310).HasFocus() + !String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible)) + Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),301)]">Conditional</animation>
+        <animation effect="slide" start="0" end="0,240" time="400" tween="quadratic" reversible="false" condition="!ControlGroup(310).HasFocus() + !String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible)) + Integer.IsEqual(Window.Property(AF3.WidgetContainer),301)">Conditional</animation>
+        <animation effect="slide" end="0" start="0,240" time="400" tween="quadratic" reversible="false" condition="![!ControlGroup(310).HasFocus() + !String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible)) + Integer.IsEqual(Window.Property(AF3.WidgetContainer),301)]">Conditional</animation>
     </include>
 
     <include name="Hub_Window_Background">

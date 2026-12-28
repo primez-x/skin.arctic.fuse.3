@@ -110,7 +110,6 @@
             "icon": "resource://resource.images.arctic.fuse.3/extras/icons/hard-drive.png",
             "link": "false"
         },
-        "grouping://shortcuts/tmdbhelper/",
         {
             "name": "Plex Discovery",
             "path": "ActivateWindow(videos,\"plugin://plugin.video.plexkodiconnect/?mode=discover_hubs\",return)",
@@ -452,37 +451,16 @@
             "link": "true"
         },
         {
-            "name": "TMDb Movies",
-            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/film.png",
-            "path": "DefaultSearch-TMDBMovies",
-            "node": "videos",
-            "link": "true"
-        },
-        {
-            "name": "TMDb Shows",
-            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/tv.png",
-            "path": "DefaultSearch-TMDBShows",
-            "node": "videos",
-            "link": "true"
-        },
-        {
-            "name": "TMDb Sets",
+            "name": "Plex Movie Sets",
             "icon": "resource://resource.images.arctic.fuse.3/extras/icons/sets.png",
-            "path": "DefaultSearch-TMDBSets",
+            "path": "DefaultSearch-PlexSets",
             "node": "videos",
             "link": "true"
         },
         {
-            "name": "TMDb People",
+            "name": "Plex People",
             "icon": "resource://resource.images.arctic.fuse.3/extras/icons/person3.png",
-            "path": "DefaultSearch-TMDBPeople",
-            "node": "videos",
-            "link": "true"
-        },
-        {
-            "name": "TMDb Keywords",
-            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/key.png",
-            "path": "DefaultSearch-TMDBKeywords",
+            "path": "DefaultSearch-PlexPeople",
             "node": "videos",
             "link": "true"
         },
@@ -490,13 +468,6 @@
             "name": "My Plex Lists",
             "icon": "resource://resource.images.arctic.fuse.3/extras/icons/plex.png",
             "path": "plugin://plugin.video.plexkodiconnect/?mode=discover_lists",
-            "node": "videos",
-            "link": "true"
-        },
-        {
-            "name": "MDB Lists",
-            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/list.png",
-            "path": "DefaultSearch-TMDBListsMDBList",
             "node": "videos",
             "link": "true"
         },
@@ -556,6 +527,13 @@
     ],
     "grouping://shortcuts/sources/": [
         {
+            "name": "SkinVariables Custom Filter",
+            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/filter.png",
+            "link": "false",
+            "node": "videos",
+            "path": "plugin://script.skinvariables/?info=get_filter_files"
+        },
+        {
             "name": "Video Sources",
             "path": "sources://video/",
             "icon": "resource://resource.images.arctic.fuse.3/extras/icons/hard-drive.png",
@@ -597,55 +575,6 @@
             "icon": "resource://resource.images.arctic.fuse.3/extras/icons/hard-drive.png",
             "node": "games",
             "link": "false"
-        }
-    ],
-    "grouping://shortcuts/tmdbhelper/": [
-        {
-            "name": "SkinVariables Custom Filter",
-            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/filter.png",
-            "link": "false",
-            "node": "videos",
-            "path": "plugin://script.skinvariables/?info=get_filter_files"
-        },
-        {
-            "name": "TMDbHelper Nodes",
-            "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node",
-            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/plug.png",
-            "link": "false",
-            "rule": "System.HasAddon(plugin.video.themoviedb.helper)",
-            "node": "videos"
-        },
-        {
-            "name": "TMDbHelper Movies",
-            "path": "plugin://plugin.video.themoviedb.helper/?info=dir_movie",
-            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/plug.png",
-            "link": "false",
-            "rule": "System.HasAddon(plugin.video.themoviedb.helper)",
-            "node": "videos"
-        },
-        {
-            "name": "TMDbHelper TV Shows",
-            "path": "plugin://plugin.video.themoviedb.helper/?info=dir_tv",
-            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/plug.png",
-            "link": "false",
-            "rule": "System.HasAddon(plugin.video.themoviedb.helper)",
-            "node": "videos"
-        },
-        {
-            "name": "TMDbHelper Randomised",
-            "path": "plugin://plugin.video.themoviedb.helper/?info=dir_random",
-            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/plug.png",
-            "link": "false",
-            "rule": "System.HasAddon(plugin.video.themoviedb.helper)",
-            "node": "videos"
-        },
-        {
-            "name": "TMDbHelper All",
-            "path": "plugin://plugin.video.themoviedb.helper/",
-            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/plug.png",
-            "link": "false",
-            "rule": "System.HasAddon(plugin.video.themoviedb.helper)",
-            "node": "videos"
         }
     ],
     "grouping://shortcuts/default/": [
@@ -1164,12 +1093,6 @@
             "name": "Event Log",
             "path": "ActivateWindow(eventlog)",
             "icon": "resource://resource.images.arctic.fuse.3/extras/icons/list-check.png",
-            "link": "true"
-        },
-        {
-            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/configure.png",
-            "name": "Configure TMDbHelper",
-            "path": "RunPlugin(plugin://plugin.video.themoviedb.helper/?info=dir_settings)",
             "link": "true"
         }
     ],

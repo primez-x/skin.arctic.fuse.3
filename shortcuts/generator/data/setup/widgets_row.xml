@@ -67,27 +67,27 @@
         </rule>
         <rule>
             <condition>{item_path}==Stacked_Movie_Recommendations</condition>
-            <value>plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;nextpage=false&amp;cacheonly=true&amp;length=1&amp;amp;tmdb_type=movie&amp;amp;query=$INFO[Window.Property(WidgetMeta.{widget_prev_id}.Title)]$INFO[Window.Property(WidgetMeta.{widget_prev_id}.TMDb_ID),&amp;amp;tmdb_id=,]</value>
+            <value>plugin://plugin.video.plexkodiconnect/starlight/similar?type=movie&amp;amp;rating_key=$INFO[Window.Property(WidgetMeta.{widget_prev_id}.Key)]&amp;amp;dbid=$INFO[Window.Property(WidgetMeta.{widget_prev_id}.DBID)]</value>
         </rule>
         <rule>
             <condition>{item_path}==Stacked_TVShows_Recommendations</condition>
-            <value>plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;nextpage=false&amp;cacheonly=true&amp;length=1&amp;amp;tmdb_type=tv&amp;amp;query=$INFO[Window.Property(WidgetMeta.{widget_prev_id}.TvShowTitle)]$INFO[Window.Property(WidgetMeta.{widget_prev_id}.TMDb_ID),&amp;amp;tmdb_id=,]</value>
+            <value>plugin://plugin.video.plexkodiconnect/starlight/similar?type=tvshow&amp;amp;rating_key=$INFO[Window.Property(WidgetMeta.{widget_prev_id}.Key)]&amp;amp;dbid=$INFO[Window.Property(WidgetMeta.{widget_prev_id}.DBID)]</value>
         </rule>
         <rule>
             <condition>{item_path}==Stacked_Movie_Year</condition>
-            <value>plugin://plugin.video.themoviedb.helper/?info=discover&amp;nextpage=false&amp;cacheonly=true&amp;length=1&amp;amp;tmdb_type=movie&amp;amp;sort_by=vote_count.desc&amp;amp;primary_release_year=$INFO[Window.Property(WidgetMeta.{widget_prev_id}.Year)]</value>
+            <value>videodb://movies/titles/?xsp=%7B%22type%22%3A%22movies%22%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22year%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[Window.Property(WidgetMeta.{widget_prev_id}.Year)]%22%5D%7D%5D%7D%7D</value>
         </rule>
         <rule>
             <condition>{item_path}==Stacked_TVShows_Year</condition>
-            <value>plugin://plugin.video.themoviedb.helper/?info=discover&amp;nextpage=false&amp;cacheonly=true&amp;length=1&amp;amp;tmdb_type=tv&amp;amp;sort_by=vote_count.desc&amp;amp;first_air_date_year=$INFO[Window.Property(WidgetMeta.{widget_prev_id}.Year)]</value>
+            <value>videodb://tvshows/titles/?xsp=%7B%22type%22%3A%22tvshows%22%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22year%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[Window.Property(WidgetMeta.{widget_prev_id}.Year)]%22%5D%7D%5D%7D%7D</value>
         </rule>
         <rule>
             <condition>{item_path}==Stacked_Movie_Genre</condition>
-            <value>plugin://plugin.video.themoviedb.helper/?info=discover&amp;nextpage=false&amp;cacheonly=true&amp;length=1&amp;amp;tmdb_type=movie&amp;amp;sort_by=vote_count.desc&amp;amp;with_genres=$INFO[Window.Property(WidgetMeta.{widget_prev_id}.Genre)]</value>
+            <value>videodb://movies/titles/?xsp=%7B%22type%22%3A%22movies%22%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[Window.Property(WidgetMeta.{widget_prev_id}.Genre)]%22%5D%7D%5D%7D%7D</value>
         </rule>
         <rule>
             <condition>{item_path}==Stacked_TVShows_Genre</condition>
-            <value>plugin://plugin.video.themoviedb.helper/?info=discover&amp;nextpage=false&amp;cacheonly=true&amp;length=1&amp;amp;tmdb_type=tv&amp;amp;sort_by=vote_count.desc&amp;amp;with_genres=$INFO[Window.Property(WidgetMeta.{widget_prev_id}.Genre)]</value>
+            <value>videodb://tvshows/titles/?xsp=%7B%22type%22%3A%22tvshows%22%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[Window.Property(WidgetMeta.{widget_prev_id}.Genre)]%22%5D%7D%5D%7D%7D</value>
         </rule>
         <rule>
             <condition>True</condition>
@@ -187,14 +187,6 @@
         </rule>
     </rules>
     <rules name="widget_usewidgetlabel">
-        <rule>
-            <condition>{item_path}&lt;&lt;plugin://plugin.video.themoviedb.helper/?info=random_genres</condition>
-            <value>True</value>
-        </rule>
-        <rule>
-            <condition>{item_path}&lt;&lt;plugin://plugin.video.themoviedb.helper/?info=random_keyword</condition>
-            <value>True</value>
-        </rule>
         <rule>
             <condition>{item_path}&lt;&lt;plugin://script.skinvariables/?info=get_params_file</condition>
             <value>True</value>

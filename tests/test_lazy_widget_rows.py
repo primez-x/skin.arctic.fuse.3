@@ -128,11 +128,11 @@ class StandardInfoPanelTests(unittest.TestCase):
 
         home = (SKIN_ROOT / "1080i" / "Includes_Home.xml").read_text(encoding="utf-8")
         self.assertIn(
-            "$EXP[Exp_Hub_FirstRow_$PARAM[row]]\">SetProperty(TMDbHelper.WidgetContainer,$PARAM[row])</onfocus>", home
+            "$EXP[Exp_Hub_FirstRow_$PARAM[row]]\">SetProperty(AF3.WidgetContainer,$PARAM[row])</onfocus>", home
         )
         for n in rows:
             self.assertIn(f"<param name=\"row\">{n}</param>", home)
-        self.assertIn(">SetProperty(TMDbHelper.WidgetContainer,501)</onfocus>", home)
+        self.assertIn(">SetProperty(AF3.WidgetContainer,501)</onfocus>", home)
 
 
 class PosterWallGenreTests(unittest.TestCase):

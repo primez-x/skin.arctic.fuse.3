@@ -54,10 +54,7 @@ class YouTubeHubWindowTests(unittest.TestCase):
         self.assertEqual("!String.IsEmpty(Skin.String(HomeSwitcher.1110.Icon))", values[0].get("condition"))
         self.assertEqual(ICONS + "youtube.png", values[-1].text)
 
-    def test_tmdbhelper_tracks_the_hub_window(self):
-        onloads = [n.text for n in _root("Home.xml").findall("onload")]
-        local_ids = next(t for t in onloads if "TMDbHelper.UseLocalWindowIDs" in t)
-        self.assertIn("|11110", local_ids)
+    def test_overlay_tracks_the_hub_window(self):
         overlay = next(n for n in _root("Includes_Overlay.xml").iter("variable") if n.get("name") == "Overlay_WidgetContainer")
         self.assertIn("Window.IsVisible(11110)", [v.get("condition") for v in overlay.findall("value")])
 

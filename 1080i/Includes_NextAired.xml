@@ -3,9 +3,7 @@
 
     <include name="NextAired_Content">
         <include content="Hub_Widgets_Grouplist">
-            <include content="NextAired_Widgets">
-                <param name="info">library_nextaired</param>
-            </include>
+            <include>NextAired_Widgets</include>
         </include>
     </include>
 
@@ -13,58 +11,58 @@
         <include content="Hub_Standard_Widget">
             <param name="altvisible">[!String.IsEmpty(Window.Property(ReloadWidgets))]</param>
             <param name="id">01</param>
-            <param name="label">$INFO[Container(501).ListItem.Property(widget)]$INFO[Container(501).ListItem.Property(air_date_short),$COMMA ,]</param>
+            <param name="label">$INFO[Container(501).ListItem.Premiered]</param>
             <param name="visible">true</param>
-            <content target="videos">plugin://plugin.video.themoviedb.helper/?info=$PARAM[info]&amp;reload=$INFO[System.Time(hh)]&amp;startdate=-1&amp;days=1&amp;widget=True&amp;tmdb_type=episode</content>
+            <content target="videos">plugin://plugin.video.plexkodiconnect/starlight/calendar?day=-1&amp;reload=$INFO[System.Time(hh)]</content>
         </include>
         <include content="Hub_Standard_Widget">
             <param name="altvisible">[!String.IsEmpty(Window.Property(ReloadWidgets))]</param>
             <param name="id">02</param>
-            <param name="label">$INFO[Container(502).ListItem.Property(widget)]$INFO[Container(502).ListItem.Property(air_date_short),$COMMA ,]</param>
+            <param name="label">$INFO[Container(502).ListItem.Premiered]</param>
             <param name="visible">true</param>
-            <content target="videos">plugin://plugin.video.themoviedb.helper/?info=$PARAM[info]&amp;reload=$INFO[System.Time(hh)]&amp;startdate=0&amp;days=1&amp;widget=True&amp;tmdb_type=episode</content>
+            <content target="videos">plugin://plugin.video.plexkodiconnect/starlight/calendar?day=0&amp;reload=$INFO[System.Time(hh)]</content>
         </include>
         <include content="Hub_Standard_Widget">
             <param name="altvisible">[!String.IsEmpty(Window.Property(ReloadWidgets))]</param>
             <param name="id">03</param>
-            <param name="label">$INFO[Container(503).ListItem.Property(widget)]$INFO[Container(503).ListItem.Property(air_date_short),$COMMA ,]</param>
+            <param name="label">$INFO[Container(503).ListItem.Premiered]</param>
             <param name="visible">true</param>
-            <content target="videos">plugin://plugin.video.themoviedb.helper/?info=$PARAM[info]&amp;reload=$INFO[System.Time(hh)]&amp;startdate=1&amp;days=1&amp;widget=True&amp;tmdb_type=episode</content>
+            <content target="videos">plugin://plugin.video.plexkodiconnect/starlight/calendar?day=1&amp;reload=$INFO[System.Time(hh)]</content>
         </include>
         <include content="Hub_Standard_Widget">
             <param name="altvisible">[!String.IsEmpty(Window.Property(ReloadWidgets))]</param>
             <param name="id">04</param>
-            <param name="label">$INFO[Container(504).ListItem.Property(widget)]$INFO[Container(504).ListItem.Property(air_date_short),$COMMA ,]</param>
+            <param name="label">$INFO[Container(504).ListItem.Premiered]</param>
             <param name="visible">true</param>
-            <content target="videos">plugin://plugin.video.themoviedb.helper/?info=$PARAM[info]&amp;reload=$INFO[System.Time(hh)]&amp;startdate=2&amp;days=1&amp;widget=True&amp;tmdb_type=episode</content>
+            <content target="videos">plugin://plugin.video.plexkodiconnect/starlight/calendar?day=2&amp;reload=$INFO[System.Time(hh)]</content>
         </include>
         <include content="Hub_Standard_Widget">
             <param name="altvisible">[!String.IsEmpty(Window.Property(ReloadWidgets))]</param>
             <param name="id">05</param>
-            <param name="label">$INFO[Container(505).ListItem.Property(widget)]$INFO[Container(505).ListItem.Property(air_date_short),$COMMA ,]</param>
+            <param name="label">$INFO[Container(505).ListItem.Premiered]</param>
             <param name="visible">true</param>
-            <content target="videos">plugin://plugin.video.themoviedb.helper/?info=$PARAM[info]&amp;reload=$INFO[System.Time(hh)]&amp;startdate=3&amp;days=1&amp;widget=True&amp;tmdb_type=episode</content>
+            <content target="videos">plugin://plugin.video.plexkodiconnect/starlight/calendar?day=3&amp;reload=$INFO[System.Time(hh)]</content>
         </include>
         <include content="Hub_Standard_Widget">
             <param name="altvisible">[!String.IsEmpty(Window.Property(ReloadWidgets))]</param>
             <param name="id">06</param>
-            <param name="label">$INFO[Container(506).ListItem.Property(widget)]$INFO[Container(506).ListItem.Property(air_date_short),$COMMA ,]</param>
+            <param name="label">$INFO[Container(506).ListItem.Premiered]</param>
             <param name="visible">true</param>
-            <content target="videos">plugin://plugin.video.themoviedb.helper/?info=$PARAM[info]&amp;reload=$INFO[System.Time(hh)]&amp;startdate=4&amp;days=1&amp;widget=True&amp;tmdb_type=episode</content>
+            <content target="videos">plugin://plugin.video.plexkodiconnect/starlight/calendar?day=4&amp;reload=$INFO[System.Time(hh)]</content>
         </include>
         <include content="Hub_Standard_Widget">
             <param name="altvisible">[!String.IsEmpty(Window.Property(ReloadWidgets))]</param>
             <param name="id">07</param>
-            <param name="label">$INFO[Container(507).ListItem.Property(widget)]$INFO[Container(507).ListItem.Property(air_date_short),$COMMA ,]</param>
+            <param name="label">$INFO[Container(507).ListItem.Premiered]</param>
             <param name="visible">true</param>
-            <content target="videos">plugin://plugin.video.themoviedb.helper/?info=$PARAM[info]&amp;reload=$INFO[System.Time(hh)]&amp;startdate=5&amp;days=1&amp;widget=True&amp;tmdb_type=episode</content>
+            <content target="videos">plugin://plugin.video.plexkodiconnect/starlight/calendar?day=5&amp;reload=$INFO[System.Time(hh)]</content>
         </include>
         <include content="Hub_Standard_Widget">
             <param name="altvisible">[!String.IsEmpty(Window.Property(ReloadWidgets))]</param>
             <param name="id">08</param>
-            <param name="label">$INFO[Container(508).ListItem.Property(widget)]$INFO[Container(508).ListItem.Property(air_date_short),$COMMA ,]</param>
+            <param name="label">$INFO[Container(508).ListItem.Premiered]</param>
             <param name="visible">true</param>
-            <content target="videos">plugin://plugin.video.themoviedb.helper/?info=$PARAM[info]&amp;reload=$INFO[System.Time(hh)]&amp;startdate=6&amp;days=1&amp;widget=True&amp;tmdb_type=episode</content>
+            <content target="videos">plugin://plugin.video.plexkodiconnect/starlight/calendar?day=6&amp;reload=$INFO[System.Time(hh)]</content>
         </include>
     </include>
 

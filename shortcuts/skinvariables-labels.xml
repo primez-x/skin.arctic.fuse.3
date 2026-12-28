@@ -120,16 +120,10 @@
         <value condition="!String.IsEmpty(ListItem.AddonNews)">[B][COLOR=dialog_fg_90]$LOCALIZE[24036][/COLOR][/B][CR]$INFO[ListItem.AddonNews]</value>
     </variable>
 
-    <variable name="Label_AwardsWon" containers="7000">
-        <value condition="!String.IsEmpty({listitem}.Property(Awards_Won_CR))">[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31286]$INFO[{listitem}.Property(Total_Awards_Won), ,] $LOCALIZE[31064][/COLOR][/B][CR]$INFO[{listitem}.Property(Awards_Won_CR)]</value>
-    </variable>
 
-    <variable name="Label_AwardsNominated" containers="7000">
-        <value condition="!String.IsEmpty({listitem}.Property(Awards_Nominated_CR))">[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31287]$INFO[{listitem}.Property(Total_Awards_Nominated), ,] $LOCALIZE[31064][/COLOR][/B][CR]$INFO[{listitem}.Property(Awards_Nominated_CR)]</value>
-    </variable>
 
     <variable name="Label_PlotBox" containers="7000">
-        <value>$INFO[{listitem}.Tagline,[B][COLOR=dialog_fg_90]$LOCALIZE[202][/COLOR][/B][CR],[CR][CR]]$VAR[Label_Plot{cid}{lid},[B][COLOR=dialog_fg_90]$LOCALIZE[31028][/COLOR][/B][CR],]$VAR[Label_Critics{cid}{lid},[CR][CR],]$VAR[Label_Directing{cid}{lid},[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31038][/COLOR][/B][CR],]$VAR[Label_Writing{cid}{lid},[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31039][/COLOR][/B][CR],]$VAR[Label_TopCast{cid}{lid},[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31076][/COLOR][/B][CR],]$VAR[Label_Production{cid}{lid},[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31383][/COLOR][/B][CR],]$VAR[Label_Sound{cid}{lid},[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31052][/COLOR][/B][CR],]$VAR[Label_ArtDepartment{cid}{lid},[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31072][/COLOR][/B][CR],]$VAR[Label_Cinematography{cid}{lid},[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31067][/COLOR][/B][CR],]$VAR[Label_Editing{cid}{lid},[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31075][/COLOR][/B][CR],]$INFO[{listitem}.Property(Awards),[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31064][/COLOR][/B][CR],]$VAR[Label_AwardsWon{cid}{lid}]$VAR[Label_AwardsNominated{cid}{lid}]</value>
+        <value>$INFO[{listitem}.Tagline,[B][COLOR=dialog_fg_90]$LOCALIZE[202][/COLOR][/B][CR],[CR][CR]]$VAR[Label_Plot{cid}{lid},[B][COLOR=dialog_fg_90]$LOCALIZE[31028][/COLOR][/B][CR],]$VAR[Label_Critics{cid}{lid},[CR][CR],]$VAR[Label_Directing{cid}{lid},[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31038][/COLOR][/B][CR],]$VAR[Label_Writing{cid}{lid},[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31039][/COLOR][/B][CR],]$VAR[Label_TopCast{cid}{lid},[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31076][/COLOR][/B][CR],]$VAR[Label_Production{cid}{lid},[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31383][/COLOR][/B][CR],]$VAR[Label_Sound{cid}{lid},[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31052][/COLOR][/B][CR],]$VAR[Label_ArtDepartment{cid}{lid},[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31072][/COLOR][/B][CR],]$VAR[Label_Cinematography{cid}{lid},[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31067][/COLOR][/B][CR],]$VAR[Label_Editing{cid}{lid},[CR][CR][B][COLOR=dialog_fg_90]$LOCALIZE[31075][/COLOR][/B][CR],]</value>
     </variable>
 
 </includes>

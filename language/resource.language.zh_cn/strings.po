@@ -320,10 +320,6 @@ msgctxt "#31063"
 msgid "Watched episodes"
 msgstr "已观看剧集"
 
-msgctxt "#31064"
-msgid "Awards"
-msgstr "奖项"
-
 msgctxt "#31065"
 msgid "Creator"
 msgstr "主创"
@@ -1185,10 +1181,6 @@ msgid "Played"
 msgstr "已播放"
 
 #: /1080i/Includes_Labels.xml
-msgctxt "#31284"
-msgid "Discover movies and tvshows on TMDb."
-msgstr "在 TMDb 上探索电影和电视剧。"
-
 msgctxt "#31285"
 msgid "Classification (MPAA)"
 msgstr "分级 (MPAA)"
@@ -1727,10 +1719,6 @@ msgid "Video OSD"
 msgstr "视频 OSD"
 
 #: /1080i/SkinSettings.xml
-msgctxt "#31435"
-msgid "TMDbHelper lookups"
-msgstr "TMDbHelper 查询"
-
 #: /1080i/Includes_Labels.xml
 msgctxt "#31438"
 msgid "Simple"

@@ -252,7 +252,7 @@ Sourced from `Info_Panel` + `Includes_DialogInfo.xml`. When building any detail 
 - **Always provide a `<hitrect x="0" y="0" w="0" h="0"/>`** on decorative grouplists so they don't
   steal focus/click.
 - **`preloaditems>0`** on view grids. `pagecontrol>66` for the scrollbar.
-- **`onfocus`** on the grid: `ClearProperty(TMDbHelper.WidgetContainer)`,
+- **`onfocus`** on the grid: `ClearProperty(AF3.WidgetContainer)`,
   `SetProperty(Background.ShowOverlay,True,Home)`, `SetProperty(InfoPanel.FullSwitch,Wall,Home)`.
 - **Validation:** `python3 -c "import xml.etree.ElementTree as ET; ET.parse('1080i/Includes_Views_Wall.xml')"`
   (Kodi resolves includes/constants at runtime; stdlib parse catches unclosed tags / bad nesting).

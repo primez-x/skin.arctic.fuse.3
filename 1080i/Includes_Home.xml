@@ -223,7 +223,7 @@
         <onleft>ActivateWindow(1181)</onleft>
         <oninfo>ActivateWindow(1181)</oninfo>
 
-        <!-- <onright condition="![String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Wall) | String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Combined)]">SetFocus($INFO[Window.Property(TMDBHelper.WidgetContainer)],0,absolute)</onright>
+        <!-- <onright condition="![String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Wall) | String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Combined)]">SetFocus($INFO[Window.Property(AF3.WidgetContainer)],0,absolute)</onright>
         <onright condition="[String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Wall) | String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Combined)]">400</onright> -->
 
         <onright>400</onright>
@@ -244,7 +244,7 @@
     </include>
 
     <include name="Home_FirstRow_Focus">
-        <onfocus condition="String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Standard) + Integer.IsGreaterOrEqual(Window.Property(TMDBHelper.WidgetContainer),501) + Integer.IsLess(Window.Property(TMDBHelper.WidgetContainer),600) + $EXP[Exp_Hub_FirstRow_$PARAM[row]]">SetProperty(TMDbHelper.WidgetContainer,$PARAM[row])</onfocus>
+        <onfocus condition="String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Standard) + Integer.IsGreaterOrEqual(Window.Property(AF3.WidgetContainer),501) + Integer.IsLess(Window.Property(AF3.WidgetContainer),600) + $EXP[Exp_Hub_FirstRow_$PARAM[row]]">SetProperty(AF3.WidgetContainer,$PARAM[row])</onfocus>
     </include>
 
     <include name="Home_Control">
@@ -296,7 +296,7 @@
                     <param name="window">$PARAM[window]</param>
                     <param name="row">508</param>
                 </include>
-                <onfocus condition="String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Standard) + Integer.IsGreaterOrEqual(Window.Property(TMDBHelper.WidgetContainer),501) + Integer.IsLess(Window.Property(TMDBHelper.WidgetContainer),600) + !$EXP[Exp_Hub_FirstRow_501] + !$EXP[Exp_Hub_FirstRow_502] + !$EXP[Exp_Hub_FirstRow_503] + !$EXP[Exp_Hub_FirstRow_504] + !$EXP[Exp_Hub_FirstRow_505] + !$EXP[Exp_Hub_FirstRow_506] + !$EXP[Exp_Hub_FirstRow_507] + !$EXP[Exp_Hub_FirstRow_508]">SetProperty(TMDbHelper.WidgetContainer,501)</onfocus>
+                <onfocus condition="String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Standard) + Integer.IsGreaterOrEqual(Window.Property(AF3.WidgetContainer),501) + Integer.IsLess(Window.Property(AF3.WidgetContainer),600) + !$EXP[Exp_Hub_FirstRow_501] + !$EXP[Exp_Hub_FirstRow_502] + !$EXP[Exp_Hub_FirstRow_503] + !$EXP[Exp_Hub_FirstRow_504] + !$EXP[Exp_Hub_FirstRow_505] + !$EXP[Exp_Hub_FirstRow_506] + !$EXP[Exp_Hub_FirstRow_507] + !$EXP[Exp_Hub_FirstRow_508]">SetProperty(AF3.WidgetContainer,501)</onfocus>
                 <onfocus condition="$PARAM[overlay]">SetProperty(InfoPanel.FullSwitch,Wall,Home)</onfocus>
                 <onfocus condition="![$PARAM[overlay]]">ClearProperty(InfoPanel.FullSwitch,Home)</onfocus>
                 <onfocus condition="$PARAM[overlay]">SetProperty(Background.ShowOverlay,True,Home)</onfocus>

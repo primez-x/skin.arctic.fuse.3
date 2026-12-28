@@ -103,7 +103,7 @@ class TrailerFullscreenPlaybackTests(unittest.TestCase):
             shortcut["infolabels"],
             {
                 "listitem_trailer": "Container.ListItem.Trailer",
-                "tmdbhelper_trailer": "Window(Home).Property(TMDbHelper.ListItem.Trailer)",
+                "plex_trailer": "Window(Home).Property(PlexHelper.ListItem.Trailer)",
             },
         )
         self.assertEqual(
@@ -114,7 +114,7 @@ class TrailerFullscreenPlaybackTests(unittest.TestCase):
                         "rules": ["!String.IsEmpty(Container.ListItem.Trailer)"],
                         "value": "{listitem_trailer}",
                     },
-                    "{tmdbhelper_trailer}",
+                    "{plex_trailer}",
                 ]
             },
         )

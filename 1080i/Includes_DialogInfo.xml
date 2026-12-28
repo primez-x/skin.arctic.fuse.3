@@ -118,35 +118,35 @@
             <right>$PARAM[indent]</right>
             <control type="group">
                 <include content="DialogInfo_Animation_Left" condition="!String.IsEqual(Window(Home).Property(InfoPanel.FullSwitch),Spotlight)">
-                    <param name="condition">[String.IsEqual(Window(Home).Property(InfoPanel.FullSwitch),Full) | String.IsEqual(ListItem.Property(tmdb_type),person) | Window.ISVisible(1190) | Window.ISVisible(1193) | Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)]</param>
+                    <param name="condition">[String.IsEqual(Window(Home).Property(InfoPanel.FullSwitch),Full) | String.IsEqual(ListItem.Property(PlexType),person) | Window.ISVisible(1190) | Window.ISVisible(1193) | Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)]</param>
                 </include>
                 <include content="DialogInfo_Animation_Delay" condition="String.IsEqual(Window(Home).Property(InfoPanel.FullSwitch),Spotlight)">
                     <param name="condition">true</param>
                 </include>
-                <include content="Info_Panel" condition="!String.IsEqual(ListItem.Property(tmdb_type),person)">
+                <include content="Info_Panel" condition="!String.IsEqual(ListItem.Property(PlexType),person)">
                     <param name="plotheight">120</param>
                     <param name="plotwidth">$PARAM[plotwidth]</param>
                     <param name="include_title">true</param>
                     <param name="include_details">false</param>
-                    <param name="croplogo">Window(Home).Property(TMDbHelper.ListItem.Current.CropImage)</param>
+                    <param name="croplogo">Window(Home).Property(PlexHelper.ListItem.CropImage)</param>
                 </include>
-                <include content="Info_Panel" condition="String.IsEqual(ListItem.Property(tmdb_type),person)">
+                <include content="Info_Panel" condition="String.IsEqual(ListItem.Property(PlexType),person)">
                     <param name="use_textbox">true</param>
                     <param name="plotheight">560</param>
                     <param name="plotwidth">$PARAM[plotwidth]</param>
                     <param name="include_title">true</param>
                     <param name="include_details">false</param>
-                    <param name="croplogo">Window(Home).Property(TMDbHelper.ListItem.Current.CropImage)</param>
+                    <param name="croplogo">Window(Home).Property(PlexHelper.ListItem.CropImage)</param>
                 </include>
             </control>
             <control type="group">
                 <include content="DialogInfo_Animation_Left" condition="!String.IsEqual(Window(Home).Property(InfoPanel.FullSwitch),Spotlight)">
-                    <param name="condition">[String.IsEqual(Window(Home).Property(InfoPanel.FullSwitch),Wall) | String.IsEqual(Window(Home).Property(InfoPanel.FullSwitch),List) | String.IsEqual(Window(Home).Property(InfoPanel.FullSwitch),Full) | String.IsEqual(ListItem.Property(tmdb_type),person) | Window.ISVisible(1190) | Window.ISVisible(1193) | Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)]</param>
+                    <param name="condition">[String.IsEqual(Window(Home).Property(InfoPanel.FullSwitch),Wall) | String.IsEqual(Window(Home).Property(InfoPanel.FullSwitch),List) | String.IsEqual(Window(Home).Property(InfoPanel.FullSwitch),Full) | String.IsEqual(ListItem.Property(PlexType),person) | Window.ISVisible(1190) | Window.ISVisible(1193) | Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)]</param>
                 </include>
                 <include content="DialogInfo_Animation_Delay" condition="String.IsEqual(Window(Home).Property(InfoPanel.FullSwitch),Spotlight)">
                     <param name="condition">true</param>
                 </include>
-                <include content="Info_Panel" condition="!String.IsEqual(ListItem.Property(tmdb_type),person)">
+                <include content="Info_Panel" condition="!String.IsEqual(ListItem.Property(PlexType),person)">
                     <param name="plotheight">120</param>
                     <param name="plotwidth">$PARAM[plotwidth]</param>
                     <param name="include_title">false</param>
@@ -167,7 +167,7 @@
                     <param name="line_height">46</param>
                     <param name="chips_target">Episode</param>
                 </include>
-                <include content="Info_Panel" condition="String.IsEqual(ListItem.Property(tmdb_type),person)">
+                <include content="Info_Panel" condition="String.IsEqual(ListItem.Property(PlexType),person)">
                     <param name="use_textbox">true</param>
                     <param name="plotheight">560</param>
                     <param name="plotwidth">$PARAM[plotwidth]</param>
@@ -179,7 +179,7 @@
                 <top>400</top>
                 <orientation>vertical</orientation>
                 <include>DialogInfo_Animation_Left</include>
-                <include condition="!String.IsEqual(ListItem.Property(tmdb_type),person)">$PARAM[extended_include]</include>
+                <include condition="!String.IsEqual(ListItem.Property(PlexType),person)">$PARAM[extended_include]</include>
             </control>
         </definition>
     </include>
@@ -207,17 +207,17 @@
         <param name="include_filter">false</param>
         <definition>
             <item>
-                <label>$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[type].$PARAM[item].Name)]</label>
-                <label2>$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[type].$PARAM[item].Role)]</label2>
-                <icon>$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[type].$PARAM[item].Thumb)]</icon>
+                <label>$INFO[Window(Home).Property(PlexHelper.ListItem.$PARAM[type].$PARAM[item].Name)]</label>
+                <label2>$INFO[Window(Home).Property(PlexHelper.ListItem.$PARAM[type].$PARAM[item].Role)]</label2>
+                <icon>$INFO[Window(Home).Property(PlexHelper.ListItem.$PARAM[type].$PARAM[item].Thumb)]</icon>
                 <property name="is_static">true</property>
                 <property name="fallback.icon">fallback/no-image-actor.png</property>
-                <property name="tmdb_type">person</property>
-                <property name="tmdb_id">$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[type].$PARAM[item].TMDb_ID)]</property>
-                <property name="folderpath">$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[type].$PARAM[item].TMDb_ID),plugin://plugin.video.themoviedb.helper/?info=details&amp;tmdb_type=person&amp;tmdb_id=,]</property>
-                <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.$PARAM[type].$PARAM[item].TMDb_ID))</visible>
+                <property name="PlexType">person</property>
+                <property name="PlexKey">$INFO[Window(Home).Property(PlexHelper.ListItem.$PARAM[type].$PARAM[item].Key)]</property>
+                <property name="folderpath">$INFO[Window(Home).Property(PlexHelper.ListItem.$PARAM[type].$PARAM[item].Key),plugin://plugin.video.plexkodiconnect/starlight/personcard?person_key=,]</property>
+                <visible>!String.IsEmpty(Window(Home).Property(PlexHelper.ListItem.$PARAM[type].$PARAM[item].Key))</visible>
                 <include content="Object_Visible" condition="$PARAM[include_filter]">
-                    <param name="visible">String.Contains(Window(Home).Property(TMDbHelper.ListItem.$PARAM[type].$PARAM[item].$PARAM[filter_key]),$PARAM[filter_value])</param>
+                    <param name="visible">String.Contains(Window(Home).Property(PlexHelper.ListItem.$PARAM[type].$PARAM[item].$PARAM[filter_key]),$PARAM[filter_value])</param>
                 </include>
             </item>
         </definition>
@@ -314,7 +314,7 @@
             <param name="widget_showoverlay">true</param>
             <param name="altvisible">true</param>
             <onfocus>SetProperty(CurrentID,$ESCINFO[Window.Property(BaseID)])</onfocus>
-            <content>$INFO[ListItem.UniqueID(tmdb),plugin://plugin.video.themoviedb.helper/?info=stars_in_movies&amp;tmdb_type=person&amp;tmdb_id=,&amp;limit=250&amp;sort_by=premiered&amp;nextpage=false&amp;cacheonly=true&amp;length=1&amp;exclude_key=genre&amp;exclude_value=Documentary / News / Talk]</content>
+            <content>$INFO[ListItem.Property(Starlight.PersonKey),plugin://plugin.video.plexkodiconnect/starlight/credits?category=movie&amp;person_key=,]</content>
             <include>DialogInfo_Widgets_Action</include>
         </include>
         <include content="Widget_Info_Row">
@@ -332,7 +332,7 @@
             <param name="visible">$EXP[Exp_InfoDialogs_WidgetsGroup_HasFocus]</param>
             <param name="altvisible">!String.IsEqual(Window.Property(CurrentID),Window.Property(BaseID))</param>
             <onfocus>SetProperty(CurrentID,$ESCINFO[Window.Property(BaseID)])</onfocus>
-            <content>$INFO[ListItem.UniqueID(tmdb),plugin://plugin.video.themoviedb.helper/?info=stars_in_tvshows&amp;tmdb_type=person&amp;tmdb_id=,&amp;limit=250&amp;sort_by=premiered&amp;nextpage=false&amp;cacheonly=true&amp;length=1&amp;exclude_key=genre&amp;exclude_value=Documentary / News / Talk]</content>
+            <content>$INFO[ListItem.Property(Starlight.PersonKey),plugin://plugin.video.plexkodiconnect/starlight/credits?category=show&amp;person_key=,]</content>
             <include>DialogInfo_Widgets_Action</include>
         </include>
         <include content="Widget_Info_Row">
@@ -350,7 +350,7 @@
             <param name="visible">$EXP[Exp_InfoDialogs_WidgetsGroup_HasFocus]</param>
             <param name="altvisible">!String.IsEqual(Window.Property(CurrentID),Window.Property(BaseID))</param>
             <onfocus>SetProperty(CurrentID,$ESCINFO[Window.Property(BaseID)])</onfocus>
-            <content>$INFO[ListItem.UniqueID(tmdb),plugin://plugin.video.themoviedb.helper/?info=crew_in_both&amp;tmdb_type=person&amp;tmdb_id=,&amp;limit=250&amp;sort_by=premiered&amp;nextpage=false&amp;cacheonly=true&amp;length=1]</content>
+            <content>$INFO[ListItem.Property(Starlight.PersonKey),plugin://plugin.video.plexkodiconnect/starlight/credits?category=crew&amp;person_key=,]</content>
             <include>DialogInfo_Widgets_Action</include>
         </include>
 
@@ -382,7 +382,7 @@
             <onclick condition="$EXP[Exp_DialogInfo_DiscoverTV] + String.IsEmpty(Container(5019).ListItem.DBID)">RunPlugin($ESCINFO[Container(5019).ListItem.FileNameAndPath])</onclick>
         </include>
         <!-- Library TV: who is in the highlighted episode, above the Seasons row -->
-        <include content="Widget_Info_Row" condition="$EXP[Exp_DialogInfo_ShowRows] + ![!Skin.HasSetting(Info.UseLocalCast) + $EXP[Exp_TMDbHelper_IsData]]">
+        <include content="Widget_Info_Row" condition="$EXP[Exp_DialogInfo_ShowRows] + ![!Skin.HasSetting(Info.UseLocalCast) + $EXP[Exp_PlexHelper_IsData]]">
             <param name="id">50</param>
             <param name="baseid" />
             <param name="basegroupid">51</param>
@@ -396,7 +396,7 @@
             <param name="widget_showoverlay">true</param>
             <onfocus>SetProperty(CurrentID,$ESCINFO[Window.Property(BaseID)])</onfocus>
         </include>
-        <include content="Widget_Info_Row" condition="$EXP[Exp_DialogInfo_ShowRows] + !Skin.HasSetting(Info.UseLocalCast) + $EXP[Exp_TMDbHelper_IsData]">
+        <include content="Widget_Info_Row" condition="$EXP[Exp_DialogInfo_ShowRows] + !Skin.HasSetting(Info.UseLocalCast) + $EXP[Exp_PlexHelper_IsData]">
             <param name="id">50</param>
             <param name="baseid">50</param>
             <param name="basegroupid">51</param>
@@ -442,7 +442,7 @@
         </include>
 
         <!-- Cast-->
-        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_ShowRows] + ![!Skin.HasSetting(Info.UseLocalCast) + $EXP[Exp_TMDbHelper_IsData]]">
+        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_ShowRows] + ![!Skin.HasSetting(Info.UseLocalCast) + $EXP[Exp_PlexHelper_IsData]]">
             <param name="id">50</param>
             <param name="baseid" />
             <param name="basegroupid">51</param>
@@ -456,7 +456,7 @@
             <param name="widget_showoverlay">true</param>
             <onfocus>SetProperty(CurrentID,$ESCINFO[Window.Property(BaseID)])</onfocus>
         </include>
-        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_ShowRows] + !Skin.HasSetting(Info.UseLocalCast) + $EXP[Exp_TMDbHelper_IsData]">
+        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_ShowRows] + !Skin.HasSetting(Info.UseLocalCast) + $EXP[Exp_PlexHelper_IsData]">
             <param name="id">50</param>
             <param name="baseid">50</param>
             <param name="basegroupid">51</param>
@@ -474,7 +474,7 @@
         </include>
 
         <!-- Videos -->
-        <include content="Widget_Info_Row" condition="!Skin.HasSetting(VideoInfo.Widgets.DisableVideos) + $EXP[Exp_TMDbHelper_IsData]">
+        <include content="Widget_Info_Row" condition="!Skin.HasSetting(VideoInfo.Widgets.DisableVideos) + $EXP[Exp_PlexHelper_IsData]">
             <param name="id">14</param>
             <param name="baseid">50</param>
             <param name="basegroupid">51</param>
@@ -495,11 +495,11 @@
         </include>
 
         <!-- Collection -->
-        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_ShowRows] + !Skin.HasSetting(VideoInfo.Widgets.DisableCollection) + !Skin.HasSetting(VideoInfo.Widgets.EnableLocalCollection) + $EXP[Exp_TMDbHelper_IsData] + String.IsEqual(ListItem.DBType,movie)">
+        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_ShowRows] + !Skin.HasSetting(VideoInfo.Widgets.DisableCollection) + !Skin.HasSetting(VideoInfo.Widgets.EnableLocalCollection) + $EXP[Exp_PlexHelper_IsData] + String.IsEqual(ListItem.DBType,movie)">
             <param name="id">11</param>
             <param name="baseid">50</param>
             <param name="basegroupid">51</param>
-            <param name="label">$INFO[Window(Home).Property(TMDbHelper.ListItem.Set.Name)]</param>
+            <param name="label">$INFO[Window(Home).Property(PlexHelper.ListItem.Set.Name)]</param>
             <param name="include">List_Poster_Row</param>
             <param name="visible">$EXP[Exp_InfoDialogs_WidgetsGroup_HasFocus]</param>
             <param name="widgetfade_include">true</param>
@@ -512,7 +512,7 @@
             <content>$VAR[Path_VideoInfo_OnlineCollection]</content>
             <include>DialogInfo_Widgets_Action</include>
         </include>
-        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_ShowRows] + !Skin.HasSetting(VideoInfo.Widgets.DisableCollection) + ![!Skin.HasSetting(VideoInfo.Widgets.EnableLocalCollection) + $EXP[Exp_TMDbHelper_IsData]] + String.IsEqual(ListItem.DBType,movie)">
+        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_ShowRows] + !Skin.HasSetting(VideoInfo.Widgets.DisableCollection) + ![!Skin.HasSetting(VideoInfo.Widgets.EnableLocalCollection) + $EXP[Exp_PlexHelper_IsData]] + String.IsEqual(ListItem.DBType,movie)">
             <param name="id">11</param>
             <param name="baseid">50</param>
             <param name="basegroupid">51</param>
@@ -531,7 +531,7 @@
         </include>
 
         <!-- Seasons and Episodes -->
-        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_ShowRows] + !Skin.HasSetting(VideoInfo.Widgets.DisableSeasons) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_TMDbHelper_IsData]">
+        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_ShowRows] + !Skin.HasSetting(VideoInfo.Widgets.DisableSeasons) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_PlexHelper_IsData]">
             <param name="id">18</param>
             <param name="baseid">50</param>
             <param name="basegroupid">51</param>
@@ -546,10 +546,9 @@
             <param name="altvisible">!String.IsEqual(Window.Property(CurrentID),Window.Property(BaseID))</param>
             <onfocus>SetProperty(CurrentID,$ESCINFO[Window.Property(BaseID)])</onfocus>
             <content>$VAR[Path_VideoInfo_OnlineSeasons]</content>
-            <!-- <onclick>RunScript(plugin.video.themoviedb.helper,close_dialog=1190,call_path=$ESCINFO[Container(5018).ListItem.FolderPath])</onclick> -->
             <include>DialogInfo_Widgets_Action</include>
         </include>
-        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_ShowRows] + !Skin.HasSetting(VideoInfo.Widgets.DisableEpisodes) + !Skin.HasSetting(VideoInfo.Widgets.DisableSeasons) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_TMDbHelper_IsData]">
+        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_ShowRows] + !Skin.HasSetting(VideoInfo.Widgets.DisableEpisodes) + !Skin.HasSetting(VideoInfo.Widgets.DisableSeasons) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_PlexHelper_IsData]">
             <param name="id">19</param>
             <param name="baseid">50</param>
             <param name="basegroupid">51</param>
@@ -565,10 +564,9 @@
             <param name="altvisible">!String.IsEqual(Window.Property(CurrentID),Window.Property(BaseID)) | Container(5018).IsUpdating</param>
             <onfocus>SetProperty(CurrentID,$ESCINFO[Window.Property(BaseID)])</onfocus>
             <content>$VAR[Path_VideoInfo_OnlineEpisodes]</content>
-            <!-- <onclick>RunScript(plugin.video.themoviedb.helper,close_dialog=1190,playmedia=$ESCINFO[Container(5019).ListItem.FolderPath])</onclick> -->
             <include>DialogInfo_Widgets_Action</include>
         </include>
-        <include content="Widget_Info_Row" condition="!Skin.HasSetting(VideoInfo.Widgets.DisableEpisodes) + Skin.HasSetting(VideoInfo.Widgets.DisableSeasons) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_TMDbHelper_IsData]">
+        <include content="Widget_Info_Row" condition="!Skin.HasSetting(VideoInfo.Widgets.DisableEpisodes) + Skin.HasSetting(VideoInfo.Widgets.DisableSeasons) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_PlexHelper_IsData]">
             <param name="id">19</param>
             <param name="baseid">50</param>
             <param name="basegroupid">51</param>
@@ -583,12 +581,11 @@
             <param name="altvisible">!String.IsEqual(Window.Property(CurrentID),Window.Property(BaseID))</param>
             <onfocus>SetProperty(CurrentID,$ESCINFO[Window.Property(BaseID)])</onfocus>
             <content>$VAR[Path_VideoInfo_OnlineFlatSeasons]</content>
-            <!-- <onclick>RunScript(plugin.video.themoviedb.helper,close_dialog=1190,playmedia=$ESCINFO[Container(5018).ListItem.FolderPath])</onclick> -->
             <include>DialogInfo_Widgets_Action</include>
         </include>
 
         <!-- Recommendations -->
-        <include content="Widget_Info_Row" condition="!Skin.HasSetting(VideoInfo.Widgets.DisableRecommendations) + $EXP[Exp_TMDbHelper_IsData]">
+        <include content="Widget_Info_Row" condition="!Skin.HasSetting(VideoInfo.Widgets.DisableRecommendations) + $EXP[Exp_PlexHelper_IsData]">
             <param name="id">16</param>
             <param name="baseid">50</param>
             <param name="basegroupid">51</param>
@@ -607,8 +604,8 @@
         </include>
 
 
-        <!-- Reviews and awards -->
-        <include content="Widget_Info_Row" condition="!Skin.HasSetting(VideoInfo.Widgets.DisableComments) + [$EXP[Exp_TMDbHelper_IsData] | $EXP[Exp_PlexReviews_Target]]">
+        <!-- Plex reviews -->
+        <include content="Widget_Info_Row" condition="!Skin.HasSetting(VideoInfo.Widgets.DisableComments) + $EXP[Exp_PlexReviews_Target]">
             <param name="id">15</param>
             <param name="baseid">50</param>
             <param name="basegroupid">51</param>
@@ -621,15 +618,6 @@
             <param name="widget_showoverlay">true</param>
             <param name="altvisible">!String.IsEqual(Window.Property(CurrentID),Window.Property(BaseID))</param>
             <onfocus>SetProperty(CurrentID,$ESCINFO[Window.Property(BaseID)])</onfocus>
-            <content>
-                <item>
-                    <label>$LOCALIZE[31024]</label>
-                    <property name="special_icon">resource://resource.images.arctic.fuse.3/extras/icons/trophy.png</property>
-                    <property name="sublabel">$INFO[Window(Home).Property(TMDbHelper.ListItem.Awards)]</property>
-                    <property name="plotlabel">$INFO[Window(Home).Property(TMDbHelper.ListItem.rottentomatoes_consensus),, ]$INFO[Window(Home).Property(TMDbHelper.ListItem.rottentomatoes_reviewsfresh),$LOCALIZE[31054] , ]$INFO[Window(Home).Property(TMDbHelper.ListItem.rottentomatoes_reviewstotal),$LOCALIZE[31055] , $LOCALIZE[31056] ]$INFO[Window(Home).Property(TMDbHelper.ListItem.Awards),, ]$INFO[Window(Home).Property(TMDbHelper.ListItem.Total_Awards_Won),[CR][CR][B]$LOCALIZE[31286] , $LOCALIZE[31064][/B][CR]]$INFO[Window(Home).Property(TMDbHelper.ListItem.Awards_Won_CR)]$INFO[Window(Home).Property(TMDbHelper.ListItem.Total_Awards_Nominated),[CR][CR][B]$LOCALIZE[31287] , $LOCALIZE[31064][/B][CR]]$INFO[Window(Home).Property(TMDbHelper.ListItem.Awards_Nominated_CR)]</property>
-                    <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Awards)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.rottentomatoes_consensus))</visible>
-                </item>
-            </content>
             <content>$VAR[Path_VideoInfo_OnlineComments]</content>
             <onclick condition="!String.IsEmpty(Container(5015).ListItem.Property(PlexReviewPath)) + !String.IsEqual(Container(5015).ListItem.Property(PlexReviewMore),true)">RunPlugin($INFO[Container(5015).ListItem.Property(PlexReviewPath)])</onclick>
             <onclick condition="String.IsEqual(Container(5015).ListItem.Property(PlexReviewMore),true)">ActivateWindow(Videos,$INFO[Container(5015).ListItem.Property(PlexReviewPath)],return)</onclick>
@@ -798,8 +786,8 @@
                     <visible>!String.IsEmpty(ListItem.Art(artist.landscape))</visible>
                 </item>
             </content>
-            <include condition="Window.IsVisible(DialogVideoInfo.xml) + ![Skin.HasSetting(VideoInfo.Widgets.DisableOnlineGallery) | !$EXP[Exp_TMDbHelper_IsData]] + !String.IsEqual(ListItem.Property(tmdb_type),person)">DialogInfo_VideoFanartContent</include>
-            <include condition="Window.IsVisible(DialogVideoInfo.xml) + ![Skin.HasSetting(VideoInfo.Widgets.DisableOnlineGallery) | !$EXP[Exp_TMDbHelper_IsData]] + String.IsEqual(ListItem.Property(tmdb_type),person)">DialogInfo_PersonImageContent</include>
+            <include condition="Window.IsVisible(DialogVideoInfo.xml) + ![Skin.HasSetting(VideoInfo.Widgets.DisableOnlineGallery) | !$EXP[Exp_PlexHelper_IsData]] + !String.IsEqual(ListItem.Property(PlexType),person)">DialogInfo_VideoFanartContent</include>
+            <include condition="Window.IsVisible(DialogVideoInfo.xml) + ![Skin.HasSetting(VideoInfo.Widgets.DisableOnlineGallery) | !$EXP[Exp_PlexHelper_IsData]] + String.IsEqual(ListItem.Property(PlexType),person)">DialogInfo_PersonImageContent</include>
         </include>
     </include>
 
@@ -817,6 +805,8 @@
     </variable>
 
     <variable name="Path_DialogInfo_Widgets">
+        <value condition="!String.IsEmpty(Container.ListItem.Property(Starlight.PersonKey))">plugin://plugin.video.plexkodiconnect/starlight/personcard?person_key=$INFO[Container.ListItem.Property(Starlight.PersonKey)]</value>
+        <value condition="!String.IsEmpty(Container.ListItem.Property(ratingKey))">plugin://plugin.video.plexkodiconnect/starlight/details?rating_key=$INFO[Container.ListItem.Property(ratingKey)]</value>
         <value condition="!String.IsEmpty(Container.ListItem.DBID) + String.IsEqual(Container.ListItem.DBType,movie)">plugin://script.skinvariables/?info=get_dbitem_movie_details&amp;dbid=$INFO[Container.ListItem.DBID]</value>
         <value condition="!String.IsEmpty(Container.ListItem.DBID) + String.IsEqual(Container.ListItem.DBType,tvshow)">plugin://script.skinvariables/?info=get_dbitem_tvshow_details&amp;dbid=$INFO[Container.ListItem.DBID]</value>
         <value condition="!String.IsEmpty(Container.ListItem.DBID) + String.IsEqual(Container.ListItem.DBType,season)">plugin://script.skinvariables/?info=get_dbitem_season_details&amp;dbid=$INFO[Container.ListItem.DBID]</value>
@@ -832,13 +822,9 @@
             <onclick condition="![$PARAM[set_path]]">ClearProperty(path,1114)</onclick>
             <onclick>SetProperty(header,$PARAM[header],1114)</onclick>
             <onclick>SetProperty(poster,$PARAM[poster],1114)</onclick>
-            <onclick>SetProperty(tmdb_id,$PARAM[tmdb_id],1114)</onclick>
-            <onclick>SetProperty(tmdb_type,$PARAM[tmdb_type],1114)</onclick>
+            <onclick>SetProperty(PlexKey,$PARAM[PlexKey],1114)</onclick>
+            <onclick>SetProperty(PlexType,$PARAM[PlexType],1114)</onclick>
             <onclick>SetProperty(dbtype,$PARAM[dbtype],1114)</onclick>
-            <onclick>SetProperty(origin_tmdb_id,$VAR[Path_InfoParams_TMDbID],1114)</onclick>
-            <onclick>SetProperty(origin_tmdb_type,$VAR[Path_InfoParams_TMDbType],1114)</onclick>
-            <onclick>SetProperty(origin_season,$VAR[Path_InfoParams_Season],1114)</onclick>
-            <onclick>SetProperty(origin_episode,$VAR[Path_InfoParams_Episode],1114)</onclick>
             <onclick>ActivateWindow(1114)</onclick>
         </definition>
     </include>
@@ -867,17 +853,13 @@
             <onclick>SetProperty(poster,$VAR[Image_Poster_Container],1114)</onclick>
             <onclick>SetProperty(landscape,$VAR[Image_LandscapeOnly_Container],1114)</onclick>
             <onclick>SetProperty(clearlogo,$VAR[Image_Clearlogo_Container],1114)</onclick>
-            <onclick>SetProperty(tmdb_id,$INFO[Container.ListItem.Property(tmdb_id)],1114)</onclick>
-            <onclick>SetProperty(tmdb_type,$INFO[Container.ListItem.Property(tmdb_type)],1114)</onclick>
+            <onclick>SetProperty(PlexKey,$INFO[Container.ListItem.Property(PlexKey)],1114)</onclick>
+            <onclick>SetProperty(PlexType,$INFO[Container.ListItem.Property(PlexType)],1114)</onclick>
             <onclick condition="String.IsEqual(Container.ListItem.DBType,season) | String.IsEqual(Container.ListItem.DBType,episode)">SetProperty(season,$INFO[Container.ListItem.Season],1114)</onclick>
             <onclick condition="String.IsEqual(Container.ListItem.DBType,episode)">SetProperty(episode,$INFO[Container.ListItem.episode],1114)</onclick>
             <onclick>SetProperty(dbtype,$INFO[Container.ListItem.dbtype],1114)</onclick>
             <onclick>SetProperty(filenameandpath,$INFO[Container.ListItem.filenameandpath],1114)</onclick>
             <onclick>SetProperty(folderpath,$INFO[Container.ListItem.folderpath],1114)</onclick>
-            <onclick>SetProperty(origin_tmdb_id,$VAR[Path_InfoParams_TMDbID],1114)</onclick>
-            <onclick>SetProperty(origin_tmdb_type,$VAR[Path_InfoParams_TMDbType],1114)</onclick>
-            <onclick>SetProperty(origin_season,$VAR[Path_InfoParams_Season],1114)</onclick>
-            <onclick>SetProperty(origin_episode,$VAR[Path_InfoParams_Episode],1114)</onclick>
             <onclick>ActivateWindow(1114)</onclick>
         </definition>
     </include>
@@ -1001,8 +983,8 @@
         <onload>SetProperty(Data13.Label,$LOCALIZE[20364] DBID,1126)</onload>
         <onload>SetProperty(Data13.Label2,$INFO[ListItem.TVShowDBID],1126)</onload>
 
-        <onload>SetProperty(Data14.Label,TMDb ID,1126)</onload>
-        <onload>SetProperty(Data14.Label2,$INFO[ListItem.UniqueID(tmdb)],1126)</onload>
+        <onload>SetProperty(Data14.Label,Plex ID,1126)</onload>
+        <onload>SetProperty(Data14.Label2,$INFO[Window(Home).Property(PlexHelper.ListItem.Key)],1126)</onload>
         <onload>SetProperty(Data15.Label,IMDb ID,1126)</onload>
         <onload>SetProperty(Data15.Label2,$INFO[ListItem.UniqueID(imdb)],1126)</onload>
         <onload>SetProperty(Data16.Label,TVDb ID,1126)</onload>
@@ -1015,7 +997,7 @@
     </include>
 
     <include name="DialogInfo_Onload">
-        <onload>ClearProperty(TMDbHelper.WidgetContainer)</onload>
+        <onload>ClearProperty(AF3.WidgetContainer)</onload>
         <include>DialogInfo_FileProperties_Onload</include>
         <onload>SetProperty(Poster,$VAR[Image_Poster],managevideoversions)</onload>
         <onload>SetProperty(Poster,$VAR[Image_Poster],managevideoextras)</onload>
@@ -1216,7 +1198,7 @@
             <property name="pill">s</property>
             <onclick>Dialog.Close(1172,true)</onclick>
             <onclick>ActivateWindow(1113)</onclick>
-            <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
+            <visible>$EXP[Exp_PlexHelper_IsData]</visible>
         </item>
     </include>
     <include name="DialogInfo_VideoButtons_Artwork">
@@ -1344,7 +1326,7 @@
                     <itemgap>pill_gap</itemgap>
                     <ondown condition="!$EXP[Exp_DialogInfo_ShowRows]">5000</ondown>
                     <ondown condition="$EXP[Exp_DialogInfo_ShowRows]">5019</ondown>
-                    <onup condition="$EXP[Exp_TMDbHelper_IsData]">ActivateWindow(1113)</onup>
+                    <onup condition="$EXP[Exp_PlexHelper_IsData]">ActivateWindow(1113)</onup>
 
                     <!-- Replay: an icon button left of Resume plays a started episode or movie from the beginning -->
                     <include content="Button_DialogInfo_ActionIcon">
@@ -1380,7 +1362,7 @@
                         <include content="Action_DialogInfo_PlayEpisode">
                             <param name="condition">$EXP[Exp_DialogInfo_LibraryTV]</param>
                         </include>
-                        <onclick condition="String.IsEmpty(ListItem.DBID) + !$EXP[Exp_PlexWatchlist_Target] + [[String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)] | [String.IsEmpty(ListItem.Property(ratingKey)) + String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEmpty(ListItem.Property(tmdb_id)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_ID)) + [String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_Type),movie) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_Type),tv)]]]">Dialog.Close(1190,true)</onclick>
+                        <onclick condition="String.IsEmpty(ListItem.DBID) + !$EXP[Exp_PlexWatchlist_Target] + [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)]">Dialog.Close(1190,true)</onclick>
                     </include>
 
                     <!-- Configured action 0 -->
@@ -1506,7 +1488,7 @@
                     <height>80</height>
                     <itemgap>pill_gap</itemgap>
                     <ondown>5000</ondown>
-                    <onup condition="$EXP[Exp_TMDbHelper_IsData]">ActivateWindow(1113)</onup>
+                    <onup condition="$EXP[Exp_PlexHelper_IsData]">ActivateWindow(1113)</onup>
 
                     <!-- Info -->
                     <include content="Button_DialogInfo_ActionPill">
@@ -1665,7 +1647,7 @@
     </include>
 
     <include name="DialogInfo_PersonImageContent">
-        <content target="images" limit="20" browse="never">$INFO[ListItem.UniqueID(tmdb),plugin://plugin.video.themoviedb.helper/?info=images&amp;tmdb_type=person&amp;tmdb_id=,&amp;limit=100&amp;nextpage=false&amp;cacheonly=true&amp;length=1]</content>
+        <content target="images" limit="20" browse="never">$INFO[ListItem.Property(Starlight.PersonKey),plugin://plugin.video.plexkodiconnect/starlight/images?person_key=,]</content>
     </include>
 
 

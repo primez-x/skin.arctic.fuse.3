@@ -87,9 +87,9 @@
         <include content="DialogInfo_Details_Action">
             <param name="header">$INFO[Container(7000).ListItem.Label]</param>
             <param name="poster">$INFO[Container(7000).ListItem.Icon]</param>
-            <param name="path">plugin://plugin.video.themoviedb.helper/?info=details&amp;tmdb_type=$INFO[Container(7000).ListItem.Property(tmdb_type)]&amp;tmdb_id=$INFO[Container(7000).ListItem.Property(tmdb_id)]</param>
-            <param name="tmdb_id">$INFO[Container(7000).ListItem.Property(tmdb_id)]</param>
-            <param name="tmdb_type">$INFO[Container(7000).ListItem.Property(tmdb_type)]</param>
+            <param name="path">plugin://plugin.video.plexkodiconnect/starlight/personcard?person_key=$INFO[Container(7000).ListItem.Property(PlexKey)]</param>
+            <param name="PlexKey">$INFO[Container(7000).ListItem.Property(PlexKey)]</param>
+            <param name="PlexType">$INFO[Container(7000).ListItem.Property(PlexType)]</param>
         </include>
     </include>
 
@@ -99,26 +99,13 @@
     </variable>
 
     <include name="DialogViewCrew_Items">
-        <!-- Writer / Composer -->
         <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(type),Writer)">
             <param name="type">Writer</param>
-        </include>
-        <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(type),Writer)">
-            <param name="type">Sound_Department</param>
-            <param name="include_filter">true</param>
-            <param name="filter_value">Composer</param>
-            <param name="filter_key">Role</param>
         </include>
 
         <!-- Director / Producer -->
         <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(type),Director)">
             <param name="type">Director</param>
-        </include>
-        <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(type),Director)">
-            <param name="type">Photography</param>
-            <param name="include_filter">true</param>
-            <param name="filter_value">Director</param>
-            <param name="filter_key">Role</param>
         </include>
         <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(type),Director)">
             <param name="type">Producer</param>

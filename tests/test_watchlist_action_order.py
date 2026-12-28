@@ -109,7 +109,7 @@ class WatchlistActionOrderTests(unittest.TestCase):
 
         self.assertIn("mode=watchlist_status_tmdb", dialog)
         self.assertIn("mode=watchlist_status_key", dialog)
-        self.assertIn("mode=watchlist_status_monitor", dialog)
+        self.assertIn("guid=$INFO[ListItem.UniqueID(plex)]", dialog)
         self.assertNotIn(
             "<onload>ClearProperty(PKC.Watchlist.Detail.Revision,Home)</onload>",
             dialog,
@@ -141,7 +141,7 @@ class WatchlistActionOrderTests(unittest.TestCase):
         self.assertIn("CancelAlarm(pkc_watchlist_optimistic,true)", dialog)
         self.assertNotIn("PKC.Watchlist.Detail.OptimisticDispatch", dialog)
         self.assertIn("PKC.Watchlist.Detail.RatingKey", dialog)
-        self.assertIn("PKC.Watchlist.Detail.MonitorRevision", dialog)
+        self.assertNotIn("mode=watchlist_status_monitor", dialog)
         self.assertIn("PKC.Watchlist.Detail.State", labels)
         self.assertLess(
             labels.index("PKC.Watchlist.Detail.OptimisticState"),
@@ -271,7 +271,7 @@ class WatchlistActionOrderTests(unittest.TestCase):
         )
         self.assertEqual(action_variable.findtext("value"), "SetFocus(4001)")
 
-    def test_watchlist_actions_use_only_validated_monitor_identity(self):
+    def test_watchlist_actions_use_the_current_items_exact_identity(self):
         root = ET.parse(SKIN_ROOT / "1080i" / "Includes_Actions.xml").getroot()
         action = root.find("./include[@name='Action_DialogInfo_WatchlistPreflight']")
         watchlist_values = [
@@ -296,11 +296,11 @@ class WatchlistActionOrderTests(unittest.TestCase):
         action_conditions = "\n".join(
             onclick.get("condition", "") for onclick in watchlist_values
         )
-        self.assertNotIn("TMDbHelper.ListItem.Monitor", action_source)
-        self.assertNotIn("TMDbHelper.ListItem.Monitor", action_conditions)
+        self.assertNotIn("PlexHelper.ListItem.Key", action_source)
+        self.assertNotIn("PlexHelper.ListItem.Key", action_conditions)
         self.assertNotIn("OptimisticDispatch", action_conditions)
-        self.assertIn("PKC.Watchlist.Detail.TMDbId", action_source)
-        self.assertIn("PKC.Watchlist.Detail.TMDbType", action_source)
+        self.assertIn("guid=$INFO[ListItem.UniqueID(plex)]", action_source)
+        self.assertIn("String.IsEmpty(ListItem.UniqueID(plex))", action_conditions)
 
     def test_detail_button_uses_filled_pngs_for_play_and_watchlist(self):
         root = ET.parse(SKIN_ROOT / "1080i" / "Includes_Images.xml").getroot()

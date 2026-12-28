@@ -10,23 +10,19 @@
     <onunload>ClearProperty(icon,1114)</onunload>
     <onunload>ClearProperty(path,1114)</onunload>
     <onunload>ClearProperty(trailer,1114)</onunload>
-    <onunload>ClearProperty(tmdb_id,1114)</onunload>
-    <onunload>ClearProperty(tmdb_type,1114)</onunload>
+    <onunload>ClearProperty(PlexKey,1114)</onunload>
+    <onunload>ClearProperty(PlexType,1114)</onunload>
     <onunload>ClearProperty(season,1114)</onunload>
     <onunload>ClearProperty(episode,1114)</onunload>
     <onunload>ClearProperty(filenameandpath,1114)</onunload>
     <onunload>ClearProperty(folderpath,1114)</onunload>
     <onunload>ClearProperty(dbtype,1114)</onunload>
-    <onunload>ClearProperty(origin_tmdb_id,1114)</onunload>
-    <onunload>ClearProperty(origin_tmdb_type,1114)</onunload>
-    <onunload>ClearProperty(origin_season,1114)</onunload>
-    <onunload>ClearProperty(origin_episode,1114)</onunload>
-    <onload>SetProperty(TMDbHelper.ContextMenu,True)</onload>
+    <onload>SetProperty(AF3.ContextMenu,True)</onload>
     <controls>
 
-        <include content="Object_Hidden_List" condition="!String.IsEmpty(Window.Property(tmdb_type)) + !String.IsEmpty(Window.Property(tmdb_id)) + String.IsEmpty(Window.Property(textbox))">
+        <include content="Object_Hidden_List" condition="!String.IsEmpty(Window.Property(PlexType)) + !String.IsEmpty(Window.Property(PlexKey)) + String.IsEmpty(Window.Property(textbox))">
             <param name="id">7000</param>
-            <content limit="1">$INFO[Window.Property(tmdb_id),plugin://plugin.video.themoviedb.helper/?info=details&amp;tmdb_id=,]$INFO[Window.Property(tmdb_type),&amp;tmdb_type=,]</content>
+            <content limit="1">$INFO[Window.Property(path)]</content>
         </include>
 
         <include content="Object_Hidden_Button" condition="String.IsEmpty(Window.Property(path))">
@@ -44,7 +40,7 @@
             <param name="include_artwork">true</param>
         </include>
 
-        <include content="Furniture_Busy" condition="!String.IsEmpty(Window.Property(tmdb_type)) + !String.IsEmpty(Window.Property(tmdb_id)) + String.IsEmpty(Window.Property(textbox))">
+        <include content="Furniture_Busy" condition="!String.IsEmpty(Window.Property(PlexType)) + !String.IsEmpty(Window.Property(PlexKey)) + String.IsEmpty(Window.Property(textbox))">
             <param name="hasspinner">true</param>
             <param name="spinspinner">true</param>
             <param name="icon">resource://resource.images.arctic.fuse.3/extras/icons/kodi.png</param>
@@ -52,7 +48,7 @@
             <param name="haslabel">false</param>
             <param name="visible_delay">800</param>
             <param name="windowopen_delay">800</param>
-            <param name="visible">[[!Window.IsActive(DialogVolumeBar.xml) | Player.Muted] + !String.IsEmpty(Window.Property(tmdb_type)) + !String.IsEmpty(Window.Property(tmdb_id)) + [Container(7000).IsUpdating | [Container(7001).IsUpdating + !String.IsEmpty(Window.Property(ModePath))]]]</param>
+            <param name="visible">[[!Window.IsActive(DialogVolumeBar.xml) | Player.Muted] + !String.IsEmpty(Window.Property(PlexType)) + !String.IsEmpty(Window.Property(PlexKey)) + [Container(7000).IsUpdating | [Container(7001).IsUpdating + !String.IsEmpty(Window.Property(ModePath))]]]</param>
         </include>
 
     </controls>

@@ -2,21 +2,21 @@
 <includes>
 
     <!-- ========== -->
-    <!-- TMDBHelper -->
+    <!-- PlexHelper -->
     <!-- ========== -->
-    <expression name="Exp_TMDbHelper_IsData">[Skin.HasSetting(TMDbHelper.EnableData)]</expression>
-    <expression name="Exp_TMDbHelper_IsBlur">[Skin.HasSetting(TMDbHelper.EnableBlur)]</expression>
-    <expression name="Exp_TMDbHelper_IsCrop">[Skin.HasSetting(TMDbHelper.EnableCrop)]</expression>
-    <expression name="Exp_PlexWatchlist_Target">[System.AddonIsEnabled(plugin.video.plexkodiconnect) + String.IsEmpty(ListItem.DBID) + [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)] + !String.IsEmpty(Window(Home).Property(PKC.Watchlist.Detail.Identity)) + [!String.IsEmpty(ListItem.Property(ratingKey)) | !String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.Property(tmdb_id)) | [String.IsEmpty(ListItem.Property(ratingKey)) + String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEmpty(ListItem.Property(tmdb_id)) + [[!String.IsEmpty(Window(Home).Property(PKC.Watchlist.Detail.TMDbId)) + [String.IsEqual(Window(Home).Property(PKC.Watchlist.Detail.TMDbType),movie) | String.IsEqual(Window(Home).Property(PKC.Watchlist.Detail.TMDbType),tv)]] | [String.StartsWith(Window(Home).Property(PKC.Watchlist.Detail.Identity),search.) + !String.IsEmpty(Window(Home).Property(PKC.Watchlist.Detail.RatingKey))]]]]]</expression>
+    <expression name="Exp_PlexHelper_IsData">[System.AddonIsEnabled(script.plexhelper)]</expression>
+    <expression name="Exp_PlexHelper_IsBlur">[Skin.HasSetting(PlexHelper.EnableBlur)]</expression>
+    <expression name="Exp_PlexHelper_IsCrop">[Skin.HasSetting(PlexHelper.EnableCrop)]</expression>
+    <expression name="Exp_PlexWatchlist_Target">[System.AddonIsEnabled(plugin.video.plexkodiconnect) + String.IsEmpty(ListItem.DBID) + [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)] + !String.IsEmpty(Window(Home).Property(PKC.Watchlist.Detail.Identity)) + [!String.IsEmpty(ListItem.Property(ratingKey)) | !String.IsEmpty(ListItem.UniqueID(plex)) | !String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.Property(tmdb_id)) | [String.StartsWith(Window(Home).Property(PKC.Watchlist.Detail.Identity),search.) + !String.IsEmpty(Window(Home).Property(PKC.Watchlist.Detail.RatingKey))]]]</expression>
     <expression name="Exp_PlexWatchlist_EffectivePresent">[$EXP[Exp_PlexWatchlist_Target] + [String.IsEqual(Window(Home).Property(PKC.Watchlist.Detail.OptimisticState),present) | [String.IsEmpty(Window(Home).Property(PKC.Watchlist.Detail.OptimisticState)) + [String.IsEqual(Window(Home).Property(PKC.Watchlist.Detail.State),present) | [[String.IsEqual(ListItem.Property(LISTINGKEY),watchlist) | String.IsEqual(ListItem.Property(PlexWatchlistHint),present)] + !String.IsEqual(Window(Home).Property(PKC.Watchlist.Detail.State),absent)]]]]]</expression>
     <expression name="Exp_PlexWatchlist_EffectiveAbsent">[$EXP[Exp_PlexWatchlist_Target] + !$EXP[Exp_PlexWatchlist_EffectivePresent]]</expression>
-    <expression name="Exp_PlexReviews_Target">[System.AddonIsEnabled(plugin.video.plexkodiconnect) + [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)] + [!String.IsEmpty(ListItem.DBID) | !String.IsEmpty(ListItem.Property(ratingKey)) | !String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.Property(tmdb_id))]]</expression>
+    <expression name="Exp_PlexReviews_Target">[System.AddonIsEnabled(plugin.video.plexkodiconnect) + [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)] + [!String.IsEmpty(ListItem.DBID) | !String.IsEmpty(ListItem.Property(ratingKey)) | !String.IsEmpty(ListItem.UniqueID(plex)) | !String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.Property(tmdb_id))]]</expression>
 
 
     <!-- ============== -->
     <!-- Colour Schemes -->
     <!-- ============== -->
-    <expression name="Exp_DialogTheme_IsAdaptive">[$EXP[Exp_TMDbHelper_IsBlur] + Skin.String(Background.DialogImage,Adaptive)]</expression>
+    <expression name="Exp_DialogTheme_IsAdaptive">[$EXP[Exp_PlexHelper_IsBlur] + Skin.String(Background.DialogImage,Adaptive)]</expression>
 
     <expression name="Exp_ColourHighlight_IsAqua">[String.IsEqual(Skin.String(focuscolor.name),ff00b8d4) + Skin.HasSetting(RevertSelectedText)]</expression>
     <expression name="Exp_ColourHighlight_IsTropical">[String.IsEqual(Skin.String(focuscolor.name),fff4511e) + Skin.HasSetting(RevertSelectedText)]</expression>
@@ -64,7 +64,7 @@
 
     <expression name="Exp_Hubs_Spotlight_HasItems">[!Integer.IsEqual(Container(301).NumItems,0) | Container(301).IsUpdating]</expression>
 
-    <expression name="Exp_Hubs_Spotlight_SlideDown">[Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),301)]</expression>
+    <expression name="Exp_Hubs_Spotlight_SlideDown">[Integer.IsEqual(Window.Property(AF3.WidgetContainer),301)]</expression>
     <expression name="Exp_Hubs_Spotlight_ShowButtons">[ControlGroup(310).HasFocus()]</expression>
 
     <expression name="Exp_Hubs_Menu_Loopback">[Skin.HasSetting(HomeSwitcher.LoopBack) | Skin.HasSetting(HomeSwitcher.Vertical)]</expression>
@@ -83,7 +83,7 @@
 
     <expression name="Exp_InfoDialogs_WidgetsGroup_HasFocus">[ControlGroup(5000).HasFocus()]</expression>
     <!-- Video information pages without the details grid: a smaller poster and the rows directly under the buttons -->
-    <expression name="Exp_DialogInfo_CompactVideo">[Window.IsVisible(movieinformation) + !String.IsEqual(ListItem.Property(tmdb_type),person)]</expression>
+    <expression name="Exp_DialogInfo_CompactVideo">[Window.IsVisible(movieinformation) + !String.IsEqual(ListItem.Property(PlexType),person)]</expression>
     <!-- Library show, season or episode info: Episodes and Seasons from the library sit under the action buttons. -->
     <!-- A part-watched movie or episode outside the library TV page: Play resumes, Replay starts over -->
     <expression name="Exp_DialogInfo_ResumableVideo">[!$EXP[Exp_DialogInfo_LibraryTV] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)] + ListItem.IsResumable + !String.IsEmpty(ListItem.FileNameAndPath)]</expression>
