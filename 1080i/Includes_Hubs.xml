@@ -256,10 +256,69 @@
         <param name="lazy">false</param>
         <param name="lazy_reached">true</param>
         <definition>
-            <!-- As the combined row views: Text labels Off hides the Square and Landscape titles;
-                 tall tiles carry no titles here, so their placeholders draw no label bars -->
+            <!-- Titles as in the row views (View_Row_Include): a tall tile gives view_bar of its
+                 height to the titles, so they end above the footer bar -->
+            <include content="Hub_Combined_Row" condition="$EXP[Exp_Wall_TallTile__$PARAM[include]] + !Skin.HasSetting(View.HideWidgetLabels)">
+                <param name="id">$PARAM[id]</param>
+                <param name="include">$PARAM[include]</param>
+                <param name="content">$PARAM[content]</param>
+                <param name="target">$PARAM[target]</param>
+                <param name="sortby">$PARAM[sortby]</param>
+                <param name="sortorder">$PARAM[sortorder]</param>
+                <param name="limit">$PARAM[limit]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="allowhiddenfocus">$PARAM[allowhiddenfocus]</param>
+                <param name="autoscroll">$PARAM[autoscroll]</param>
+                <param name="lazy">$PARAM[lazy]</param>
+                <param name="lazy_reached">$PARAM[lazy_reached]</param>
+                <param name="item_w">view_wall_labelled_item_w__$PARAM[include]</param>
+                <param name="item_h">view_poster_labelled_item_h</param>
+                <param name="poster_item_w">view_wall_labelled_item_w__List_Poster_Row</param>
+                <param name="card_itemlayout_w">view_card_labelled_itemlayout_w</param>
+                <param name="busy_include">$PARAM[include]_Labelled</param>
+            </include>
+            <include content="Hub_Combined_Row" condition="$EXP[Exp_Wall_TallTile__$PARAM[include]] + Skin.HasSetting(View.HideWidgetLabels)">
+                <param name="id">$PARAM[id]</param>
+                <param name="include">$PARAM[include]</param>
+                <param name="content">$PARAM[content]</param>
+                <param name="target">$PARAM[target]</param>
+                <param name="sortby">$PARAM[sortby]</param>
+                <param name="sortorder">$PARAM[sortorder]</param>
+                <param name="limit">$PARAM[limit]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="allowhiddenfocus">$PARAM[allowhiddenfocus]</param>
+                <param name="autoscroll">$PARAM[autoscroll]</param>
+                <param name="lazy">$PARAM[lazy]</param>
+                <param name="lazy_reached">$PARAM[lazy_reached]</param>
+                <param name="busy_include">$PARAM[include]_Unlabelled</param>
+            </include>
+            <include content="Hub_Combined_Row" condition="![$EXP[Exp_Wall_TallTile__$PARAM[include]]]">
+                <param name="id">$PARAM[id]</param>
+                <param name="include">$PARAM[include]</param>
+                <param name="content">$PARAM[content]</param>
+                <param name="target">$PARAM[target]</param>
+                <param name="sortby">$PARAM[sortby]</param>
+                <param name="sortorder">$PARAM[sortorder]</param>
+                <param name="limit">$PARAM[limit]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="allowhiddenfocus">$PARAM[allowhiddenfocus]</param>
+                <param name="autoscroll">$PARAM[autoscroll]</param>
+                <param name="lazy">$PARAM[lazy]</param>
+                <param name="lazy_reached">$PARAM[lazy_reached]</param>
+                <param name="busy_include">$PARAM[include]</param>
+            </include>
+        </definition>
+    </include>
+
+    <include name="Hub_Combined_Row">
+        <definition>
             <include content="$PARAM[include]">
                 <param name="id">$PARAM[id]</param>
+                <param name="item_w">$PARAM[item_w]</param>
+                <param name="item_h">$PARAM[item_h]</param>
+                <param name="poster_item_w">$PARAM[poster_item_w]</param>
+                <param name="card_itemlayout_w">$PARAM[card_itemlayout_w]</param>
+                <param name="show_labels">true</param>
                 <param name="hide_labels">Skin.HasSetting(View.HideWidgetLabels)</param>
                 <top>510</top>
                 <bottom>-40</bottom>
@@ -293,16 +352,9 @@
                 </include>
 
             </include>
-            <include content="Widget_Busy" condition="$EXP[Exp_Wall_TallTile__$PARAM[include]]">
+            <include content="Widget_Busy">
                 <param name="visible">Container($PARAM[id]).IsUpdating + Integer.IsEqual(Container($PARAM[id]).NumItems)</param>
-                <param name="include">$PARAM[include]_Unlabelled</param>
-                <top>510</top>
-                <left>view_pad</left>
-                <visible>$PARAM[visible]</visible>
-            </include>
-            <include content="Widget_Busy" condition="![$EXP[Exp_Wall_TallTile__$PARAM[include]]]">
-                <param name="visible">Container($PARAM[id]).IsUpdating + Integer.IsEqual(Container($PARAM[id]).NumItems)</param>
-                <param name="include">$PARAM[include]</param>
+                <param name="include">$PARAM[busy_include]</param>
                 <top>510</top>
                 <left>view_pad</left>
                 <visible>$PARAM[visible]</visible>

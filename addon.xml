@@ -1,4 +1,4 @@
-<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.13.1">
+<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.14.0">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
         <import addon="xbmc.python" version="3.0.0" />
@@ -38,7 +38,10 @@
         <license>Creative Commons Attribution Non-Commercial Share-Alike 4.0</license>
         <forum />
         <source>https://github.com/primez-x/skin.arctic.fuse.3</source>
-        <news>v4.13.1
+        <news>v4.14.0
+- Show titles under the posters on the Search page and in hubs with the Combined widget mode, as in all other views. The Text labels setting controls these titles too.
+
+v4.13.1
 - Make the Plex Watchlist badge on posters easy to see: a larger bookmark on a yellow circle. The favourites heart gets a red circle in the same style.
 
 v4.13.0

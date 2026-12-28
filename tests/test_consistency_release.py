@@ -141,7 +141,7 @@ def _row_calls(name, params, labels_off):
         content = _resolve(call.get("content"), params)
         if content == params.get("include"):
             yield call, params
-        elif content.startswith("View_") and content in _includes():
+        elif content.startswith(("View_", "Hub_Combined_")) and content in _includes():
             yield from _row_calls(content, _with_defaults(content, _call_params(call, params)), labels_off)
 
 
@@ -176,13 +176,13 @@ def _busy_placeholders(call, labels_off, constants):
     its row: Widget_Busy -> Widget_Busy_BlankItems__<include> -> Widget_Busy_BlankItem."""
     template = call.get("content")
     params = _with_defaults(template, _call_params(call, {}))
-    for name in (template, *(n.get("content") for n in _includes()[template].iter("include"))):
-        node = _includes().get(_resolve(name, params))
+    nested = [n for n in _includes()[template].iter("include") if n.get("content") and not (
+        n.get("condition") and not _condition(n.get("condition"), params, labels_off))]
+    for part in (call, *nested):
+        node = _includes().get(_resolve(part.get("content"), params))
         if node is None:
             continue
-        inner = _with_defaults(node.get("name"), _call_params(call, {})) if node.get("name") == template else \
-            _with_defaults(node.get("name"), _call_params(next(
-                n for n in _includes()[template].iter("include") if n.get("content") == name), params))
+        inner = _with_defaults(node.get("name"), _call_params(part, {} if part is call else params))
         body = node.find("definition") if node.find("definition") is not None else node
         for busy in body.iter("include"):
             if busy.get("content") != "Widget_Busy":
@@ -462,7 +462,8 @@ class ViewLabelTests(unittest.TestCase):
 
     def test_hub_combined_widget_placeholders_match_the_loaded_row(self):
         # Hub_Combined_Widget (Combined widget mode, combined search) had the bugs fixed for
-        # views 520-524: no hide_labels, and label bars under tall tiles that carry none.
+        # views 520-524: no hide_labels, and label bars that differ from the loaded row. Every tile
+        # has a title unless Text labels is Off, also Poster (search had none before 4.14.0).
         constants = _constants()
         rules = ET.parse(SKIN_ROOT / "shortcuts/generator/data/setup/widgets_include_row.xml").getroot()
         includes = {v.text for v in rules.iter("value") if (v.text or "").startswith("List_")}
@@ -482,8 +483,9 @@ class ViewLabelTests(unittest.TestCase):
                 busy = list(_busy_placeholders(call, labels_off, constants))
                 with self.subTest(include=include, labels_off=labels_off):
                     self.assertTrue(loaded)
-                    if labels_off:
-                        self.assertFalse(labelled)
+                    self.assertEqual(not labels_off, labelled)
+                    for bottom, what in loaded:
+                        self.assertLessEqual(bottom, _footer_top(constants), what)
                     self.assertEqual(1, len(busy))
                     self.assertEqual(labelled, busy[0][1])
 

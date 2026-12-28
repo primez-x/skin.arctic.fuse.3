@@ -176,7 +176,7 @@ class LazyHubIncludeTests(unittest.TestCase):
     def test_placeholder_and_marker_come_before_the_content(self):
         grid = _include("Includes_Hubs.xml", "Hub_Wall_Grid").find("include[@content='$PARAM[include]']")
         self._lazy_items_before_content(grid)
-        combined = _include("Includes_Hubs.xml", "Hub_Combined_Widget").find("definition/include[@content='$PARAM[include]']")
+        combined = _include("Includes_Hubs.xml", "Hub_Combined_Row").find("definition/include[@content='$PARAM[include]']")
         self._lazy_items_before_content(combined)
         items = _include("Includes_Hubs.xml", "Hub_Lazy_Items")
         self.assertEqual(["Widget_Lazy_Placeholder", "Widget_Lazy_Empty"], [i.get("content") for i in items.findall("include")])
@@ -224,7 +224,7 @@ class HubWallLabelTests(unittest.TestCase):
         for include in ("List_Poster_Row", "List_Circle_Row", "List_Board_Row"):
             self.assertEqual("true", self.expressions[f"Exp_Wall_TallTile__{include}"])
         # Every include whose tile gives view_bar to its labels picks _Labelled placeholders
-        # (hub walls) and _Unlabelled ones (combined rows, which do not label tall tiles).
+        # (hub walls, combined hub rows) and _Unlabelled ones (combined views, Text labels Off).
         tall = [name[len("Exp_Wall_TallTile__"):] for name, value in self.expressions.items()
                 if name.startswith("Exp_Wall_TallTile__") and value == "true"]
         self.assertIn("List_Card_Row", tall)
