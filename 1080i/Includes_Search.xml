@@ -4,21 +4,19 @@
 
 
     <include name="Search">
-        <param name="window">1105</param>
         <definition>
             <include>Search_Term_DoubleEncoder</include>
             <include>Hub_Window_Background</include>
-            <include content="Home_Control">
-                <param name="window">$PARAM[window]</param>
-                <param name="overlay">[false]</param>
-                <onfocus condition="!Skin.HasSetting(HomeSwitcher.Vertical)">SetFocus(3001)</onfocus>
+            <!-- The rows go back to control 300, which is the menu bar in the hubs -->
+            <include content="Object_Hidden_Button">
+                <param name="id">300</param>
+                <onfocus>SetFocus(301)</onfocus>
             </include>
 
             <control type="group">
                 <include>Animation_Group_Bumper</include>
 
                 <control type="group">
-                    <include condition="Skin.HasSetting(HomeSwitcher.Vertical)">Hub_Window_Side_Slide</include>
                     <include condition="!Skin.HasSetting(Search.DisableCombined)">Search_Footer_Left</include>
 
                     <!-- Content -->
@@ -28,6 +26,14 @@
                             <visible allowhiddenfocus="true">$EXP[Exp_Search_Typing] + !Window.IsActive(DialogKeyboard.xml)</visible>
                             <animation effect="slide" start="0" end="0,-70" condition="Skin.HasSetting(HomeSwitcher.DisableHeader) | Skin.HasSetting(HomeSwitcher.Vertical)">Conditional</animation>
                             <include>Home_Animation</include>
+                            <!-- Search slides in from above as the menu bar of the Discover hub fades -->
+                            <animation effect="slide" start="0,-160" end="0" time="400" tween="cubic" easing="out">WindowOpen</animation>
+                            <animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+                            <control type="image">
+                                <visible>!Skin.HasSetting(HomeSwitcher.Vertical)</visible>
+                                <height>1080</height>
+                                <texture background="true" colordiffuse="main_bg_70">resource://resource.images.arctic.fuse.3/extras/backgrounds/overlay/combined_topmenu.png</texture>
+                            </control>
                             <control type="group">
                                 <include>Home_Group_Definition</include>
                                 <control type="group">
@@ -36,7 +42,6 @@
                                     <include>Search_Bar_Icon</include>
                                     <include>Search_Bar_Keys</include>
                                 </control>
-                                <include condition="!Skin.HasSetting(HomeSwitcher.Vertical)">Home_Switcher_Right_Buttons</include>
                             </control>
 
                             <include content="Furniture_Header" condition="!Skin.HasSetting(HomeSwitcher.DisableHeader) + !Skin.HasSetting(HomeSwitcher.Vertical)">
@@ -84,10 +89,6 @@
                             <include>Search_Info_Panel</include>
                         </control>
                     </control>
-
-                    <include content="Hub_VertMenu" condition="Skin.HasSetting(HomeSwitcher.Vertical)">
-                        <param name="window">$PARAM[window]</param>
-                    </include>
                 </control>
             </control>
         </definition>
@@ -208,12 +209,7 @@
         <control type="button" id="3001">
 
             <onfocus>ClearProperty(Searchbar.IsHidden)</onfocus>
-            <onfocus condition="Skin.HasSetting(HomeSwitcher.Vertical)">ClearProperty(HomeSwitcher.IsVisible,Home)</onfocus>
-            <onfocus condition="!Skin.HasSetting(HomeSwitcher.Vertical)">SetProperty(HomeSwitcher.IsVisible,True,Home)</onfocus>
-
-            <onfocus condition="String.IsEmpty(Window.Property(RefocusMenu))">SetFocus(3000)</onfocus>
-            <onfocus condition="!String.IsEmpty(Window.Property(RefocusMenu))">SetFocus(300)</onfocus>
-            <onfocus>ClearProperty(RefocusMenu)</onfocus>
+            <onfocus>SetFocus(3000)</onfocus>
 
             <onleft>3000</onleft>
             <onright>3000</onright>
@@ -229,16 +225,6 @@
             <textcolor>main_fg_30</textcolor>
             <focusedcolor>$VAR[ColorSelected]</focusedcolor>
             <align>left</align>
-
-            <onleft condition="Skin.HasSetting(HomeSwitcher.Vertical)">SetProperty(RefocusMenu,True)</onleft>
-            <onleft condition="Skin.HasSetting(HomeSwitcher.Vertical)">3001</onleft>
-
-            <onright condition="Skin.HasSetting(HomeSwitcher.Vertical)">SetProperty(Bumper.Direction,Right,Home)</onright>
-            <onright condition="Skin.HasSetting(HomeSwitcher.Vertical)">ActivateWindow(1180)</onright>
-
-
-            <onleft condition="!Skin.HasSetting(HomeSwitcher.Vertical)">$INFO[Container(399).ListItem(-1).Property(action)]</onleft>
-            <onright condition="!Skin.HasSetting(HomeSwitcher.Vertical)">$INFO[Container(399).ListItem(1).Property(action)]</onright>
 
             <ondown>301</ondown>
 
@@ -312,14 +298,15 @@
     <include name="Search_Bar_Keys">
         <control type="panel" id="301">
             <orientation>vertical</orientation>
-            <onfocus condition="!Skin.HasSetting(HomeSwitcher.Vertical)">SetProperty(HomeSwitcher.IsVisible,True,Home)</onfocus>
-            <onunfocus condition="Skin.HasSetting(HomeSwitcher.Vertical)">ClearProperty(HomeSwitcher.IsVisible,Home)</onunfocus>
+            <onfocus>ClearProperty(HomeSwitcher.IsVisible,Home)</onfocus>
             <onfocus>ClearProperty(Searchbar.IsHidden)</onfocus>
+            <!-- Kodi keeps the text of a closed window: a new visit from a hub starts empty -->
+            <onfocus>ClearProperty(Search.IsNew)</onfocus>
+            <onfocus condition="!String.IsEmpty(Window.Property(Search.IsNew)) + !String.IsEmpty(Control.GetLabel(3000).index(1))">SetFocus(301,38,absolute)</onfocus>
+            <onfocus condition="!String.IsEmpty(Window.Property(Search.IsNew)) + !String.IsEmpty(Control.GetLabel(3000).index(1))">Action(Select)</onfocus>
+            <onfocus condition="!String.IsEmpty(Window.Property(Search.IsNew)) + !String.IsEmpty(Control.GetLabel(3000).index(1))">SetFocus(301,0,absolute)</onfocus>
             <onfocus>ClearProperty(Background.ShowOverlay,Home)</onfocus>
-            <onup>ClearProperty(RefocusMenu)</onup>
             <onup>3001</onup>
-            <onback>SetProperty(RefocusMenu,True)</onback>
-            <onback>3001</onback>
             <onleft>301</onleft>
             <onright>301</onright>
             <ondown condition="!Skin.HasSetting(Search.DisableCombined)">601</ondown>

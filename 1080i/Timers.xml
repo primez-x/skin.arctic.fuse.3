@@ -5,10 +5,19 @@
         <description>Kodi keeps the selected item when a list loads again, so new search results could open in the middle of the row. Go back to the first result while the user types.</description>
         <start>Window.IsActive(1105) + [Control.HasFocus(3000) | Control.HasFocus(301)] + Integer.IsGreater(Container(501).CurrentItem,1)</start>
         <stop>true</stop>
-        <onstart condition="Control.HasFocus(3000)">SetProperty(Search.Return,3000,1105)</onstart>
-        <onstart condition="Control.HasFocus(301)">SetProperty(Search.Return,301,1105)</onstart>
+        <!-- Kodi reads all conditions before the first action, so they see the control the user is on -->
         <onstart>SetFocus(501,0,absolute)</onstart>
-        <onstart condition="String.IsEqual(Window(1105).Property(Search.Return),3000)">SetFocus(3001)</onstart>
-        <onstart condition="String.IsEqual(Window(1105).Property(Search.Return),301)">SetFocus(301)</onstart>
+        <onstart condition="Control.HasFocus(3000)">SetFocus(3001)</onstart>
+        <onstart condition="Control.HasFocus(301)">SetFocus(301)</onstart>
+    </timer>
+    <timer>
+        <name>hub_first_row</name>
+        <description>The menu bar shows the first row with titles (Home_FirstRow_Focus), but on the first visit the rows still load when the menu bar gets the focus. Rows from 504 have a placeholder item, so one of them counted as the first row and the page stayed dim, without artwork. Follow the rows as they load.</description>
+        <start>Control.HasFocus(300) + Integer.IsGreaterOrEqual(Window.Property(TMDbHelper.WidgetContainer),501) + Integer.IsLess(Window.Property(TMDbHelper.WidgetContainer),600) + [[Window.IsActive(home) + Skin.String(HomeSwitcher.Home.Mode,Standard)] | [Window.IsActive(1101) + Skin.String(HomeSwitcher.1101.Mode,Standard)] | [Window.IsActive(1102) + Skin.String(HomeSwitcher.1102.Mode,Standard)] | [Window.IsActive(1103) + Skin.String(HomeSwitcher.1103.Mode,Standard)] | [Window.IsActive(1104) + Skin.String(HomeSwitcher.1104.Mode,Standard)] | [Window.IsActive(1110) + Skin.String(HomeSwitcher.1110.Mode,Standard)]] + [[Integer.IsGreater(Container(501).NumItems,0) + !Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),501)] | [!Integer.IsGreater(Container(501).NumItems,0) + !Container(501).IsUpdating + Integer.IsGreater(Container(502).NumItems,0) + !Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),502)] | [!Integer.IsGreater(Container(501).NumItems,0) + !Container(501).IsUpdating + !Integer.IsGreater(Container(502).NumItems,0) + !Container(502).IsUpdating + Integer.IsGreater(Container(503).NumItems,0) + !Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),503)] | [!Integer.IsGreater(Container(501).NumItems,0) + !Container(501).IsUpdating + !Integer.IsGreater(Container(502).NumItems,0) + !Container(502).IsUpdating + !Integer.IsGreater(Container(503).NumItems,0) + !Container(503).IsUpdating + Integer.IsGreater(Container(504).NumItems,0) + !Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),504)]]</start>
+        <stop>true</stop>
+        <onstart condition="Integer.IsGreater(Container(501).NumItems,0) + !Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),501)">SetProperty(TMDbHelper.WidgetContainer,501)</onstart>
+        <onstart condition="!Integer.IsGreater(Container(501).NumItems,0) + !Container(501).IsUpdating + Integer.IsGreater(Container(502).NumItems,0) + !Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),502)">SetProperty(TMDbHelper.WidgetContainer,502)</onstart>
+        <onstart condition="!Integer.IsGreater(Container(501).NumItems,0) + !Container(501).IsUpdating + !Integer.IsGreater(Container(502).NumItems,0) + !Container(502).IsUpdating + Integer.IsGreater(Container(503).NumItems,0) + !Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),503)">SetProperty(TMDbHelper.WidgetContainer,503)</onstart>
+        <onstart condition="!Integer.IsGreater(Container(501).NumItems,0) + !Container(501).IsUpdating + !Integer.IsGreater(Container(502).NumItems,0) + !Container(502).IsUpdating + !Integer.IsGreater(Container(503).NumItems,0) + !Container(503).IsUpdating + Integer.IsGreater(Container(504).NumItems,0) + !Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),504)">SetProperty(TMDbHelper.WidgetContainer,504)</onstart>
     </timer>
 </timers>

@@ -12,6 +12,7 @@
 
     <include name="Hub_Onload">
         <param name="lazy_reset">true</param>
+        <param name="nomenu_control">400</param>
         <definition>
 
             <include>Action_Blur_Onload</include>
@@ -31,6 +32,7 @@
             </include>
             <include content="Hub_Onload_Window">
                 <param name="window">1104</param>
+                <param name="defaultname">$LOCALIZE[31066]</param>
             </include>
             <include content="Hub_Onload_Window">
                 <param name="window">1110</param>
@@ -54,7 +56,7 @@
                 <param name="always">false</param>
             </include>
             <include content="Object_DefaultControl" condition="String.IsEmpty(Skin.String(HomeSwitcher.$PARAM[window_id].Toggle))">
-                <param name="defaultcontrol">400</param>
+                <param name="defaultcontrol">$PARAM[nomenu_control]</param>
                 <param name="always">false</param>
             </include>
 

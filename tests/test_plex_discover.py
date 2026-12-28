@@ -19,6 +19,8 @@ PKC = "plugin://plugin.video.plexkodiconnect/"
 TMDB = "plugin://plugin.video.themoviedb.helper/"
 RELOAD = "&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true"
 MARKER = "Migration.PlexDiscover"
+WATCHLIST = "plugin://plugin.video.plexkodiconnect?mode=watchlist"
+BLANK = {"label": "", "icon": "", "path": "", "target": "", "submenu": [], "widgets": [], "guid": "guid-blank"}
 
 
 def _tmdb(info, label, guid, tmdb_type="movie"):
@@ -115,6 +117,45 @@ class PlexDiscoverMigrationTests(unittest.TestCase):
         self.commands.clear()
         self.assertFalse(self.service._migrate_search_tabs())
         self.assertEqual([], self.commands)
+
+    def row(self, hub, guid):
+        return {"label": hub, "path": f"plugin://plugin.video.plexkodiconnect/?mode=discover_hub&hub_id={hub}",
+                "target": "videos", "guid": guid, "widget_style": "Poster"}
+
+    def shortcut(self, label, path, guid):
+        return {"label": label, "path": path, "icon": "i.png", "target": "videos", "guid": guid}
+
+    def read(self, path):
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def test_submenu_shortcuts_follow_the_first_row_once(self):
+        widgets = self.save("1104widgets", [BLANK, self.row("a", "guid-a"), self.row("b", "guid-b")])
+        self.save("1104submenu", [BLANK, self.shortcut("Watchlist", WATCHLIST, "guid-w")])
+        self.assertTrue(self.service._migrate_discover_submenu())
+        menu = self.read(widgets)
+        self.assertEqual(["", "a", "Watchlist", "b"], [r["label"] for r in menu])
+        self.assertEqual((WATCHLIST, "Poster"), (menu[2]["path"], menu[2]["widget_style"]))
+        self.assertEqual(4, len({r["guid"] for r in menu}))
+        self.assertTrue([c for c in self.commands if c.startswith("Skin.SetString(Shortcuts.RebuildDateTime,")])
+        # A row the user removes later stays removed
+        self.save("1104widgets", [self.row("a", "guid-a")])
+        self.assertFalse(self.service._migrate_discover_submenu())
+        self.assertEqual(["a"], [r["label"] for r in self.read(widgets)])
+
+    def test_a_row_that_exists_and_a_shortcut_without_a_list_are_not_added(self):
+        rows = [self.shortcut("My list", WATCHLIST, "guid-m")]
+        widgets = self.save("1104widgets", rows)
+        self.save("1104submenu", [self.shortcut("Watchlist", WATCHLIST, "guid-w"),
+                                  self.shortcut("Settings", "ActivateWindow(settings)", "guid-s")])
+        self.assertFalse(self.service._migrate_discover_submenu())
+        self.assertEqual(rows, self.read(widgets))
+
+    def test_no_submenu_or_a_broken_submenu(self):
+        rows = [self.row("a", "guid-a")]
+        widgets = self.save("1104widgets", rows)
+        self.assertFalse(self.service._migrate_discover_submenu())
+        self.assertEqual(rows, self.read(widgets))
+
 
 
 class PlexDiscoverSkinTests(unittest.TestCase):

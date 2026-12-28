@@ -166,6 +166,10 @@
                     "value": "Skin.SetString(HomeSwitcher.1104.Mode,Standard)"
                 }],
                 [{
+                    "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.1104.Toggle))"],
+                    "value": "Skin.SetString(HomeSwitcher.1104.Toggle,true)"
+                }],
+                [{
                     "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.1110.Mode))"],
                     "value": "Skin.SetString(HomeSwitcher.1110.Mode,Standard)"
                 }],

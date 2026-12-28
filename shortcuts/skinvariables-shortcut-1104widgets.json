@@ -1,0 +1,51 @@
+[
+    {
+        "label": "Trending on Plex",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/plex.png",
+        "path": "plugin://plugin.video.plexkodiconnect/?mode=discover_hub&hub_id=trending-plex",
+        "target": "videos",
+        "widget_style": "Poster"
+    },
+    {
+        "label": "Watchlist",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/plex.png",
+        "path": "plugin://plugin.video.plexkodiconnect?mode=watchlist",
+        "target": "videos",
+        "widget_style": "Poster"
+    },
+    {
+        "label": "Recommended on Your Services",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/plex.png",
+        "path": "plugin://plugin.video.plexkodiconnect/?mode=discover_hub&hub_id=recommended-on-services",
+        "target": "videos",
+        "widget_style": "Poster"
+    },
+    {
+        "label": "Coming Soon",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/plex.png",
+        "path": "plugin://plugin.video.plexkodiconnect/?mode=discover_hub&hub_id=coming-soon",
+        "target": "videos",
+        "widget_style": "Poster"
+    },
+    {
+        "label": "Most Watchlisted This Week",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/plex.png",
+        "path": "plugin://plugin.video.plexkodiconnect/?mode=discover_hub&hub_id=top_watchlisted",
+        "target": "videos",
+        "widget_style": "Poster"
+    },
+    {
+        "label": "New on Your Services",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/plex.png",
+        "path": "plugin://plugin.video.plexkodiconnect/?mode=discover_hub&hub_id=new-for-you",
+        "target": "videos",
+        "widget_style": "Poster"
+    },
+    {
+        "label": "Browse by Genre",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/plex.png",
+        "path": "plugin://plugin.video.plexkodiconnect/?mode=discover_hub&hub_id=genres",
+        "target": "videos",
+        "widget_style": "Poster"
+    }
+]

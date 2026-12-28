@@ -78,7 +78,7 @@ class GeneratedIncludePlaceholderTests(unittest.TestCase):
         referenced = self._referenced()
         self.assertIn("skinvariables-homewidgets-standard", referenced)
         self.assertIn("skinvariables-powermenu-staticitems", referenced)
-        self.assertIn("skinvariables-1104submenu-staticitems", referenced)
+        self.assertIn("skinvariables-1103submenu-staticitems", referenced)
         self.assertIn("skinvariables-1110submenu-staticitems", referenced)
         self.assertIn("skinvariables-1110widgets-standard", referenced)
         stubs = {n.get("name") for n in ET.parse(SKIN / PLACEHOLDER).getroot().findall("include")}

@@ -550,7 +550,7 @@
         <onclick condition="!$EXP[DialogShortcuts_IsSubGrouping_Expression]">ClearProperty(Shortcuts.Groupings.Subgroup,Home)</onclick>
     </include>
 
-    <expression name="DialogShortcuts_IsSubGrouping_Expression">[String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1101submenu) | String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1102submenu) | String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1103submenu) | String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1104submenu) | String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1110submenu) | String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=homesubmenu)]</expression>
+    <expression name="DialogShortcuts_IsSubGrouping_Expression">[String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1101submenu) | String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1102submenu) | String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1103submenu) | String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1110submenu) | String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=homesubmenu)]</expression>
 
     <expression name="DialogShortcuts_IsWidgetMode_Expression">[String.IsEqual(Window(Home).Property(Shortcuts.EditMode),mode=widgets)]</expression>
 
@@ -602,6 +602,8 @@
             <label2>$VAR[Home_Icon_$PARAM[window]]</label2>
             <onclick>SetProperty(setting,HomeSwitcher.$PARAM[window].Icon,1117)</onclick>
             <onclick>ActivateWindow(1117)</onclick>
+            <!-- Discover keeps the search icon -->
+            <visible>!String.IsEqual(Window(Home).Property(Dialog.1124.Window),HomeSwitcher.1104)</visible>
         </include>
         <include content="Settings_Button" description="Path">
             <param name="dialog">false</param>
@@ -611,6 +613,8 @@
             <onclick>SetProperty(Shortcuts.Groupings.Links,Links,Home)</onclick>
             <onclick>ClearProperty(Shortcuts.Groupings.Subgroup,Home)</onclick>
             <onclick>RunScript(script.skinvariables,set_shortcut=HomeSwitcher.$PARAM[window].Shortcut)</onclick>
+            <!-- A press on Discover opens Search -->
+            <visible>!String.IsEqual(Window(Home).Property(Dialog.1124.Window),HomeSwitcher.1104)</visible>
         </include>
     </include>
 
@@ -786,6 +790,7 @@
                 <onclick>SetProperty(Shortcuts.EditMode,mode=submenu,Home)</onclick>
                 <onclick>ClearProperty(Shortcuts.EditGUID,Home)</onclick>
                 <onclick>ActivateWindow(1116)</onclick>
+                <visible>!String.IsEqual(Container(30000).ListItem.Property(editmenu),menu=1104)</visible>
                 <visible>$PARAM[enabled]</visible>
                 <visible>$PARAM[visible]</visible>
             </include>

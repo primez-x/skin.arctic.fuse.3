@@ -18,8 +18,7 @@
         <value>resource://resource.images.arctic.fuse.3/extras/icons/shapes.png</value>
     </variable>
     <variable name="Home_Icon_1104">
-        <value condition="!String.IsEmpty(Skin.String(HomeSwitcher.1104.Icon))">$INFO[Skin.String(HomeSwitcher.1104.Icon)]</value>
-        <value>resource://resource.images.arctic.fuse.3/extras/icons/shapes.png</value>
+        <value>resource://resource.images.arctic.fuse.3/extras/icons/search.png</value>
     </variable>
     <variable name="Home_Icon_1110">
         <value condition="!String.IsEmpty(Skin.String(HomeSwitcher.1110.Icon))">$INFO[Skin.String(HomeSwitcher.1110.Icon)]</value>
@@ -51,13 +50,14 @@
         </definition>
     </include>
 
-    <include name="Home_ControlList_Item_1105">
+    <!-- The search icon is the menu item of the Discover hub; a press opens Search (Home_Control) -->
+    <include name="Home_ControlList_Item_1104">
         <include content="Home_ControlList_Item">
-            <param name="label">Search</param>
-            <param name="icon">resource://resource.images.arctic.fuse.3/extras/icons/search.png</param>
-            <param name="action">ReplaceWindow(1105)</param>
+            <param name="label">$INFO[Skin.String(HomeSwitcher.1104.Name)]</param>
+            <param name="icon">$VAR[Home_Icon_1104]</param>
+            <param name="action">ReplaceWindow(1104)</param>
             <param name="enabled">[!Skin.HasSetting(HomeSwitcher.DisableSearch)]</param>
-            <param name="visible">Window.IsVisible(1105)</param>
+            <param name="visible">Window.IsVisible(1104)</param>
             <param name="mod">$PARAM[mod]</param>
         </include>
     </include>
@@ -68,7 +68,7 @@
             <param name="icon">$VAR[Home_Icon_home]</param>
             <param name="action">ReplaceWindow(Home)</param>
             <param name="enabled">true</param>
-            <param name="visible">Window.IsVisible(1105) | Window.IsVisible(Home)</param>
+            <param name="visible">Window.IsVisible(1104) | Window.IsVisible(Home)</param>
             <param name="mod">$PARAM[mod]</param>
         </include>
     </include>
@@ -79,7 +79,7 @@
             <param name="icon">$VAR[Home_Icon_1101]</param>
             <param name="action">ReplaceWindow(1101)</param>
             <param name="enabled">!String.IsEmpty(Skin.String(HomeSwitcher.1101.Toggle))</param>
-            <param name="visible">Window.IsVisible(1105) | Window.IsVisible(Home) | Window.IsVisible(1101)</param>
+            <param name="visible">Window.IsVisible(1104) | Window.IsVisible(Home) | Window.IsVisible(1101)</param>
             <param name="mod">$PARAM[mod]</param>
         </include>
     </include>
@@ -90,7 +90,7 @@
             <param name="icon">$VAR[Home_Icon_1102]</param>
             <param name="action">ReplaceWindow(1102)</param>
             <param name="enabled">!String.IsEmpty(Skin.String(HomeSwitcher.1102.Toggle))</param>
-            <param name="visible">Window.IsVisible(1105) | Window.IsVisible(Home) | Window.IsVisible(1101) | Window.IsVisible(1102)</param>
+            <param name="visible">Window.IsVisible(1104) | Window.IsVisible(Home) | Window.IsVisible(1101) | Window.IsVisible(1102)</param>
             <param name="mod">$PARAM[mod]</param>
         </include>
     </include>
@@ -101,18 +101,7 @@
             <param name="icon">$VAR[Home_Icon_1103]</param>
             <param name="action">ReplaceWindow(1103)</param>
             <param name="enabled">!String.IsEmpty(Skin.String(HomeSwitcher.1103.Toggle))</param>
-            <param name="visible">Window.IsVisible(1105) | Window.IsVisible(Home) | Window.IsVisible(1101) | Window.IsVisible(1102) | Window.IsVisible(1103)</param>
-            <param name="mod">$PARAM[mod]</param>
-        </include>
-    </include>
-
-    <include name="Home_ControlList_Item_1104">
-        <include content="Home_ControlList_Item">
-            <param name="label">$INFO[Skin.String(HomeSwitcher.1104.Name)]</param>
-            <param name="icon">$VAR[Home_Icon_1104]</param>
-            <param name="action">ReplaceWindow(1104)</param>
-            <param name="enabled">!String.IsEmpty(Skin.String(HomeSwitcher.1104.Toggle))</param>
-            <param name="visible">Window.IsVisible(1105) | Window.IsVisible(Home) | Window.IsVisible(1101) | Window.IsVisible(1102) | Window.IsVisible(1103) | Window.IsVisible(1104)</param>
+            <param name="visible">Window.IsVisible(1104) | Window.IsVisible(Home) | Window.IsVisible(1101) | Window.IsVisible(1102) | Window.IsVisible(1103)</param>
             <param name="mod">$PARAM[mod]</param>
         </include>
     </include>
@@ -123,7 +112,7 @@
             <param name="icon">$VAR[Home_Icon_1110]</param>
             <param name="action">ReplaceWindow(1110)</param>
             <param name="enabled">!String.IsEmpty(Skin.String(HomeSwitcher.1110.Toggle))</param>
-            <param name="visible">Window.IsVisible(1105) | Window.IsVisible(Home) | Window.IsVisible(1101) | Window.IsVisible(1102) | Window.IsVisible(1103) | Window.IsVisible(1104) | Window.IsVisible(1110)</param>
+            <param name="visible">Window.IsVisible(1104) | Window.IsVisible(Home) | Window.IsVisible(1101) | Window.IsVisible(1102) | Window.IsVisible(1103) | Window.IsVisible(1110)</param>
             <param name="mod">$PARAM[mod]</param>
         </include>
     </include>
@@ -134,7 +123,7 @@
             <param name="icon">$VAR[Home_Icon_1106]</param>
             <param name="action">ReplaceWindow(1106)</param>
             <param name="enabled">!String.IsEmpty(Skin.String(HomeSwitcher.1106.Toggle))</param>
-            <param name="visible">Window.IsVisible(1105) | Window.IsVisible(Home) | Window.IsVisible(1101) | Window.IsVisible(1102) | Window.IsVisible(1103) | Window.IsVisible(1104) | Window.IsVisible(1110) | Window.IsVisible(1106)</param>
+            <param name="visible">Window.IsVisible(1104) | Window.IsVisible(Home) | Window.IsVisible(1101) | Window.IsVisible(1102) | Window.IsVisible(1103) | Window.IsVisible(1110) | Window.IsVisible(1106)</param>
             <param name="mod">$PARAM[mod]</param>
         </include>
     </include>
@@ -145,7 +134,7 @@
             <param name="icon">$VAR[Home_Icon_1107]</param>
             <param name="action">ReplaceWindow(1107)</param>
             <param name="enabled">!String.IsEmpty(Skin.String(HomeSwitcher.1107.Toggle)) + System.HasPVRAddon + PVR.HasTVChannels</param>
-            <param name="visible">Window.IsVisible(1105) | Window.IsVisible(Home) | Window.IsVisible(1101) | Window.IsVisible(1102) | Window.IsVisible(1103) | Window.IsVisible(1104) | Window.IsVisible(1110) | Window.IsVisible(1106) | Window.IsVisible(1107)</param>
+            <param name="visible">Window.IsVisible(1104) | Window.IsVisible(Home) | Window.IsVisible(1101) | Window.IsVisible(1102) | Window.IsVisible(1103) | Window.IsVisible(1110) | Window.IsVisible(1106) | Window.IsVisible(1107)</param>
             <param name="mod">$PARAM[mod]</param>
         </include>
     </include>
@@ -156,14 +145,14 @@
             <param name="icon">$VAR[Home_Icon_1108]</param>
             <param name="action">ReplaceWindow(1108)</param>
             <param name="enabled">!String.IsEmpty(Skin.String(HomeSwitcher.1108.Toggle))</param>
-            <param name="visible">Window.IsVisible(1105) | Window.IsVisible(Home) | Window.IsVisible(1101) | Window.IsVisible(1102) | Window.IsVisible(1103) | Window.IsVisible(1104) | Window.IsVisible(1110) | Window.IsVisible(1106) | Window.IsVisible(1107) | Window.IsVisible(1108)</param>
+            <param name="visible">Window.IsVisible(1104) | Window.IsVisible(Home) | Window.IsVisible(1101) | Window.IsVisible(1102) | Window.IsVisible(1103) | Window.IsVisible(1110) | Window.IsVisible(1106) | Window.IsVisible(1107) | Window.IsVisible(1108)</param>
             <param name="mod">$PARAM[mod]</param>
         </include>
     </include>
 
     <include name="Home_ControlList_Items">
         <definition>
-            <include content="Home_ControlList_Item_1105">
+            <include content="Home_ControlList_Item_1104">
                 <param name="mod">$PARAM[mod]</param>
             </include>
             <include content="Home_ControlList_Item_Home">
@@ -176,9 +165,6 @@
                 <param name="mod">$PARAM[mod]</param>
             </include>
             <include content="Home_ControlList_Item_1103">
-                <param name="mod">$PARAM[mod]</param>
-            </include>
-            <include content="Home_ControlList_Item_1104">
                 <param name="mod">$PARAM[mod]</param>
             </include>
             <include content="Home_ControlList_Item_1110">
@@ -315,12 +301,11 @@
                 <onfocus condition="![$PARAM[overlay]]">ClearProperty(InfoPanel.FullSwitch,Home)</onfocus>
                 <onfocus condition="$PARAM[overlay]">SetProperty(Background.ShowOverlay,True,Home)</onfocus>
                 <onfocus condition="![$PARAM[overlay]]">ClearProperty(Background.ShowOverlay,Home)</onfocus>
-                <onclick condition="$PARAM[onclick_condition] + !String.IsEmpty(Skin.String(HomeSwitcher.$PARAM[window].Shortcut.Target))">ActivateWindow($INFO[Skin.String(HomeSwitcher.$PARAM[window].Shortcut.Target)],$INFO[Skin.String(HomeSwitcher.$PARAM[window].Shortcut.Path)],return)</onclick>
-                <onclick condition="$PARAM[onclick_condition] + String.IsEmpty(Skin.String(HomeSwitcher.$PARAM[window].Shortcut.Target))">$INFO[Skin.String(HomeSwitcher.$PARAM[window].Shortcut.Path)]</onclick>
+                <onclick condition="!Window.IsVisible(1104) + $PARAM[onclick_condition] + !String.IsEmpty(Skin.String(HomeSwitcher.$PARAM[window].Shortcut.Target))">ActivateWindow($INFO[Skin.String(HomeSwitcher.$PARAM[window].Shortcut.Target)],$INFO[Skin.String(HomeSwitcher.$PARAM[window].Shortcut.Path)],return)</onclick>
+                <onclick condition="!Window.IsVisible(1104) + $PARAM[onclick_condition] + String.IsEmpty(Skin.String(HomeSwitcher.$PARAM[window].Shortcut.Target))">$INFO[Skin.String(HomeSwitcher.$PARAM[window].Shortcut.Path)]</onclick>
                 <onclick condition="Window.IsVisible(1108)">ActivateWindow(addonbrowser)</onclick>
                 <onclick condition="Window.IsVisible(1107)">ActivateWindow(tvchannels)</onclick>
-                <onclick condition="Window.IsVisible(1105)">SetFocus(3001)</onclick>
-                <onclick condition="Window.IsVisible(1105)">AlarmClock(reclick,Action(Select),00:00,silent)</onclick>
+                <onclick condition="Window.IsVisible(1104)">ActivateWindow(1105)</onclick>
 
                 <include content="Home_Movement">
                     <param name="window">$PARAM[window]</param>
@@ -387,9 +372,6 @@
         </control>
         <control type="group">
             <visible>!String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible))</visible>
-            <include content="Animation_ConditionalFade">
-                <param name="condition">Window.IsVisible(1105)</param>
-            </include>
             <include>Home_Animation</include>
             <include content="Furniture_Header" condition="!Skin.HasSetting(HomeSwitcher.DisableHeader)">
                 <param name="label">$VAR[Home_Header_Label]</param>
@@ -401,19 +383,16 @@
                     <visible>!Skin.HasSetting(HomeSwitcher.DisableSearch)</visible>
                     <left>-20</left>
                     <width>80</width>
-                    <control type="image">
-                        <include>Home_Grouplist_Icon_Definition</include>
-                        <texture background="true" colordiffuse="main_fg_30">resource://resource.images.arctic.fuse.3/extras/icons/search.png</texture>
-                        <visible>!Control.HasFocus(300)</visible>
-                    </control>
+                    <include>Home_Discover_Button</include>
                 </control>
                 <include content="Home_Submenu_Counter"><param name="window">home</param><param name="id">00</param></include>
                 <include content="Home_Submenu_Counter"><param name="window">1101</param><param name="id">01</param></include>
                 <include content="Home_Submenu_Counter"><param name="window">1102</param><param name="id">02</param></include>
                 <include content="Home_Submenu_Counter"><param name="window">1103</param><param name="id">03</param></include>
-                <include content="Home_Submenu_Counter"><param name="window">1104</param><param name="id">04</param></include>
                 <include content="Home_Submenu_Counter"><param name="window">1110</param><param name="id">10</param></include>
                 <control type="grouplist">
+                    <!-- Room for the name of the selected Discover button -->
+                    <animation effect="slide" start="0" end="140" time="300" tween="cubic" easing="out" condition="Window.IsVisible(1104) + !Skin.HasSetting(HomeSwitcher.EnableIcons)">Conditional</animation>
                     <top>-100</top>
                     <include content="Object_Left" condition="Skin.HasSetting(HomeSwitcher.EnableIcons)">
                         <param name="left">-10</param>
@@ -429,29 +408,23 @@
                         <param name="window">home</param>
                         <param name="id">00</param>
                         <param name="first">true</param>
-                        <param name="last">String.IsEmpty(Skin.String(HomeSwitcher.1101.Toggle)) + String.IsEmpty(Skin.String(HomeSwitcher.1102.Toggle)) + String.IsEmpty(Skin.String(HomeSwitcher.1103.Toggle)) + String.IsEmpty(Skin.String(HomeSwitcher.1104.Toggle)) + String.IsEmpty(Skin.String(HomeSwitcher.1110.Toggle))</param>
+                        <param name="last">String.IsEmpty(Skin.String(HomeSwitcher.1101.Toggle)) + String.IsEmpty(Skin.String(HomeSwitcher.1102.Toggle)) + String.IsEmpty(Skin.String(HomeSwitcher.1103.Toggle)) + String.IsEmpty(Skin.String(HomeSwitcher.1110.Toggle))</param>
                     </include>
                     <include content="Home_Object" condition="!String.IsEmpty(Skin.String(HomeSwitcher.1101.Toggle))">
                         <param name="window">1101</param>
                         <param name="id">01</param>
                         <param name="first">false</param>
-                        <param name="last">String.IsEmpty(Skin.String(HomeSwitcher.1102.Toggle)) + String.IsEmpty(Skin.String(HomeSwitcher.1103.Toggle)) + String.IsEmpty(Skin.String(HomeSwitcher.1104.Toggle)) + String.IsEmpty(Skin.String(HomeSwitcher.1110.Toggle))</param>
+                        <param name="last">String.IsEmpty(Skin.String(HomeSwitcher.1102.Toggle)) + String.IsEmpty(Skin.String(HomeSwitcher.1103.Toggle)) + String.IsEmpty(Skin.String(HomeSwitcher.1110.Toggle))</param>
                     </include>
                     <include content="Home_Object" condition="!String.IsEmpty(Skin.String(HomeSwitcher.1102.Toggle))">
                         <param name="window">1102</param>
                         <param name="id">02</param>
                         <param name="first">false</param>
-                        <param name="last">String.IsEmpty(Skin.String(HomeSwitcher.1103.Toggle)) + String.IsEmpty(Skin.String(HomeSwitcher.1104.Toggle)) + String.IsEmpty(Skin.String(HomeSwitcher.1110.Toggle))</param>
+                        <param name="last">String.IsEmpty(Skin.String(HomeSwitcher.1103.Toggle)) + String.IsEmpty(Skin.String(HomeSwitcher.1110.Toggle))</param>
                     </include>
                     <include content="Home_Object" condition="!String.IsEmpty(Skin.String(HomeSwitcher.1103.Toggle))">
                         <param name="window">1103</param>
                         <param name="id">03</param>
-                        <param name="first">false</param>
-                        <param name="last">String.IsEmpty(Skin.String(HomeSwitcher.1104.Toggle)) + String.IsEmpty(Skin.String(HomeSwitcher.1110.Toggle))</param>
-                    </include>
-                    <include content="Home_Object" condition="!String.IsEmpty(Skin.String(HomeSwitcher.1104.Toggle))">
-                        <param name="window">1104</param>
-                        <param name="id">04</param>
                         <param name="first">false</param>
                         <param name="last">String.IsEmpty(Skin.String(HomeSwitcher.1110.Toggle))</param>
                     </include>
@@ -465,6 +438,50 @@
 
                 <include>Home_Switcher_Right_Buttons</include>
             </control>
+        </control>
+    </include>
+
+    <!-- The search icon; a pill with the name of the hub while Discover shows -->
+    <include name="Home_Discover_Button">
+        <control type="button">
+            <centertop>50%</centertop>
+            <height>pill_h</height>
+            <width max="210">auto</width>
+            <!-- Text plus 92: 68 before the name for the icon, 24 after the name -->
+            <textoffsetx>46</textoffsetx>
+            <font>font_mini_bold</font>
+            <textcolor>00ffffff</textcolor>
+            <focusedcolor>00ffffff</focusedcolor>
+            <label>$INFO[Skin.String(HomeSwitcher.1104.Name)]</label>
+            <texturefocus colordiffuse="$VAR[ColorHighlight]" border="26">common/pill.png</texturefocus>
+            <texturenofocus colordiffuse="$VAR[ColorHighlight]" border="26">common/pill.png</texturenofocus>
+            <visible>Window.IsVisible(1104) + !Skin.HasSetting(HomeSwitcher.EnableIcons)</visible>
+        </control>
+        <control type="label">
+            <left>68</left>
+            <width>118</width>
+            <height>80</height>
+            <aligny>center</aligny>
+            <font>font_mini_bold</font>
+            <textcolor>$VAR[ColorSelected]</textcolor>
+            <label>$INFO[Skin.String(HomeSwitcher.1104.Name)]</label>
+            <visible>Window.IsVisible(1104) + !Skin.HasSetting(HomeSwitcher.EnableIcons)</visible>
+        </control>
+        <control type="image">
+            <centerleft>50%</centerleft>
+            <width>pill_h</width>
+            <include>Texture_Menu_Highlight_Row</include>
+            <visible>Window.IsVisible(1104) + Skin.HasSetting(HomeSwitcher.EnableIcons)</visible>
+        </control>
+        <control type="image">
+            <include>Home_Grouplist_Icon_Definition</include>
+            <texture background="true" colordiffuse="$VAR[ColorSelected]">$VAR[Home_Icon_1104]</texture>
+            <visible>Window.IsVisible(1104)</visible>
+        </control>
+        <control type="image">
+            <include>Home_Grouplist_Icon_Definition</include>
+            <texture background="true" colordiffuse="main_fg_30">$VAR[Home_Icon_1104]</texture>
+            <visible>!Window.IsVisible(1104)</visible>
         </control>
     </include>
 
@@ -496,8 +513,8 @@
                     <itemgap>20</itemgap>
                     <align>center</align>
                     <include content="Home_Object_VertIcon" condition="!Skin.HasSetting(HomeSwitcher.DisableSearch)">
-                        <param name="icon">resource://resource.images.arctic.fuse.3/extras/icons/search.png</param>
-                        <param name="window">1105</param>
+                        <param name="icon">$VAR[Home_Icon_1104]</param>
+                        <param name="window">1104</param>
                     </include>
                     <include content="Home_Object_VertIcon">
                         <param name="icon">$VAR[Home_Icon_home]</param>
@@ -514,10 +531,6 @@
                     <include content="Home_Object_VertIcon" condition="!String.IsEmpty(Skin.String(HomeSwitcher.1103.Toggle))">
                         <param name="icon">$VAR[Home_Icon_1103]</param>
                         <param name="window">1103</param>
-                    </include>
-                    <include content="Home_Object_VertIcon" condition="!String.IsEmpty(Skin.String(HomeSwitcher.1104.Toggle))">
-                        <param name="icon">$VAR[Home_Icon_1104]</param>
-                        <param name="window">1104</param>
                     </include>
                     <include content="Home_Object_VertIcon" condition="!String.IsEmpty(Skin.String(HomeSwitcher.1110.Toggle))">
                         <param name="icon">$VAR[Home_Icon_1110]</param>
@@ -1017,7 +1030,6 @@
             <include content="Home_Submenu_Start"><param name="id">01</param></include>
             <include content="Home_Submenu_Start"><param name="id">02</param></include>
             <include content="Home_Submenu_Start"><param name="id">03</param></include>
-            <include content="Home_Submenu_Start"><param name="id">04</param></include>
             <include content="Home_Submenu_Start"><param name="id">10</param></include>
             <control type="group">
                 <include>Home_Group_Definition</include>
@@ -1050,10 +1062,6 @@
                         <param name="window">1103</param>
                         <param name="id">03</param>
                     </include>
-                    <include content="Home_Submenu_Panel" condition="!String.IsEmpty(Skin.String(HomeSwitcher.1104.Toggle))">
-                        <param name="window">1104</param>
-                        <param name="id">04</param>
-                    </include>
                     <include content="Home_Submenu_Panel" condition="!String.IsEmpty(Skin.String(HomeSwitcher.1110.Toggle))">
                         <param name="window">1110</param>
                         <param name="id">10</param>
@@ -1069,7 +1077,6 @@
             <include content="Home_Submenu_Start"><param name="id">01</param></include>
             <include content="Home_Submenu_Start"><param name="id">02</param></include>
             <include content="Home_Submenu_Start"><param name="id">03</param></include>
-            <include content="Home_Submenu_Start"><param name="id">04</param></include>
             <include content="Home_Submenu_Start"><param name="id">10</param></include>
             <control type="group">
                 <top>-20</top>
@@ -1089,10 +1096,6 @@
                 <include content="Home_Submenu_Panel" condition="!String.IsEmpty(Skin.String(HomeSwitcher.1103.Toggle))">
                     <param name="window">1103</param>
                     <param name="id">03</param>
-                </include>
-                <include content="Home_Submenu_Panel" condition="!String.IsEmpty(Skin.String(HomeSwitcher.1104.Toggle))">
-                    <param name="window">1104</param>
-                    <param name="id">04</param>
                 </include>
                 <include content="Home_Submenu_Panel" condition="!String.IsEmpty(Skin.String(HomeSwitcher.1110.Toggle))">
                     <param name="window">1110</param>

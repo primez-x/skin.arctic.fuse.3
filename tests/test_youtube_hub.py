@@ -13,9 +13,9 @@ SKIN = SKIN_ROOT / "1080i"
 SHORTCUTS = SKIN_ROOT / "shortcuts"
 ICONS = "resource://resource.images.arctic.fuse.3/extras/icons/"
 PLUGIN = "plugin://plugin.video.smarttube/"
-# Order of the hub switcher: Search, Home, the custom hubs, then the fixed hubs.
-ORDER = ["1105", "Home", "1101", "1102", "1103", "1104", "1110", "1106", "1107", "1108"]
-TABS = ["home", "1101", "1102", "1103", "1104", "1110"]
+# Order of the hub switcher: Discover (the search icon), Home, the custom hubs, then the fixed hubs.
+ORDER = ["1104", "Home", "1101", "1102", "1103", "1110", "1106", "1107", "1108"]
+TABS = ["home", "1101", "1102", "1103", "1110"]
 
 
 def _root(name):
@@ -85,11 +85,11 @@ class HubListTests(unittest.TestCase):
                 if id(node) in skip:
                     continue
                 for value in [node.text or "", *node.attrib.values()]:
-                    if "Window.IsVisible(1104)" in value and value != "Window.IsVisible(1104)":
+                    if "Window.IsVisible(1104)" in value and " | " in value:
                         checked += 1
                         with self.subTest(file=path.name, tag=node.tag):
                             self.assertIn("Window.IsVisible(1110)", value)
-        self.assertGreaterEqual(checked, 5)
+        self.assertGreaterEqual(checked, 3)
 
     def test_tab_bar_end_caps_follow_the_enabled_hubs(self):
         calls = [_params(n) for n in _include("Includes_Home.xml", "Home_Switcher_Horz").iter("include")
@@ -116,14 +116,14 @@ class HubListTests(unittest.TestCase):
                 self.assertEqual(list(zip(TABS, ids)), [(p["window"], p["id"]) for p in panels])
         vert = [_params(n)["window"] for n in _include("Includes_Home.xml", "Home_Switcher_Vert").iter("include")
                 if n.get("content") == "Home_Object_VertIcon"]
-        self.assertEqual(["1105", "home", "1101", "1102", "1103", "1104", "1110", "1106", "1107", "1108"], vert)
+        self.assertEqual(["1104", "home", "1101", "1102", "1103", "1110", "1106", "1107", "1108"], vert)
         dialog = _root("Custom_1181_Dialog_Submenu.xml")
         self.assertIn(("Window.IsVisible(1110)", "SetFocus(7010)"),
                       [(n.get("condition"), n.text) for n in dialog.findall("onload")])
 
     def test_menu_node_lists_offer_the_youtube_menus(self):
         menus = ["homewidgets", "1101widgets", "1102widgets", "1103widgets", "1104widgets", "1110widgets",
-                 "homesubmenu", "1101submenu", "1102submenu", "1103submenu", "1104submenu", "1110submenu",
+                 "homesubmenu", "1101submenu", "1102submenu", "1103submenu", "1110submenu",
                  "powermenu", "powertray"]
         for name in ("Dialog_DialogContextMenu.xml", "Includes_Views.xml"):
             with self.subTest(file=name):
@@ -138,7 +138,7 @@ class HubListTests(unittest.TestCase):
         self.assertEqual("HomeSwitcher.1110", row.findtext("property[@name='rename']"))
         self.assertEqual("$INFO[Skin.String(HomeSwitcher.1110.Toggle)]", row.findtext("property[@name='enabled']"))
         self.assertEqual("$VAR[Home_Icon_1110]", row.findtext("icon"))
-        self.assertEqual(rows["menu=1104"].findall("onclick")[0].text, row.findall("onclick")[0].text)
+        self.assertEqual(rows["menu=1103"].findall("onclick")[0].text, row.findall("onclick")[0].text)
         shortcuts = _root("Dialog_DialogShortcuts.xml")
         expression = next(n.text for n in shortcuts.iter("expression") if n.get("name") == "DialogShortcuts_IsSubGrouping_Expression")
         self.assertIn("menu=1110submenu", expression)
