@@ -68,9 +68,6 @@
             <param name="show_labels">true</param>
             <param name="hide_labels">Skin.HasSetting(View.HideWidgetLabels)</param>
             <param name="labels_align">center</param>
-            <param name="indicator_top">-view_poster_wall_indicator_inset</param>
-            <param name="indicator_right">-view_poster_wall_indicator_inset</param>
-            <param name="indicator_use_top">true</param>
             <preloaditems>0</preloaditems>
             <top>view_poster_wall_grid_t</top>
             <height>view_poster_wall_grid_h</height>

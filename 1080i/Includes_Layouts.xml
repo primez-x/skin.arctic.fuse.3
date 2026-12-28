@@ -1969,9 +1969,6 @@
                     <include content="Object_ContentBanner" condition="$PARAM[indicator]">
                         <param name="listitem">$PARAM[listitem]</param>
                     </include>
-                    <include content="Object_PlexOverlays" condition="$PARAM[indicator]">
-                        <param name="listitem">$PARAM[listitem]</param>
-                    </include>
                     <include condition="!$PARAM[selected]" content="Object_Indicator">
                         <param name="affix">$PARAM[affix]</param>
                         <param name="listitem">$PARAM[listitem]</param>
@@ -2027,9 +2024,6 @@
                         <bordersize>20</bordersize>
                         <visible>String.IsEmpty($PARAM[listitem].Art(banner)) + String.IsEmpty($PARAM[listitem].Art(tvshow.banner)) + String.IsEmpty($PARAM[listitem].Art(season.banner))</visible>
                     </control>
-                    <include content="Object_PlexOverlays" condition="$PARAM[indicator]">
-                        <param name="listitem">$PARAM[listitem]</param>
-                    </include>
                 </control>
                 <include content="Layout_Labels" condition="$PARAM[show_labels] + ![$PARAM[hide_labels]]">
                     <param name="top">10</param>
@@ -2109,10 +2103,6 @@
         <param name="progress">Progress</param>
         <param name="show_labels">false</param>
         <param name="labels_align">left</param>
-        <param name="indicator_centerbottom">0</param>
-        <param name="indicator_top">0</param>
-        <param name="indicator_right">25</param>
-        <param name="indicator_use_top">false</param>
         <param name="hide_labels">false</param>
         <definition>
             <control type="group">
@@ -2199,16 +2189,9 @@
                     <include content="Object_ContentBanner" condition="$PARAM[indicator]">
                         <param name="listitem">$PARAM[listitem]</param>
                     </include>
-                    <include content="Object_PlexOverlays" condition="$PARAM[indicator]">
-                        <param name="listitem">$PARAM[listitem]</param>
-                    </include>
                     <include condition="!$PARAM[selected] + $PARAM[indicator]" content="Object_Indicator">
                         <param name="affix">$PARAM[affix]</param>
                         <param name="listitem">$PARAM[listitem]</param>
-                        <param name="centerbottom">$PARAM[indicator_centerbottom]</param>
-                        <param name="top">$PARAM[indicator_top]</param>
-                        <param name="right">$PARAM[indicator_right]</param>
-                        <param name="use_top">$PARAM[indicator_use_top]</param>
                         <include content="Object_Visible_Unfocused" condition="$PARAM[focus_dynamic]">
                             <param name="focus_condition">$PARAM[focus_condition]</param>
                         </include>
@@ -2218,10 +2201,6 @@
                         <param name="listitem">$PARAM[listitem]</param>
                         <param name="indicator">$PARAM[indicator]</param>
                         <param name="focusbounce">true</param>
-                        <param name="indicator_centerbottom">$PARAM[indicator_centerbottom]</param>
-                        <param name="indicator_top">$PARAM[indicator_top]</param>
-                        <param name="indicator_right">$PARAM[indicator_right]</param>
-                        <param name="indicator_use_top">$PARAM[indicator_use_top]</param>
                         <include content="Object_Visible_Focused" condition="$PARAM[focus_dynamic]">
                             <param name="focus_condition">$PARAM[focus_condition]</param>
                         </include>
@@ -2412,13 +2391,13 @@
                     </include>
 
                     <control type="group">
-                        <centerbottom>15%</centerbottom>
+                        <centertop>15%</centertop>
                         <centerright>15%</centerright>
                         <height>64</height>
                         <width>64</width>
                         <include content="Object_Indicator">
-                            <right>0</right>
-                            <centerbottom>50%</centerbottom>
+                            <param name="top">0</param>
+                            <param name="right">0</param>
                             <param name="affix">$PARAM[affix]</param>
                             <param name="listitem">$PARAM[listitem]</param>
                             <param name="selected">$PARAM[selected]</param>
@@ -2624,10 +2603,6 @@
                 </include>
 
                 <include content="Object_ContentBanner" condition="$PARAM[indicator]">
-                    <param name="listitem">$PARAM[listitem]</param>
-                </include>
-
-                <include content="Object_PlexOverlays" condition="$PARAM[indicator]">
                     <param name="listitem">$PARAM[listitem]</param>
                 </include>
 

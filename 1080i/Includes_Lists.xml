@@ -442,10 +442,6 @@
         <param name="itemlayout_w">view_poster_itemlayout_w</param>
         <param name="itemlayout_h">view_poster_itemlayout_h</param>
         <param name="show_labels">false</param>
-        <param name="indicator_centerbottom">0</param>
-        <param name="indicator_top">0</param>
-        <param name="indicator_right">25</param>
-        <param name="indicator_use_top">false</param>
         <param name="hide_labels">false</param>
         <definition>
             <include content="List_Core">
@@ -466,10 +462,6 @@
                 <param name="icon">$PARAM[icon]</param>
                 <param name="detailed">$PARAM[detailed]</param>
                 <param name="show_labels">$PARAM[show_labels]</param>
-                <param name="indicator_centerbottom">$PARAM[indicator_centerbottom]</param>
-                <param name="indicator_top">$PARAM[indicator_top]</param>
-                <param name="indicator_right">$PARAM[indicator_right]</param>
-                <param name="indicator_use_top">$PARAM[indicator_use_top]</param>
                 <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
                 <param name="hidden_button">$PARAM[hidden_button]</param>
                 <nested />
@@ -834,10 +826,6 @@
         <param name="hidden_button">List_Widget_Row_HiddenButton</param>
         <param name="show_labels">false</param>
         <param name="hide_labels">false</param>
-        <param name="indicator_centerbottom">0</param>
-        <param name="indicator_top">0</param>
-        <param name="indicator_right">25</param>
-        <param name="indicator_use_top">false</param>
         <definition>
             <control type="$PARAM[control]" id="$PARAM[id]">
                 <nested />
@@ -875,10 +863,6 @@
                             <param name="show_labels">$PARAM[show_labels]</param>
                             <param name="hide_labels">$PARAM[hide_labels]</param>
                             <param name="labels_align">$PARAM[labels_align]</param>
-                            <param name="indicator_centerbottom">$PARAM[indicator_centerbottom]</param>
-                            <param name="indicator_top">$PARAM[indicator_top]</param>
-                            <param name="indicator_right">$PARAM[indicator_right]</param>
-                            <param name="indicator_use_top">$PARAM[indicator_use_top]</param>
                         </include>
                     </control>
                 </itemlayout>
@@ -918,10 +902,6 @@
                             <param name="show_labels">$PARAM[show_labels]</param>
                             <param name="hide_labels">$PARAM[hide_labels]</param>
                             <param name="labels_align">$PARAM[labels_align]</param>
-                            <param name="indicator_centerbottom">$PARAM[indicator_centerbottom]</param>
-                            <param name="indicator_top">$PARAM[indicator_top]</param>
-                            <param name="indicator_right">$PARAM[indicator_right]</param>
-                            <param name="indicator_use_top">$PARAM[indicator_use_top]</param>
                         </include>
                         <!-- Classic two-copy cross-fade for layouts without dynamic support -->
                         <include content="List_Core_Crossfade_Group" condition="!$PARAM[focusedlayout_dynamic]">
@@ -946,10 +926,6 @@
                                 <param name="show_labels">$PARAM[show_labels]</param>
                                 <param name="hide_labels">$PARAM[hide_labels]</param>
                                 <param name="labels_align">$PARAM[labels_align]</param>
-                                <param name="indicator_centerbottom">$PARAM[indicator_centerbottom]</param>
-                                <param name="indicator_top">$PARAM[indicator_top]</param>
-                                <param name="indicator_right">$PARAM[indicator_right]</param>
-                                <param name="indicator_use_top">$PARAM[indicator_use_top]</param>
                             </include>
                         </include>
                         <include content="List_Core_Crossfade_Group" condition="!$PARAM[focusedlayout_dynamic]">
@@ -974,10 +950,6 @@
                                 <param name="show_labels">$PARAM[show_labels]</param>
                                 <param name="hide_labels">$PARAM[hide_labels]</param>
                                 <param name="labels_align">$PARAM[labels_align]</param>
-                                <param name="indicator_centerbottom">$PARAM[indicator_centerbottom]</param>
-                                <param name="indicator_top">$PARAM[indicator_top]</param>
-                                <param name="indicator_right">$PARAM[indicator_right]</param>
-                                <param name="indicator_use_top">$PARAM[indicator_use_top]</param>
                             </include>
                         </include>
                     </control>

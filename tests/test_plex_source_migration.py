@@ -604,30 +604,43 @@ class PlexSkinContracts(unittest.TestCase):
                 for source in ("Plex", "IMDb"):
                     self.assertIn(f"Skin.String(CustomRating.{content}.Item{index:02},{source})", monitor.text, (content, index, source))
 
-    def test_all_five_overlay_callers_allow_live_badge_setting_changes(self):
-        root = ET.parse(SKIN_ROOT / "1080i/Includes_Layouts.xml")
-        callers = root.findall(".//include[@content='Object_PlexOverlays']")
-        self.assertEqual(len(callers), 5)
-        for caller in callers:
-            condition = caller.get("condition", "")
-            with self.subTest(condition=condition):
-                self.assertEqual(condition, "$PARAM[indicator]")
+    def test_plex_badges_share_the_corner_of_the_played_badge(self):
+        layouts = ET.parse(SKIN_ROOT / "1080i/Includes_Layouts.xml").getroot()
+        # The detailed list shows the played state beside its text, so its thumbnail asks for the Plex badges
+        self.assertEqual(["Layout_MediaList_Detailed"], [
+            layout.get("name") for layout in layouts.findall("include")
+            if layout.find(".//include[@content='Object_PlexOverlays']") is not None])
+        objects = ET.parse(SKIN_ROOT / "1080i/Includes_Objects.xml").getroot()
+        indicator = objects.find("include[@name='Object_Indicator']")
+        nested = indicator.find("definition/include[@content='Object_PlexOverlays']")
+        for name in ("listitem", "selected", "focus_dynamic", "focus_condition", "top", "right"):
+            self.assertEqual(f"$PARAM[{name}]", nested.findtext(f"param[@name='{name}']"), name)
+        self.assertIsNotNone(nested.find("nested"), "The focused or unfocused visibility must reach the Plex badges")
+        for include in (indicator, objects.find("include[@name='Object_PlexOverlays']")):
+            self.assertEqual(("-18", "-18"), tuple(include.findtext(f"param[@name='{side}']") for side in ("top", "right")))
 
-    def test_badge_controls_preserve_item_context_and_separate_icon_slots(self):
-        root = ET.parse(SKIN_ROOT / "1080i/Includes_Objects.xml")
+    def test_played_state_and_library_replace_the_watchlist_badge(self):
+        root = ET.parse(SKIN_ROOT / "1080i/Includes_Objects.xml").getroot()
         overlay = root.find("include[@name='Object_PlexOverlays']/definition/control")
         self.assertEqual("group", overlay.get("type"), "A list-item layout cannot pass item context through a grouplist")
-        self.assertIsNone(overlay.find("orientation"))
-        self.assertIsNone(overlay.find("itemgap"))
-        slots = {}
-        for badge in overlay.findall("include[@content='Object_PlexMembershipBadge']"):
-            params = {node.get("name"): node.text for node in badge.findall("param")}
-            slots[(params["kind"], params["type"])] = params.get("top", "0")
-        self.assertEqual({("Watchlist", "movie"): "0", ("Watchlist", "tvshow"): "0",
-                          ("Favourites", "movie"): "64", ("Favourites", "tvshow"): "64",
-                          ("Favourites", "season"): "0", ("Favourites", "episode"): "0"}, slots)
-        badge = root.find("include[@name='Object_PlexMembershipBadge']")
-        self.assertEqual("$PARAM[top]", badge.findtext("definition/control/top"))
+        watchlist, favourites = overlay.findall("control")
+        self.assertEqual("None", watchlist.findtext("include[@content='Object_Indicator_Visible']/param[@name='include_type']"))
+        self.assertIsNone(favourites.find("include[@content='Object_Indicator_Visible']"))
+        self.assertEqual("44", favourites.findtext("top"))
+        for group, kind, types in ((watchlist, "Watchlist", ["movie", "tvshow"]),
+                                   (favourites, "Favourites", ["movie", "tvshow", "season", "episode"])):
+            badges = group.findall("include[@content='Object_PlexMembershipBadge']")
+            self.assertEqual([(kind, t) for t in types], [
+                (b.findtext("param[@name='kind']"), b.findtext("param[@name='type']")) for b in badges])
+
+    def test_discover_tiles_show_the_library_badge(self):
+        root = ET.parse(SKIN_ROOT / "1080i/Includes_Objects.xml").getroot()
+        states = {p.get("name"): p.text for p in root.findall("include[@name='Object_Indicator_Visible']/definition/include/param")}
+        provider = "String.IsEmpty($PARAM[listitem].Property(ratingKey))"
+        self.assertIn("!String.IsEmpty($PARAM[listitem].DBID)", states["library"])
+        self.assertIn("!" + provider, states["library"])
+        # An owned show that nobody started shows the library badge there, not its episode count
+        self.assertIn("[Skin.HasSetting(Indicator.EnableUnwatchedCount) + " + provider + "]", states["episodes"])
 
     def test_nextaired_uses_local_calendar_independent_of_stored_mode(self):
         root = ET.parse(SKIN_ROOT / "1080i/Includes_NextAired.xml")

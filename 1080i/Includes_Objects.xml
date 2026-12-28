@@ -8,7 +8,6 @@
     <include name="Object_Top"><top>$PARAM[top]</top></include>
     <include name="Object_CenterTop"><centertop>$PARAM[centertop]</centertop></include>
     <include name="Object_Bottom"><bottom>$PARAM[bottom]</bottom></include>
-    <include name="Object_CenterBottom"><centerbottom>$PARAM[centerbottom]</centerbottom></include>
     <include name="Object_Width"><width>$PARAM[width]</width></include>
     <include name="Object_Scroll"><scroll>$PARAM[scroll]</scroll></include>
     <include name="Object_Align"><align>$PARAM[align]</align></include>
@@ -170,30 +169,30 @@
     <include name="Object_PlexMembershipBadge">
         <param name="listitem">ListItem</param>
         <param name="allow_hint">false</param>
-        <param name="top">0</param>
+        <param name="selected">false</param>
+        <param name="focus_dynamic">false</param>
+        <param name="focus_condition">false</param>
         <definition>
             <control type="group">
-                <width>56</width>
-                <height>56</height>
-                <top>$PARAM[top]</top>
-                <visible>Skin.HasSetting(Indicator.Plex$PARAM[kind])</visible>
                 <visible>String.IsEqual($PARAM[listitem].DBTYPE,$PARAM[type])</visible>
-                <visible>!String.IsEmpty(Window(Home).Property(PKC.Account.Hash))</visible>
                 <visible>[String.IsEqual(Window(Home).Property(PKC.$PARAM[kind].Account),Window(Home).Property(PKC.Account.Hash)) + [[!String.IsEmpty($PARAM[listitem].UniqueID(plex)) + String.Contains(Window(Home).Property(PKC.$PARAM[kind].Guids),$PARAM[listitem].UniqueID(plex))] | [String.IsEqual(Window(Home).Property(PKC.$PARAM[kind].Library.Account),Window(Home).Property(PKC.Account.Hash)) + [[Integer.IsGreaterOrEqual($PARAM[listitem].DBID,1) + Integer.IsLess($PARAM[listitem].DBID,10) + String.Contains(Window(Home).Property(PKC.$PARAM[kind].Library.$PARAM[type].1),$PARAM[listitem].DBID)] | [Integer.IsGreaterOrEqual($PARAM[listitem].DBID,10) + Integer.IsLess($PARAM[listitem].DBID,100) + String.Contains(Window(Home).Property(PKC.$PARAM[kind].Library.$PARAM[type].2),$PARAM[listitem].DBID)] | [Integer.IsGreaterOrEqual($PARAM[listitem].DBID,100) + Integer.IsLess($PARAM[listitem].DBID,1000) + String.Contains(Window(Home).Property(PKC.$PARAM[kind].Library.$PARAM[type].3),$PARAM[listitem].DBID)] | [Integer.IsGreaterOrEqual($PARAM[listitem].DBID,1000) + Integer.IsLess($PARAM[listitem].DBID,10000) + String.Contains(Window(Home).Property(PKC.$PARAM[kind].Library.$PARAM[type].4),$PARAM[listitem].DBID)] | [Integer.IsGreaterOrEqual($PARAM[listitem].DBID,10000) + Integer.IsLess($PARAM[listitem].DBID,100000) + String.Contains(Window(Home).Property(PKC.$PARAM[kind].Library.$PARAM[type].5),$PARAM[listitem].DBID)] | [Integer.IsGreaterOrEqual($PARAM[listitem].DBID,100000) + Integer.IsLess($PARAM[listitem].DBID,1000000) + String.Contains(Window(Home).Property(PKC.$PARAM[kind].Library.$PARAM[type].6),$PARAM[listitem].DBID)] | [Integer.IsGreaterOrEqual($PARAM[listitem].DBID,1000000) + Integer.IsLess($PARAM[listitem].DBID,10000000) + String.Contains(Window(Home).Property(PKC.$PARAM[kind].Library.$PARAM[type].7),$PARAM[listitem].DBID)] | [Integer.IsGreaterOrEqual($PARAM[listitem].DBID,10000000) + Integer.IsLess($PARAM[listitem].DBID,100000000) + String.Contains(Window(Home).Property(PKC.$PARAM[kind].Library.$PARAM[type].8),$PARAM[listitem].DBID)] | [Integer.IsGreaterOrEqual($PARAM[listitem].DBID,100000000) + Integer.IsLess($PARAM[listitem].DBID,1000000000) + String.Contains(Window(Home).Property(PKC.$PARAM[kind].Library.$PARAM[type].9),$PARAM[listitem].DBID)] | [Integer.IsGreaterOrEqual($PARAM[listitem].DBID,1000000000) + Integer.IsLessOrEqual($PARAM[listitem].DBID,2147483647) + String.Contains(Window(Home).Property(PKC.$PARAM[kind].Library.$PARAM[type].10),$PARAM[listitem].DBID)]]]]] | [$PARAM[allow_hint] + !String.IsEqual(Window(Home).Property(PKC.$PARAM[kind].Account),Window(Home).Property(PKC.Account.Hash)) + String.IsEqual($PARAM[listitem].Property(PlexMembershipAccount),Window(Home).Property(PKC.Account.Hash)) + String.IsEqual($PARAM[listitem].Property(PlexWatchlistHint),present)]</visible>
-                <!-- A filled circle keeps the badge clear on light and on dark artwork -->
-                <control type="image">
-                    <include content="Dimension_Padding">
-                        <param name="pad">-30</param>
+                <include content="Object_Indicator_Selected" condition="[$PARAM[selected] | $PARAM[focus_dynamic]]">
+                    <include content="Object_Visible_Focused" condition="$PARAM[focus_dynamic]">
+                        <param name="focus_condition">$PARAM[focus_condition]</param>
                     </include>
-                    <texture colordiffuse="$PARAM[color]">indicator/circle-fo.png</texture>
-                    <bordertexture colordiffuse="shadow_hard">indicator/circle-fo-shadow.png</bordertexture>
-                    <bordersize>32</bordersize>
+                </include>
+                <control type="image">
+                    <texture colordiffuse="ff333333">indicator/circle-colordiffuse.png</texture>
+                </control>
+                <control type="image">
+                    <texture colordiffuse="$PARAM[color]" diffuse="indicator/circle-diffuse.png" background="true">progress/circle/p100.png</texture>
+                    <aspectratio align="center" aligny="center">keep</aspectratio>
                 </control>
                 <control type="label">
                     <align>center</align>
                     <aligny>center</aligny>
-                    <font>font_mini_iconic</font>
-                    <textcolor>$PARAM[iconcolor]</textcolor>
+                    <font>font_hint_iconic</font>
+                    <textcolor>$PARAM[color]</textcolor>
                     <label>$PARAM[icon]</label>
                 </control>
             </control>
@@ -202,66 +201,96 @@
 
     <include name="Object_PlexOverlays">
         <param name="listitem">ListItem</param>
+        <param name="selected">false</param>
+        <param name="focus_dynamic">false</param>
+        <param name="focus_condition">false</param>
+        <param name="top">-18</param>
+        <param name="right">-18</param>
         <definition>
             <control type="group">
-                <width>56</width>
-                <height>120</height>
-                <top>12</top>
-                <right>12</right>
+                <nested />
+                <width>64</width>
+                <height>108</height>
+                <top>$PARAM[top]</top>
+                <right>$PARAM[right]</right>
                 <!-- Every badge needs a signed-in account and the badge indicator setting; the group skips the membership scans otherwise -->
                 <visible>!String.IsEmpty(Window(Home).Property(PKC.Account.Hash)) + [Skin.HasSetting(Indicator.PlexWatchlist) | Skin.HasSetting(Indicator.PlexFavourites)]</visible>
-                <include content="Object_PlexMembershipBadge">
-                    <param name="listitem">$PARAM[listitem]</param>
-                    <param name="kind">Watchlist</param>
-                    <param name="type">movie</param>
-                    <param name="icon">&#xf02e;</param>
-                    <param name="color">ffe5a00d</param>
-                    <param name="iconcolor">ff1f1f1f</param>
-                    <param name="allow_hint">true</param>
-                </include>
-                <include content="Object_PlexMembershipBadge">
-                    <param name="listitem">$PARAM[listitem]</param>
-                    <param name="kind">Watchlist</param>
-                    <param name="type">tvshow</param>
-                    <param name="icon">&#xf02e;</param>
-                    <param name="color">ffe5a00d</param>
-                    <param name="iconcolor">ff1f1f1f</param>
-                    <param name="allow_hint">true</param>
-                </include>
-                <include content="Object_PlexMembershipBadge">
-                    <param name="listitem">$PARAM[listitem]</param>
-                    <param name="kind">Favourites</param>
-                    <param name="type">movie</param>
-                    <param name="top">64</param>
-                    <param name="icon">&#xf004;</param>
-                    <param name="color">ffd9304f</param>
-                    <param name="iconcolor">ffffffff</param>
-                </include>
-                <include content="Object_PlexMembershipBadge">
-                    <param name="listitem">$PARAM[listitem]</param>
-                    <param name="kind">Favourites</param>
-                    <param name="type">tvshow</param>
-                    <param name="top">64</param>
-                    <param name="icon">&#xf004;</param>
-                    <param name="color">ffd9304f</param>
-                    <param name="iconcolor">ffffffff</param>
-                </include>
-                <include content="Object_PlexMembershipBadge">
-                    <param name="listitem">$PARAM[listitem]</param>
-                    <param name="kind">Favourites</param>
-                    <param name="type">season</param>
-                    <param name="icon">&#xf004;</param>
-                    <param name="color">ffd9304f</param>
-                    <param name="iconcolor">ffffffff</param>
-                </include>
-                <include content="Object_PlexMembershipBadge">
-                    <param name="listitem">$PARAM[listitem]</param>
-                    <param name="kind">Favourites</param>
-                    <param name="type">episode</param>
-                    <param name="icon">&#xf004;</param>
-                    <param name="color">ffd9304f</param>
-                    <param name="iconcolor">ffffffff</param>
-                </include>
+                <!-- The played state or the library badge replaces the Watchlist badge -->
+                <control type="group">
+                    <height>64</height>
+                    <visible>Skin.HasSetting(Indicator.PlexWatchlist)</visible>
+                    <include content="Object_Indicator_Visible">
+                        <param name="include_type">None</param>
+                        <param name="listitem">$PARAM[listitem]</param>
+                    </include>
+                    <include content="Object_PlexMembershipBadge">
+                        <param name="listitem">$PARAM[listitem]</param>
+                        <param name="selected">$PARAM[selected]</param>
+                        <param name="focus_dynamic">$PARAM[focus_dynamic]</param>
+                        <param name="focus_condition">$PARAM[focus_condition]</param>
+                        <param name="kind">Watchlist</param>
+                        <param name="type">movie</param>
+                        <param name="icon">&#xf02e;</param>
+                        <param name="color">ffe5a00d</param>
+                        <param name="allow_hint">true</param>
+                    </include>
+                    <include content="Object_PlexMembershipBadge">
+                        <param name="listitem">$PARAM[listitem]</param>
+                        <param name="selected">$PARAM[selected]</param>
+                        <param name="focus_dynamic">$PARAM[focus_dynamic]</param>
+                        <param name="focus_condition">$PARAM[focus_condition]</param>
+                        <param name="kind">Watchlist</param>
+                        <param name="type">tvshow</param>
+                        <param name="icon">&#xf02e;</param>
+                        <param name="color">ffe5a00d</param>
+                        <param name="allow_hint">true</param>
+                    </include>
+                </control>
+                <control type="group">
+                    <top>44</top>
+                    <height>64</height>
+                    <visible>Skin.HasSetting(Indicator.PlexFavourites)</visible>
+                    <include content="Object_PlexMembershipBadge">
+                        <param name="listitem">$PARAM[listitem]</param>
+                        <param name="selected">$PARAM[selected]</param>
+                        <param name="focus_dynamic">$PARAM[focus_dynamic]</param>
+                        <param name="focus_condition">$PARAM[focus_condition]</param>
+                        <param name="kind">Favourites</param>
+                        <param name="type">movie</param>
+                        <param name="icon">&#xf004;</param>
+                        <param name="color">fff0506e</param>
+                    </include>
+                    <include content="Object_PlexMembershipBadge">
+                        <param name="listitem">$PARAM[listitem]</param>
+                        <param name="selected">$PARAM[selected]</param>
+                        <param name="focus_dynamic">$PARAM[focus_dynamic]</param>
+                        <param name="focus_condition">$PARAM[focus_condition]</param>
+                        <param name="kind">Favourites</param>
+                        <param name="type">tvshow</param>
+                        <param name="icon">&#xf004;</param>
+                        <param name="color">fff0506e</param>
+                    </include>
+                    <include content="Object_PlexMembershipBadge">
+                        <param name="listitem">$PARAM[listitem]</param>
+                        <param name="selected">$PARAM[selected]</param>
+                        <param name="focus_dynamic">$PARAM[focus_dynamic]</param>
+                        <param name="focus_condition">$PARAM[focus_condition]</param>
+                        <param name="kind">Favourites</param>
+                        <param name="type">season</param>
+                        <param name="icon">&#xf004;</param>
+                        <param name="color">fff0506e</param>
+                    </include>
+                    <include content="Object_PlexMembershipBadge">
+                        <param name="listitem">$PARAM[listitem]</param>
+                        <param name="selected">$PARAM[selected]</param>
+                        <param name="focus_dynamic">$PARAM[focus_dynamic]</param>
+                        <param name="focus_condition">$PARAM[focus_condition]</param>
+                        <param name="kind">Favourites</param>
+                        <param name="type">episode</param>
+                        <param name="icon">&#xf004;</param>
+                        <param name="color">fff0506e</param>
+                    </include>
+                </control>
             </control>
         </definition>
     </include>
@@ -904,16 +933,21 @@
         <visible>[$PARAM[playing]] | [$PARAM[episodes]] | [$PARAM[timers]] | [$PARAM[progress]] | [$PARAM[watched]] | [$PARAM[library]] | [$PARAM[collection]]</visible>
     </include>
 
+    <include name="Object_Indicator_Visible_None">
+        <visible>![[$PARAM[playing]] | [$PARAM[episodes]] | [$PARAM[timers]] | [$PARAM[progress]] | [$PARAM[watched]] | [$PARAM[library]] | [$PARAM[collection]]]</visible>
+    </include>
+
     <include name="Object_Indicator_Visible">
         <param name="include_type">All</param>
         <definition>
             <include content="Object_Indicator_Visible_$PARAM[include_type]">
                 <param name="playing">$PARAM[listitem].IsPlaying</param>
-                <param name="episodes">!Skin.HasSetting(Indicator.DisableEpisodes) + !Integer.IsEqual($PARAM[listitem].Property(UnWatchedEpisodes),0) + [!Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodes),0) | Skin.HasSetting(Indicator.EnableUnwatchedCount)] + [String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,episode)]</param>
+                <param name="episodes">!Skin.HasSetting(Indicator.DisableEpisodes) + !Integer.IsEqual($PARAM[listitem].Property(UnWatchedEpisodes),0) + [!Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodes),0) | [Skin.HasSetting(Indicator.EnableUnwatchedCount) + String.IsEmpty($PARAM[listitem].Property(ratingKey))]] + [String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,episode)]</param>
                 <param name="timers">$PARAM[listitem].IsRecording | $PARAM[listitem].HasTimer</param>
                 <param name="progress">!Skin.HasSetting(Indicator.DisableProgress) + !$PARAM[listitem].IsCollection + [$PARAM[listitem].IsResumable | [!String.IsEmpty($PARAM[listitem].Property(WatchedProgress)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),100)]]</param>
                 <param name="watched">!Skin.HasSetting(Indicator.DisableWatched) + [String.IsEqual($PARAM[listitem].Overlay,OverlayWatched.png) | [!Integer.IsEqual($PARAM[listitem].PlayCount,0) + [String.IsEqual($PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,set) | String.IsEqual($PARAM[listitem].DBType,video) | String.IsEqual($PARAM[listitem].DBType,episode)]]]</param>
-                <param name="library">!Skin.HasSetting(Indicator.DisableLibrary) + !String.IsEmpty($PARAM[listitem].DBID) + !String.IsEmpty($PARAM[listitem].Property(Item.Info))</param>
+                <!-- Only Plex Discover and Watchlist items carry the provider's ratingKey; there a DBID means that the library has the title -->
+                <param name="library">!Skin.HasSetting(Indicator.DisableLibrary) + !String.IsEmpty($PARAM[listitem].DBID) + [!String.IsEmpty($PARAM[listitem].Property(Item.Info)) | !String.IsEmpty($PARAM[listitem].Property(ratingKey))]</param>
                 <param name="collection">!Skin.HasSetting(Indicator.DisableCollection) + [$PARAM[listitem].IsCollection]</param>
             </include>
         </definition>
@@ -947,19 +981,13 @@
         <param name="focus_condition">false</param>
         <param name="shadow">true</param>
         <param name="backing">true</param>
-        <param name="centerbottom">0</param>
-        <param name="top">0</param>
-        <param name="right">25</param>
-        <param name="use_top">false</param>
+        <!-- The badge sits on the top right corner of the artwork -->
+        <param name="top">-18</param>
+        <param name="right">-18</param>
         <definition>
             <control type="group">
                 <nested />
-                <include content="Object_CenterBottom" condition="!$PARAM[use_top]">
-                    <param name="centerbottom">$PARAM[centerbottom]</param>
-                </include>
-                <include content="Object_Top" condition="$PARAM[use_top]">
-                    <param name="top">$PARAM[top]</param>
-                </include>
+                <top>$PARAM[top]</top>
                 <right>$PARAM[right]</right>
                 <width>64</width>
                 <height>64</height>
@@ -1058,9 +1086,18 @@
 
                 <!-- Library -->
                 <include content="Object_Control" condition="!Skin.HasSetting(Indicator.DisableLibrary)">
-                    <param name="control">image</param>
-                    <bordersize>20</bordersize>
-                    <texture>indicator/library.png</texture>
+                    <param name="control">group</param>
+                    <control type="image">
+                        <texture colordiffuse="panel_fg_100" diffuse="indicator/circle-diffuse.png" background="true">progress/circle/p100.png</texture>
+                        <aspectratio align="center" aligny="center">keep</aspectratio>
+                    </control>
+                    <control type="label">
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <font>font_hint_iconic</font>
+                        <textcolor>panel_fg_100</textcolor>
+                        <label>&#xf0a0;</label>
+                    </control>
                     <include content="Object_Indicator_Visible">
                         <param name="include_type">Library</param>
                         <param name="listitem">$PARAM[listitem]</param>
@@ -1092,6 +1129,15 @@
                 </include>
 
             </control>
+            <include content="Object_PlexOverlays">
+                <param name="listitem">$PARAM[listitem]</param>
+                <param name="selected">$PARAM[selected]</param>
+                <param name="focus_dynamic">$PARAM[focus_dynamic]</param>
+                <param name="focus_condition">$PARAM[focus_condition]</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="right">$PARAM[right]</param>
+                <nested />
+            </include>
         </definition>
     </include>
 
@@ -1634,10 +1680,6 @@
         <param name="focusbounce">false</param>
         <param name="shadow">true</param>
         <param name="indicator_reposition">false</param>
-        <param name="indicator_centerbottom">0</param>
-        <param name="indicator_top">0</param>
-        <param name="indicator_right">25</param>
-        <param name="indicator_use_top">false</param>
         <definition>
             <control type="group">
                 <nested />
@@ -1654,10 +1696,6 @@
                     <param name="selected">true</param>
                     <param name="affix">$PARAM[affix]</param>
                     <param name="listitem">$PARAM[listitem]</param>
-                    <param name="centerbottom">$PARAM[indicator_centerbottom]</param>
-                    <param name="top">$PARAM[indicator_top]</param>
-                    <param name="right">$PARAM[indicator_right]</param>
-                    <param name="use_top">$PARAM[indicator_use_top]</param>
                     <include content="Object_Left" condition="$PARAM[indicator_reposition]">
                         <param name="left">$PARAM[indicator_left]</param>
                     </include>

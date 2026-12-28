@@ -151,8 +151,6 @@
     <constant name="-view_poster_wall_offset_x">-14</constant>
     <constant name="view_poster_wall_offset_y">18</constant>
     <constant name="-view_poster_wall_offset_y">-18</constant>
-    <constant name="view_poster_wall_indicator_inset">18</constant>
-    <constant name="-view_poster_wall_indicator_inset">-18</constant>
     <constant name="view_poster_wall_item_h">285</constant>
     <constant name="-view_poster_wall_item_h">-285</constant>
     <constant name="view_poster_wall_itemlayout_w">228</constant>

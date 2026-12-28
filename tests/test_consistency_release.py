@@ -579,7 +579,7 @@ class ViewLabelTests(unittest.TestCase):
 
     def test_poster_wall_details_grid_uses_constants(self):
         grid = _include("Includes_Views_Wall.xml", "View_515_Grid")
-        for name in ("offset_x", "offset_y", "indicator_top", "indicator_right"):
+        for name in ("offset_x", "offset_y"):
             value = grid.findtext(f".//param[@name='{name}']")
             self.assertTrue(value.lstrip("-").startswith("view_poster_wall_"), (name, value))
 
