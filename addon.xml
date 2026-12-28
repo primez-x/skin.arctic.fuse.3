@@ -1,8 +1,8 @@
-<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.12.0">
+<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.13.0">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
         <import addon="xbmc.python" version="3.0.0" />
-        <import addon="plugin.video.plexkodiconnect" version="4.1.0" />
+        <import addon="plugin.video.plexkodiconnect" version="4.2.0" />
         <import addon="script.skinvariables" version="2.2.2.1" />
         <import addon="script.cu.lrclyrics" version="6.7.7" />
         <import addon="script.texturemaker" version="0.2.9" />
@@ -38,7 +38,16 @@
         <license>Creative Commons Attribution Non-Commercial Share-Alike 4.0</license>
         <forum />
         <source>https://github.com/primez-x/skin.arctic.fuse.3</source>
-        <news>v4.12.0
+        <news>v4.13.0
+- Type on the Search page with a full key grid (letters, digits, space, backspace, clear) instead of the letter strip. Two quick letters from the same phone key, such as H and I, both arrive.
+- Search faster: only the selected tab searches while you type. The old results stay until the new results arrive, and new results start at the first title.
+- Keep all search tabs in place. The Plex tabs come first with short names, and your library tabs are My Movies and My TV Shows. The saved tabs change once.
+- Say when a tab has no results, instead of showing the art of an older search.
+- Fix the text over the search icon, and the search field showing through the details page. Show a hint in the empty search field.
+- Open Search at the search field.
+- Fix the cut keyboard layout name, and the play count in File properties.
+
+v4.12.0
 - Search Plex Discover from the Search page. The Discover row shows the movies and shows Plex finds, and shows the most watchlisted titles before you type. Titles in your library play, and other titles open details with the Watchlist button.
 - Change saved TMDb search rows and TMDb hub rows (popular, top rated, upcoming, trending, in theatres, genres) to Plex Discover once. A copy of each changed menu stays next to the menu file.
 - Replace the default Horror Debuts row, which Plex removed, with Coming Soon.

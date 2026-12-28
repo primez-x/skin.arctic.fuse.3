@@ -99,19 +99,47 @@ class PlexDiscoverMigrationTests(unittest.TestCase):
         self.assertNotIn(MARKER, self.values)
 
 
+    def test_search_tabs_get_the_default_order_and_labels_once(self):
+        def tab(path, label):
+            return {"label": label, "path": path, "guid": f"guid-{path}"}
+        path = self.save("searchwidgets", [
+            tab("DefaultSearch-Movies", "Movies"), tab("DefaultSearch-TvShows", "Series"),
+            tab("DefaultSearch-YTM4KSongs", "YTM4K Songs"), tab("DefaultSearch-PlexMovies", "Movies (Plex)"),
+            tab("DefaultSearch-PlexShows", "TV Shows (Plex)"), tab("DefaultSearch-Youtube", "YouTube")])
+        self.assertTrue(self.service._migrate_search_tabs())
+        menu = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(["Movies", "TV Shows", "My Movies", "Series", "Songs", "YouTube"], [t["label"] for t in menu])
+        self.assertEqual("guid-DefaultSearch-PlexMovies", menu[0]["guid"])
+        self.assertIn("Shortcuts.RebuildDateTime", self.values)
+        self.assertTrue(path.with_name(path.name + ".before-search-tabs-migration").exists())
+        self.commands.clear()
+        self.assertFalse(self.service._migrate_search_tabs())
+        self.assertEqual([], self.commands)
+
+
 class PlexDiscoverSkinTests(unittest.TestCase):
+    def test_every_search_key_ends_its_letter(self):
+        # "HI" typed within a second gave "I": both letters are on phone key 4
+        root = ET.parse(SKIN / "Includes_Search.xml")
+        keys = next(n for n in root.iter("control") if n.get("id") == "301").findall("content/item")
+        self.assertEqual(39, len(keys))
+        for key in keys[:37]:
+            includes = [n.text for n in key.findall("include")]
+            zero = includes[0].endswith(("_0", "__"))
+            self.assertEqual("Search_Key_Commit_Digit0" if zero else "Search_Key_Commit", includes[1])
+
     def test_search_window_has_no_tmdb_discover(self):
         for name in ("Custom_1105_Search.xml", "Includes_Search.xml"):
             self.assertNotIn("themoviedb.helper", (SKIN / name).read_text(encoding="utf-8").lower())
 
-    def test_discover_row_shows_a_plex_hub_until_a_term_is_encoded(self):
+    def test_discover_row_shows_a_plex_hub_until_the_user_types(self):
         variable = next(n for n in ET.parse(SKIN / "Includes_Paths.xml").iter("variable")
                         if n.get("name") == "Path_PlexDiscoverSearch")
         empty, search = variable.findall("value")
         self.assertEqual("String.IsEmpty(Control.GetLabel(3000).index(1))", empty.get("condition"))
         self.assertIn("mode=discover_hub&hub_id=", empty.text)
-        self.assertIn("!Container(310).IsUpdating", search.get("condition"))
-        self.assertEqual(f"{PKC}?mode=discover_search&query=$INFO[Container(310).ListItem.Label]", search.text)
+        self.assertIn("Property(guid),discover) | !$EXP[Exp_Search_Typing]", search.get("condition"))
+        self.assertEqual(f"{PKC}?mode=discover_search&text=$INFO[Control.GetLabel(3000).index(1)]", search.text)
 
     def test_plex_search_rows_are_defaults_and_have_every_generator_rule(self):
         defaults = [r["path"] for r in json.loads((SHORTCUTS / "skinvariables-shortcut-searchwidgets.json").read_text())]
@@ -124,13 +152,13 @@ class PlexDiscoverSkinTests(unittest.TestCase):
             self.assertIn(path, defaults)
             self.assertIn(path, choices)
             key = "{item_path}==" + path
-            self.assertEqual(f"{PKC}?mode=discover_search&amp;plex_type={plex_type}&amp;query=", rules["widget_path"][key])
+            self.assertEqual(f"{PKC}?mode=discover_search&amp;plex_type={plex_type}&amp;text=", rules["widget_path"][key])
             self.assertEqual("videos", rules["widget_target"][key])
-            self.assertEqual("Path_SearchTerm_SingleEncoded", rules["widget_search_variable"][key])
+            self.assertEqual("Path_SearchTerm", rules["widget_search_variable"][key])
 
     def test_skin_requires_the_pkc_release_with_discover_search(self):
         imports = {n.get("addon"): n.get("version") for n in ET.parse(SKIN_ROOT / "addon.xml").iter("import")}
-        self.assertEqual("4.1.0", imports["plugin.video.plexkodiconnect"])
+        self.assertEqual("4.2.0", imports["plugin.video.plexkodiconnect"])
 
 
 if __name__ == "__main__":

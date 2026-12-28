@@ -60,9 +60,6 @@
     </include>
 
 
-    <include name="Texture_Highlight_Scrollbar_H">
-        <texture border="4" colordiffuse="$VAR[ColorHighlight]">common/scrollh.png</texture>
-    </include>
     <include name="Texture_Highlight_Scrollbar_V">
         <texture border="4" colordiffuse="$VAR[ColorHighlight]">common/scrollh.png</texture>
     </include>

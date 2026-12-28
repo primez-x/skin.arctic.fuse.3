@@ -276,6 +276,7 @@
                 <include>Hub_Grouplist_OnLeftRight</include>
                 <include>Action_Widget_LibraryTVInfo</include>
                 <ondown>ActivateWindow(1180)</ondown>
+                <onfocus condition="Window.IsVisible(1105)">SetProperty(Searchbar.IsHidden,True)</onfocus>
                 <onfocus>SetProperty(TMDbHelper.WidgetContainer,$PARAM[id])</onfocus>
                 <onfocus>ClearProperty(Background.ShowOverlay,Home)</onfocus>
                 <onfocus>ClearProperty(HomeSwitcher.IsVisible,Home)</onfocus>
@@ -344,6 +345,7 @@
                     <onback condition="Player.HasMedia">SetProperty(FullscreenRefocus,SetFocus(601))</onback>
                     <onback condition="Player.HasMedia">309</onback>
                     <ondown>SetFocus($INFO[Container(601).ListItem.Property(widget_id)])</ondown>
+                    <onfocus condition="Window.IsVisible(1105)">SetProperty(Searchbar.IsHidden,True)</onfocus>
                     <onfocus condition="$PARAM[wall]">SetProperty(InfoPanel.FullSwitch,Wall,Home)</onfocus>
                     <onfocus condition="![$PARAM[wall]]">ClearProperty(InfoPanel.FullSwitch,Home)</onfocus>
                     <onfocus condition="![$PARAM[home_switcher]]">ClearProperty(HomeSwitcher.IsVisible,Home)</onfocus>

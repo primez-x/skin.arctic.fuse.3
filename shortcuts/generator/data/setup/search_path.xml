@@ -158,11 +158,11 @@
         </rule>
         <rule>
             <condition>{item_path}==DefaultSearch-PlexMovies</condition>
-            <value>plugin://plugin.video.plexkodiconnect/?mode=discover_search&amp;amp;plex_type=movie&amp;amp;query=</value>
+            <value>plugin://plugin.video.plexkodiconnect/?mode=discover_search&amp;amp;plex_type=movie&amp;amp;text=</value>
         </rule>
         <rule>
             <condition>{item_path}==DefaultSearch-PlexShows</condition>
-            <value>plugin://plugin.video.plexkodiconnect/?mode=discover_search&amp;amp;plex_type=show&amp;amp;query=</value>
+            <value>plugin://plugin.video.plexkodiconnect/?mode=discover_search&amp;amp;plex_type=show&amp;amp;text=</value>
         </rule>
         <rule>
             <condition>{item_path}==DefaultSearch-TMDBMovies</condition>
@@ -696,11 +696,11 @@
         </rule>
         <rule>
             <condition>{item_path}==DefaultSearch-PlexMovies</condition>
-            <value>Path_SearchTerm_SingleEncoded</value>
+            <value>Path_SearchTerm</value>
         </rule>
         <rule>
             <condition>{item_path}==DefaultSearch-PlexShows</condition>
-            <value>Path_SearchTerm_SingleEncoded</value>
+            <value>Path_SearchTerm</value>
         </rule>
         <rule>
             <condition>{item_path}==DefaultSearch-TMDBMovies</condition>

@@ -32,10 +32,11 @@
         <value condition="!String.IsEmpty(Container(310).ListItem.Label) + !Container(310).IsUpdating">$INFO[Container(310).ListItem.Label]</value>
     </variable>
 
-    <!-- Plex Discover row of the Search window: a Plex hub until the user enters a term -->
+    <!-- Plex Discover row of the Search window: a Plex hub until the user enters a term.
+         While another tab is selected, typing does not search for this row -->
     <variable name="Path_PlexDiscoverSearch">
         <value condition="String.IsEmpty(Control.GetLabel(3000).index(1))">plugin://plugin.video.plexkodiconnect/?mode=discover_hub&amp;hub_id=top_watchlisted</value>
-        <value condition="!String.IsEmpty(Container(310).ListItem.Label) + !Container(310).IsUpdating">plugin://plugin.video.plexkodiconnect/?mode=discover_search&amp;query=$INFO[Container(310).ListItem.Label]</value>
+        <value condition="String.IsEqual(Container(601).ListItem.Property(guid),discover) | !$EXP[Exp_Search_Typing]">plugin://plugin.video.plexkodiconnect/?mode=discover_search&amp;text=$INFO[Control.GetLabel(3000).index(1)]</value>
     </variable>
 
     <variable name="Path_SearchTerm">

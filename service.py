@@ -422,6 +422,12 @@ def _rewrite_plex_discover_record(original, rewritten):
     return rewritten, True
 
 
+def _request_menu_build():
+    # A new build time, as the menu editor sets, makes script.skinvariables build the menus
+    # again: the update check of that add-on does not look at the saved menus
+    xbmc.executebuiltin(f"Skin.SetString(Shortcuts.RebuildDateTime,{time.strftime('%Y-%m-%d_%H:%M:%S')})")
+
+
 def _migrate_plex_discover():
     """Change the TMDb search and discover rows of the saved menus to Plex Discover, once.
 
@@ -437,10 +443,51 @@ def _migrate_plex_discover():
         for filename in os.listdir(xbmcvfs.translatePath(SKINVARIABLES_NODES)):
             if filename.endswith(".json"):
                 xbmc.executebuiltin(f"ClearProperty(SkinVariables.ShortcutsNode.{ADDON_ID}-{filename},Home)")
-        # A new build time, as the menu editor sets, makes script.skinvariables build the menus
-        # again: its own update check does not look at the saved menus
-        xbmc.executebuiltin(f"Skin.SetString(Shortcuts.RebuildDateTime,{time.strftime('%Y-%m-%d_%H:%M:%S')})")
+        _request_menu_build()
         _log("Changed the saved TMDb search and discover rows to Plex Discover.")
+    return changed
+
+
+SEARCH_TABS_MARKER = "Migration.SearchTabs"
+# Search tab -> label of the skin before 4.13.0 and label now. The first four lead the tabs.
+SEARCH_TAB_LABELS = {
+    "DefaultSearch-PlexMovies": ("Movies (Plex)", "Movies"),
+    "DefaultSearch-PlexShows": ("TV Shows (Plex)", "TV Shows"),
+    "DefaultSearch-Movies": ("Movies", "My Movies"),
+    "DefaultSearch-TvShows": ("TV Shows", "My TV Shows"),
+    "DefaultSearch-Albums": ("Albums", "My Albums"),
+    "DefaultSearch-Artists": ("Artists", "My Artists"),
+    "DefaultSearch-YTM4KSongs": ("YTM4K Songs", "Songs"),
+    "DefaultSearch-YTM4KArtists": ("YTM4K Artists", "Artists"),
+    "DefaultSearch-YTM4KAlbums": ("YTM4K Albums", "Albums"),
+    "DefaultSearch-YTM4KPlaylists": ("YTM4K Playlists", "Playlists"),
+}
+SEARCH_TABS_FIRST = tuple(SEARCH_TAB_LABELS)[:4]
+
+
+def _migrate_search_tabs():
+    """Give the saved Search tabs the order and the short labels of the skin default, once.
+
+    A label the user changed stays. Returns True when the menu changed."""
+    if xbmc.getInfoLabel(f"Skin.String({SEARCH_TABS_MARKER})") == "1":
+        return False
+
+    def rewrite(menu):
+        tabs = []
+        for tab in menu:
+            old, new = SEARCH_TAB_LABELS.get(tab.get("path"), (None, None)) if isinstance(tab, dict) else (None, None)
+            tabs.append(dict(tab, label=new) if old and tab.get("label") == old else tab)
+        tabs.sort(key=lambda tab: SEARCH_TABS_FIRST.index(tab["path"]) if isinstance(tab, dict)
+                  and tab.get("path") in SEARCH_TABS_FIRST else len(SEARCH_TABS_FIRST))
+        return tabs, tabs != menu
+
+    changed, complete = _migrate_menu(
+        xbmcvfs.translatePath(SKINVARIABLES_NODES), YOUTUBE_SEARCH_MENU, rewrite, ".before-search-tabs-migration")
+    if complete:
+        xbmc.executebuiltin(f"Skin.SetString({SEARCH_TABS_MARKER},1)")
+    if changed:
+        _request_menu_build()
+        _log("Sorted and renamed the saved Search tabs.")
     return changed
 
 
@@ -744,7 +791,7 @@ def _rewrite_ytm4k_search(menu):
     return rewritten, changed
 
 
-def _migrate_single_ytm4k_menu(folder, filename, rewriter):
+def _migrate_menu(folder, filename, rewriter, rollback_suffix):
     path = os.path.join(folder, filename)
     try:
         with open(path, "r", encoding="utf-8") as source:
@@ -752,21 +799,21 @@ def _migrate_single_ytm4k_menu(folder, filename, rewriter):
     except FileNotFoundError:
         return False, True
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
-        _log(f"Could not read {filename} during YTM4K migration: {error}", xbmc.LOGWARNING)
+        _log(f"Could not read {filename}: {error}", xbmc.LOGWARNING)
         return False, False
     if not isinstance(menu, list):
-        _log(f"Could not read {filename} during YTM4K migration: not a list of items.", xbmc.LOGWARNING)
+        _log(f"Could not read {filename}: not a list of items.", xbmc.LOGWARNING)
         return False, False
     rewritten, changed = rewriter(menu)
     if not changed:
         return False, True
-    rollback = path + YTM4K_ROLLBACK_SUFFIX
+    rollback = path + rollback_suffix
     try:
         if not os.path.exists(rollback):
             shutil.copy2(path, rollback)
         _write_json_atomically(path, rewritten)
     except OSError as error:
-        _log(f"Could not write {filename} during YTM4K migration: {error}", xbmc.LOGWARNING)
+        _log(f"Could not write {filename}: {error}", xbmc.LOGWARNING)
         return False, False
     xbmc.executebuiltin(f"ClearProperty(SkinVariables.ShortcutsNode.{ADDON_ID}-{filename},Home)")
     return True, True
@@ -793,7 +840,7 @@ def _migrate_ytm4k_music():
     any_changed = False
     all_complete = True
     for filename, rewriter in jobs:
-        changed, complete = _migrate_single_ytm4k_menu(folder, filename, rewriter)
+        changed, complete = _migrate_menu(folder, filename, rewriter, YTM4K_ROLLBACK_SUFFIX)
         any_changed = any_changed or changed
         all_complete = all_complete and complete
 
@@ -870,6 +917,7 @@ def main():
     _migrate_plex_discover()
     _add_youtube_search_widget()
     _migrate_ytm4k_music()
+    _migrate_search_tabs()
     if not version_changed and not _needs_window_recovery():
         return
 

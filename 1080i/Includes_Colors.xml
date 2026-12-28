@@ -98,6 +98,10 @@
         <value>4dffffff</value>
     </variable>
 
+    <variable name="Color_SearchHint">
+        <value condition="Control.HasFocus(3000)">$VAR[ColorSelected]</value>
+        <value>main_fg_30</value>
+    </variable>
     <variable name="ColorSelected">
         <value condition="!Skin.HasSetting(RevertSelectedText)">ff272727</value>
         <value>ffffffff</value>

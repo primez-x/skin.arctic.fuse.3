@@ -1,2 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<timers />
+<timers>
+    <timer>
+        <name>search_first_result</name>
+        <description>Kodi keeps the selected item when a list loads again, so new search results could open in the middle of the row. Go back to the first result while the user types.</description>
+        <start>Window.IsActive(1105) + [Control.HasFocus(3000) | Control.HasFocus(301)] + Integer.IsGreater(Container(501).CurrentItem,1)</start>
+        <stop>true</stop>
+        <onstart condition="Control.HasFocus(3000)">SetProperty(Search.Return,3000,1105)</onstart>
+        <onstart condition="Control.HasFocus(301)">SetProperty(Search.Return,301,1105)</onstart>
+        <onstart>SetFocus(501,0,absolute)</onstart>
+        <onstart condition="String.IsEqual(Window(1105).Property(Search.Return),3000)">SetFocus(3001)</onstart>
+        <onstart condition="String.IsEqual(Window(1105).Property(Search.Return),301)">SetFocus(301)</onstart>
+    </timer>
+</timers>

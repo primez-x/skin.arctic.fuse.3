@@ -1,0 +1,4 @@
+<!-- Only the selected tab searches. A tab with results keeps them until the user types again -->
+<variable name="Search_Lazy_Path_{widget_id}">
+    <value condition="String.IsEqual(Container(601).ListItem.Property(guid),{widget_guid}) | [Integer.IsGreater(Container({widget_id}).NumItems,0) + !$EXP[Exp_Search_Typing]]">$VAR[{widget_search_variable},{widget_path},{widget_path_end}]</value>
+</variable>

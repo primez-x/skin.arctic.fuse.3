@@ -973,7 +973,7 @@
         <onload>SetProperty(Data04.Label,$LOCALIZE[570],1126)</onload>
         <onload>SetProperty(Data04.Label2,$INFO[ListItem.DateAdded],1126)</onload>
         <onload>SetProperty(Data05.Label,$LOCALIZE[568],1126)</onload>
-        <onload>SetProperty(Data05.Label2,$INFO[ListItem.LastPlayed]$INFO[ListItem.Playcount,$COMMA , $LOCALIZE[31096]],1126)</onload>
+        <onload>SetProperty(Data05.Label2,"$INFO[ListItem.LastPlayed]$INFO[ListItem.Playcount,$COMMA , $LOCALIZE[31096]]",1126)</onload>
         <onload>SetProperty(Data06.Label,$LOCALIZE[31207],1126)</onload>
         <onload>SetProperty(Data06.Label2,$VAR[Label_ListItem_StreamDetails],1126)</onload>
 
