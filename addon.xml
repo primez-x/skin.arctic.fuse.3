@@ -39,6 +39,7 @@
         <forum />
         <source>https://github.com/primez-x/skin.arctic.fuse.3</source>
         <news>v5.0.0
+- The details page follows the download: the main button shows Searching, Downloading with the percentage, or Adding to library. When the title arrives, the page shows the library state and Play. If nothing is found, the Watchlist button returns.
 - Made for 4K screens: the layout, borders, pills and boxes use 3840x2160 coordinates and have sharp edges.
 - Plex is the only online source. Details, cast, crew, recommendations, trailers, ratings, artwork and the airing calendar come from Plex. TMDb Helper is not needed, and you can remove TMDb Helper.
 - Remove features without a Plex source: Trakt and MDbList lists, TMDb keyword search and random folders, ratings from TMDb, Metacritic, Letterboxd and MDbList, awards, streaming provider labels, and credits for sound, photography, art and editing.
