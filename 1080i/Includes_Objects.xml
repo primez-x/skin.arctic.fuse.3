@@ -185,7 +185,7 @@
                     <texture colordiffuse="ff333333">indicator/circle-colordiffuse.png</texture>
                 </control>
                 <control type="image">
-                    <texture colordiffuse="$PARAM[color]" diffuse="indicator/circle-diffuse.png" background="true">progress/circle/p100.png</texture>
+                    <texture colordiffuse="$PARAM[color]" background="true">indicator/ring/100.png</texture>
                     <aspectratio align="center" aligny="center">keep</aspectratio>
                 </control>
                 <control type="label">
@@ -242,10 +242,7 @@
                     <control type="group">
                         <visible>!String.Contains(Window(Home).Property(Watchlister.Searching),$PARAM[listitem].UniqueID(plex))</visible>
                         <control type="image">
-                            <texture colordiffuse="ff3a3a3a" background="true">progress/circle/p100.png</texture>
-                        </control>
-                        <control type="image">
-                            <texture colordiffuse="ffb06cff" background="true" flipx="true" flipy="true">$VAR[Watchlister_Ring$PARAM[affix],progress/circle/p,.png]</texture>
+                            <texture colordiffuse="ffb06cff" background="true">$VAR[Watchlister_Ring$PARAM[affix],indicator/ring/,.png]</texture>
                         </control>
                         <control type="image">
                             <texture colordiffuse="ffb06cff">indicator/download-ring.png</texture>
@@ -1053,7 +1050,7 @@
                 <!-- Percentage -->
                 <include content="Object_Control">
                     <param name="control">image</param>
-                    <texture colordiffuse="$VAR[ColorWatchedProgress]" diffuse="indicator/circle-diffuse.png" background="true" flipx="true" flipy="true">$VAR[Defs_PercentPlayed$PARAM[affix],progress/circle/p,.png]</texture>
+                    <texture colordiffuse="$VAR[ColorWatchedProgress]" background="true">$VAR[Defs_PercentPlayed$PARAM[affix],indicator/ring/,.png]</texture>
                     <aspectratio align="center" aligny="center">keep</aspectratio>
                     <include content="Object_Indicator_Visible">
                         <param name="include_type">Percentage</param>
@@ -1109,7 +1106,7 @@
                 <include content="Object_Control" condition="!Skin.HasSetting(Indicator.DisableWatched)">
                     <param name="control">group</param>
                     <control type="image">
-                        <texture colordiffuse="$VAR[ColorWatchedProgress]" diffuse="indicator/circle-diffuse.png" background="true" flipx="true" flipy="true">progress/circle/p100.png</texture>
+                        <texture colordiffuse="$VAR[ColorWatchedProgress]" background="true">indicator/ring/100.png</texture>
                         <aspectratio align="center" aligny="center">keep</aspectratio>
                     </control>
                     <control type="image">
@@ -1126,7 +1123,7 @@
                 <include content="Object_Control" condition="!Skin.HasSetting(Indicator.DisableLibrary)">
                     <param name="control">group</param>
                     <control type="image">
-                        <texture colordiffuse="panel_fg_100" diffuse="indicator/circle-diffuse.png" background="true">progress/circle/p100.png</texture>
+                        <texture colordiffuse="panel_fg_100" background="true">indicator/ring/100.png</texture>
                         <aspectratio align="center" aligny="center">keep</aspectratio>
                     </control>
                     <control type="label">
@@ -1254,7 +1251,7 @@
                     <include content="Dimension_Padding"><param name="pad">10</param></include>
                     <include content="Object_ColorDiffuse" condition="$PARAM[selected]"><param name="colordiffuse">$VAR[ColorSelected_30]</param></include>
                     <colordiffuse>main_fg_30</colordiffuse>
-                    <texture flipx="true" flipy="true">progress/circle/p100.png</texture>
+                    <texture>indicator/ring/100.png</texture>
                     <aspectratio align="center" aligny="center">keep</aspectratio>
                     <visible>$EXP[Exp_HasWatchedProgress]</visible>
                 </control>
@@ -1262,7 +1259,7 @@
                     <include content="Dimension_Padding"><param name="pad">10</param></include>
                     <include content="Object_ColorDiffuse" condition="$PARAM[selected]"><param name="colordiffuse">$VAR[ColorSelected]</param></include>
                     <colordiffuse>main_fg_90</colordiffuse>
-                    <texture flipx="true" flipy="true">$VAR[Defs_PercentPlayed,progress/circle/p,.png]</texture>
+                    <texture>$VAR[Defs_PercentPlayed,indicator/ring/,.png]</texture>
                     <aspectratio align="center" aligny="center">keep</aspectratio>
                     <visible>$EXP[Exp_HasWatchedProgress]</visible>
                 </control>
@@ -1347,13 +1344,13 @@
                 </control>
                 <control type="image">
                     <include content="Dimension_Padding"><param name="pad">0</param></include>
-                    <texture colordiffuse="$VAR[ColorWatchedProgress]" flipx="true" flipy="true">progress/circle/p$PARAM[progress].png</texture>
+                    <texture colordiffuse="$VAR[ColorWatchedProgress]">indicator/ring/$PARAM[progress].png</texture>
                     <aspectratio align="center" aligny="center">keep</aspectratio>
                     <visible>!String.IsEqual(Window(Home).Property(ColorPicker_Type),Indicator) | !Control.HasFocus(3000)</visible>
                 </control>
                 <control type="image">
                     <include content="Dimension_Padding"><param name="pad">0</param></include>
-                    <texture colordiffuse="$INFO[Container(3000).ListItem.Label]" flipx="true" flipy="true">progress/circle/p$PARAM[progress].png</texture>
+                    <texture colordiffuse="$INFO[Container(3000).ListItem.Label]">indicator/ring/$PARAM[progress].png</texture>
                     <aspectratio align="center" aligny="center">keep</aspectratio>
                     <visible>String.IsEqual(Window(Home).Property(ColorPicker_Type),Indicator) + Control.HasFocus(3000)</visible>
                 </control>

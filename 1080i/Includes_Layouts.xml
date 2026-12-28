@@ -83,7 +83,7 @@
                         </control>
 
                         <control type="image">
-                            <texture colordiffuse="$VAR[ColorWatchedProgress]" diffuse="indicator/circle-diffuse.png" background="true" flipx="true" flipy="true">progress/circle/p100.png</texture>
+                            <texture colordiffuse="$VAR[ColorWatchedProgress]" background="true">indicator/ring/100.png</texture>
                             <aspectratio align="center" aligny="center">keep</aspectratio>
                         </control>
                         <control type="image">
