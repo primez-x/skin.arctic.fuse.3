@@ -215,7 +215,7 @@
                 <right>$PARAM[right]</right>
                 <!-- Every badge needs a signed-in account and the badge indicator setting; the group skips the membership scans otherwise -->
                 <visible>!String.IsEmpty(Window(Home).Property(PKC.Account.Hash)) + [Skin.HasSetting(Indicator.PlexWatchlist) | Skin.HasSetting(Indicator.PlexFavourites)]</visible>
-                <!-- The played state or the library badge replaces the Watchlist badge -->
+                <!-- The library badge or, outside Discover, the played state replaces the Watchlist badge -->
                 <control type="group">
                     <height>64</height>
                     <visible>Skin.HasSetting(Indicator.PlexWatchlist)</visible>
@@ -940,14 +940,14 @@
     <include name="Object_Indicator_Visible">
         <param name="include_type">All</param>
         <definition>
+            <!-- Plex Discover and Watchlist items carry the provider's ratingKey. They and the search results show only the library or the Watchlist badge, never the played state -->
             <include content="Object_Indicator_Visible_$PARAM[include_type]">
                 <param name="playing">$PARAM[listitem].IsPlaying</param>
-                <param name="episodes">!Skin.HasSetting(Indicator.DisableEpisodes) + !Integer.IsEqual($PARAM[listitem].Property(UnWatchedEpisodes),0) + [!Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodes),0) | [Skin.HasSetting(Indicator.EnableUnwatchedCount) + String.IsEmpty($PARAM[listitem].Property(ratingKey))]] + [String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,episode)]</param>
+                <param name="episodes">![!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)] + !Skin.HasSetting(Indicator.DisableEpisodes) + !Integer.IsEqual($PARAM[listitem].Property(UnWatchedEpisodes),0) + [!Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodes),0) | Skin.HasSetting(Indicator.EnableUnwatchedCount)] + [String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,episode)]</param>
                 <param name="timers">$PARAM[listitem].IsRecording | $PARAM[listitem].HasTimer</param>
-                <param name="progress">!Skin.HasSetting(Indicator.DisableProgress) + !$PARAM[listitem].IsCollection + [$PARAM[listitem].IsResumable | [!String.IsEmpty($PARAM[listitem].Property(WatchedProgress)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),100)]]</param>
-                <param name="watched">!Skin.HasSetting(Indicator.DisableWatched) + [String.IsEqual($PARAM[listitem].Overlay,OverlayWatched.png) | [!Integer.IsEqual($PARAM[listitem].PlayCount,0) + [String.IsEqual($PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,set) | String.IsEqual($PARAM[listitem].DBType,video) | String.IsEqual($PARAM[listitem].DBType,episode)]]]</param>
-                <!-- Only Plex Discover and Watchlist items carry the provider's ratingKey; there a DBID means that the library has the title -->
-                <param name="library">!Skin.HasSetting(Indicator.DisableLibrary) + !String.IsEmpty($PARAM[listitem].DBID) + [!String.IsEmpty($PARAM[listitem].Property(Item.Info)) | !String.IsEmpty($PARAM[listitem].Property(ratingKey))]</param>
+                <param name="progress">![!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)] + !Skin.HasSetting(Indicator.DisableProgress) + !$PARAM[listitem].IsCollection + [$PARAM[listitem].IsResumable | [!String.IsEmpty($PARAM[listitem].Property(WatchedProgress)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),100)]]</param>
+                <param name="watched">![!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)] + !Skin.HasSetting(Indicator.DisableWatched) + [String.IsEqual($PARAM[listitem].Overlay,OverlayWatched.png) | [!Integer.IsEqual($PARAM[listitem].PlayCount,0) + [String.IsEqual($PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,set) | String.IsEqual($PARAM[listitem].DBType,video) | String.IsEqual($PARAM[listitem].DBType,episode)]]]</param>
+                <param name="library">!Skin.HasSetting(Indicator.DisableLibrary) + !String.IsEmpty($PARAM[listitem].DBID) + [!String.IsEmpty($PARAM[listitem].Property(Item.Info)) | [!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)]]</param>
                 <param name="collection">!Skin.HasSetting(Indicator.DisableCollection) + [$PARAM[listitem].IsCollection]</param>
             </include>
         </definition>

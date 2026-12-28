@@ -33,6 +33,15 @@ class DiscoverPageTests(unittest.TestCase):
         self.assertEqual([], keys.findall("onback"))
         self.assertFalse([a for a in actions if a.startswith("SetProperty(HomeSwitcher.IsVisible")])
 
+    def test_search_moves_up_into_the_place_of_the_date_and_time(self):
+        search = _include("Includes_Search.xml", "Search")
+        content = next(n for n in search.iter("control") if n.get("id") == "400")
+        self.assertEqual(("-40", "1080"), (content.findtext("top"), content.findtext("height")))
+        self.assertIsNone(content.find(".//include[@content='Furniture_Header']"))
+        header = next(g for g in search.iter("control") if g.find("include[@content='Furniture_Header']") is not None)
+        slide = header.find("animation[@effect='slide']")
+        self.assertEqual(("WindowOpen", "0", "0,-200"), (slide.text, slide.get("start"), slide.get("end")))
+
     def test_discover_always_has_the_menu_bar(self):
         startup = json.dumps(json.loads((SHORTCUTS / "skinvariables-startup.json").read_text()))
         self.assertIn("Skin.SetString(HomeSwitcher.1104.Toggle,true)", startup)

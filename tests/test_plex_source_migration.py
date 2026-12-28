@@ -633,14 +633,17 @@ class PlexSkinContracts(unittest.TestCase):
             self.assertEqual([(kind, t) for t in types], [
                 (b.findtext("param[@name='kind']"), b.findtext("param[@name='type']")) for b in badges])
 
-    def test_discover_tiles_show_the_library_badge(self):
+    def test_discover_and_search_show_the_library_badge_and_no_played_state(self):
         root = ET.parse(SKIN_ROOT / "1080i/Includes_Objects.xml").getroot()
-        states = {p.get("name"): p.text for p in root.findall("include[@name='Object_Indicator_Visible']/definition/include/param")}
-        provider = "String.IsEmpty($PARAM[listitem].Property(ratingKey))"
+        visible = root.find("include[@name='Object_Indicator_Visible']")
+        # Written out in each state: Kodi leaves a $PARAM inside the default of another param unresolved
+        self.assertFalse([p.text for p in visible.findall("param") if "$PARAM" in p.text])
+        discover = "[!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)]"
+        states = {p.get("name"): p.text for p in visible.findall("definition/include/param")}
         self.assertIn("!String.IsEmpty($PARAM[listitem].DBID)", states["library"])
-        self.assertIn("!" + provider, states["library"])
-        # An owned show that nobody started shows the library badge there, not its episode count
-        self.assertIn("[Skin.HasSetting(Indicator.EnableUnwatchedCount) + " + provider + "]", states["episodes"])
+        self.assertIn(f"| {discover}]", states["library"])
+        for state in ("episodes", "progress", "watched"):
+            self.assertTrue(states[state].startswith(f"!{discover} + "), state)
 
     def test_nextaired_uses_local_calendar_independent_of_stored_mode(self):
         root = ET.parse(SKIN_ROOT / "1080i/Includes_NextAired.xml")

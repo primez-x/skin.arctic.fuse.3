@@ -1,4 +1,4 @@
-<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.17.0">
+<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.18.0">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
         <import addon="xbmc.python" version="3.0.0" />
@@ -38,7 +38,11 @@
         <license>Creative Commons Attribution Non-Commercial Share-Alike 4.0</license>
         <forum />
         <source>https://github.com/primez-x/skin.arctic.fuse.3</source>
-        <news>v4.17.0
+        <news>v4.18.0
+- Search moves up into the place of the date and time, which slide away as in the hubs. The item count has room below the titles.
+- Discover, search and the Watchlist show only the library badge or the Watchlist badge, not the played state.
+
+v4.17.0
 - Discover, search and the Watchlist mark titles that your library has.
 - One badge per title: the played state replaces the library badge, and the library badge replaces the Watchlist badge.
 - The badge sits on the top right corner of the artwork in every view.

@@ -19,18 +19,28 @@
                 <control type="group">
                     <include condition="!Skin.HasSetting(Search.DisableCombined)">Search_Footer_Left</include>
 
-                    <!-- Content -->
+                    <!-- The date and time slide away, like in a hub below the menu bar -->
+                    <control type="group">
+                        <animation effect="slide" start="0" end="0,-200" time="400" tween="cubic" easing="out">WindowOpen</animation>
+                        <include content="Furniture_Header" condition="!Skin.HasSetting(HomeSwitcher.DisableHeader) + !Skin.HasSetting(HomeSwitcher.Vertical)">
+                            <param name="label">$VAR[Home_Header_Label]</param>
+                        </include>
+                    </control>
+
+                    <!-- Content: sits higher than in a hub, in the place of the header, so the footer keeps its distance -->
                     <control type="group" id="400">
+                        <top>-40</top>
+                        <height>1080</height>
 
                         <control type="group">
                             <visible allowhiddenfocus="true">$EXP[Exp_Search_Typing] + !Window.IsActive(DialogKeyboard.xml)</visible>
-                            <animation effect="slide" start="0" end="0,-70" condition="Skin.HasSetting(HomeSwitcher.DisableHeader) | Skin.HasSetting(HomeSwitcher.Vertical)">Conditional</animation>
                             <include>Home_Animation</include>
                             <!-- Search slides in from above as the menu bar of the Discover hub fades -->
                             <animation effect="slide" start="0,-160" end="0" time="400" tween="cubic" easing="out">WindowOpen</animation>
                             <animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
                             <control type="image">
                                 <visible>!Skin.HasSetting(HomeSwitcher.Vertical)</visible>
+                                <top>40</top>
                                 <height>1080</height>
                                 <texture background="true" colordiffuse="main_bg_70">resource://resource.images.arctic.fuse.3/extras/backgrounds/overlay/combined_topmenu.png</texture>
                             </control>
@@ -43,10 +53,6 @@
                                     <include>Search_Bar_Keys</include>
                                 </control>
                             </control>
-
-                            <include content="Furniture_Header" condition="!Skin.HasSetting(HomeSwitcher.DisableHeader) + !Skin.HasSetting(HomeSwitcher.Vertical)">
-                                <param name="label">$VAR[Home_Header_Label]</param>
-                            </include>
                         </control>
 
                         <control type="group">
