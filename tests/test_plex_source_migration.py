@@ -623,7 +623,13 @@ class PlexSkinContracts(unittest.TestCase):
         root = ET.parse(SKIN_ROOT / "1080i/Includes_Objects.xml").getroot()
         overlay = root.find("include[@name='Object_PlexOverlays']/definition/control")
         self.assertEqual("group", overlay.get("type"), "A list-item layout cannot pass item context through a grouplist")
-        watchlist, favourites = overlay.findall("control")
+        active, watchlist, favourites = overlay.findall("control")
+        # A search or a download replaces the library badge and the Watchlist badge
+        in_progress = "String.Contains(Window(Home).Property(Watchlister.Active),$PARAM[listitem].UniqueID(plex))"
+        self.assertIn(in_progress, active.findall("visible")[1].text)
+        self.assertEqual(f"![{active.findall('visible')[1].text}]", watchlist.findall("visible")[1].text)
+        library = root.find("include[@name='Object_Indicator_Visible']/definition/include/param[@name='library']").text
+        self.assertIn(f"+ {in_progress}] + ", library)
         self.assertEqual("None", watchlist.findtext("include[@content='Object_Indicator_Visible']/param[@name='include_type']"))
         self.assertIsNone(favourites.find("include[@content='Object_Indicator_Visible']"))
         self.assertEqual("44", favourites.findtext("top"))

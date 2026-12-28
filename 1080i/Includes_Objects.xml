@@ -166,8 +166,27 @@
         </definition>
     </include>
 
+    <include name="Object_PlexMembershipBadge_Face">
+        <control type="group">
+            <nested />
+            <control type="image">
+                <texture colordiffuse="$PARAM[color]" diffuse="indicator/circle-diffuse.png" background="true">progress/circle/p100.png</texture>
+                <aspectratio align="center" aligny="center">keep</aspectratio>
+            </control>
+            <control type="label">
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>font_hint_iconic</font>
+                <textcolor>$PARAM[color]</textcolor>
+                <label>$PARAM[icon]</label>
+            </control>
+        </control>
+    </include>
+
     <include name="Object_PlexMembershipBadge">
         <param name="listitem">ListItem</param>
+        <!-- accepted: Radarr or Sonarr has the title (service.watchlister) -->
+        <param name="accepted">false</param>
         <param name="allow_hint">false</param>
         <param name="selected">false</param>
         <param name="focus_dynamic">false</param>
@@ -184,23 +203,23 @@
                 <control type="image">
                     <texture colordiffuse="ff333333">indicator/circle-colordiffuse.png</texture>
                 </control>
-                <control type="image">
-                    <texture colordiffuse="$PARAM[color]" diffuse="indicator/circle-diffuse.png" background="true">progress/circle/p100.png</texture>
-                    <aspectratio align="center" aligny="center">keep</aspectratio>
-                </control>
-                <control type="label">
-                    <align>center</align>
-                    <aligny>center</aligny>
-                    <font>font_hint_iconic</font>
-                    <textcolor>$PARAM[color]</textcolor>
-                    <label>$PARAM[icon]</label>
-                </control>
+                <include content="Object_PlexMembershipBadge_Face">
+                    <param name="icon">$PARAM[icon]</param>
+                    <param name="color">$PARAM[color]</param>
+                    <visible>![$PARAM[accepted]]</visible>
+                </include>
+                <include content="Object_PlexMembershipBadge_Face">
+                    <param name="icon">$PARAM[icon]</param>
+                    <param name="color">ffb06cff</param>
+                    <visible>$PARAM[accepted]</visible>
+                </include>
             </control>
         </definition>
     </include>
 
     <include name="Object_PlexOverlays">
         <param name="listitem">ListItem</param>
+        <param name="affix" />
         <param name="selected">false</param>
         <param name="focus_dynamic">false</param>
         <param name="focus_condition">false</param>
@@ -215,10 +234,47 @@
                 <right>$PARAM[right]</right>
                 <!-- Every badge needs a signed-in account and the badge indicator setting; the group skips the membership scans otherwise -->
                 <visible>!String.IsEmpty(Window(Home).Property(PKC.Account.Hash)) + [Skin.HasSetting(Indicator.PlexWatchlist) | Skin.HasSetting(Indicator.PlexFavourites)]</visible>
+                <!-- Search and download of a Watchlist title (service.watchlister). In Discover this badge replaces the library badge and the Watchlist badge -->
+                <control type="group">
+                    <height>64</height>
+                    <visible>Skin.HasSetting(Indicator.PlexWatchlist)</visible>
+                    <visible>!String.IsEmpty($PARAM[listitem].UniqueID(plex)) + [!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)] + String.Contains(Window(Home).Property(Watchlister.Active),$PARAM[listitem].UniqueID(plex))</visible>
+                    <include content="Object_Indicator_Selected" condition="[$PARAM[selected] | $PARAM[focus_dynamic]]">
+                        <include content="Object_Visible_Focused" condition="$PARAM[focus_dynamic]">
+                            <param name="focus_condition">$PARAM[focus_condition]</param>
+                        </include>
+                    </include>
+                    <control type="image">
+                        <texture colordiffuse="ff333333">indicator/circle-colordiffuse.png</texture>
+                    </control>
+                    <control type="group">
+                        <visible>String.Contains(Window(Home).Property(Watchlister.Searching),$PARAM[listitem].UniqueID(plex))</visible>
+                        <control type="image">
+                            <texture colordiffuse="ffb06cff">indicator/comet.png</texture>
+                            <animation effect="rotate" start="0" end="-360" center="auto" time="1100" loop="true" condition="true">Conditional</animation>
+                        </control>
+                        <control type="image">
+                            <texture colordiffuse="ffb06cff">indicator/search-ring.png</texture>
+                        </control>
+                    </control>
+                    <control type="group">
+                        <visible>!String.Contains(Window(Home).Property(Watchlister.Searching),$PARAM[listitem].UniqueID(plex))</visible>
+                        <control type="image">
+                            <texture colordiffuse="ff3a3a3a" background="true">progress/circle/p100.png</texture>
+                        </control>
+                        <control type="image">
+                            <texture background="true" flipx="true" flipy="true">$VAR[Watchlister_Ring$PARAM[affix],progress/circle/p,.png]</texture>
+                        </control>
+                        <control type="image">
+                            <texture colordiffuse="ffb06cff">indicator/download-ring.png</texture>
+                        </control>
+                    </control>
+                </control>
                 <!-- The library badge or, outside Discover, the played state replaces the Watchlist badge -->
                 <control type="group">
                     <height>64</height>
                     <visible>Skin.HasSetting(Indicator.PlexWatchlist)</visible>
+                    <visible>![!String.IsEmpty($PARAM[listitem].UniqueID(plex)) + [!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)] + String.Contains(Window(Home).Property(Watchlister.Active),$PARAM[listitem].UniqueID(plex))]</visible>
                     <include content="Object_Indicator_Visible">
                         <param name="include_type">None</param>
                         <param name="listitem">$PARAM[listitem]</param>
@@ -233,6 +289,7 @@
                         <param name="icon">&#xf02e;</param>
                         <param name="color">ffe5a00d</param>
                         <param name="allow_hint">true</param>
+                        <param name="accepted">!String.IsEmpty($PARAM[listitem].UniqueID(plex)) + String.Contains(Window(Home).Property(Watchlister.Accepted),$PARAM[listitem].UniqueID(plex))</param>
                     </include>
                     <include content="Object_PlexMembershipBadge">
                         <param name="listitem">$PARAM[listitem]</param>
@@ -244,6 +301,7 @@
                         <param name="icon">&#xf02e;</param>
                         <param name="color">ffe5a00d</param>
                         <param name="allow_hint">true</param>
+                        <param name="accepted">!String.IsEmpty($PARAM[listitem].UniqueID(plex)) + String.Contains(Window(Home).Property(Watchlister.Accepted),$PARAM[listitem].UniqueID(plex))</param>
                     </include>
                 </control>
                 <control type="group">
@@ -947,7 +1005,7 @@
                 <param name="timers">$PARAM[listitem].IsRecording | $PARAM[listitem].HasTimer</param>
                 <param name="progress">![!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)] + !Skin.HasSetting(Indicator.DisableProgress) + !$PARAM[listitem].IsCollection + [$PARAM[listitem].IsResumable | [!String.IsEmpty($PARAM[listitem].Property(WatchedProgress)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),100)]]</param>
                 <param name="watched">![!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)] + !Skin.HasSetting(Indicator.DisableWatched) + [String.IsEqual($PARAM[listitem].Overlay,OverlayWatched.png) | [!Integer.IsEqual($PARAM[listitem].PlayCount,0) + [String.IsEqual($PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,set) | String.IsEqual($PARAM[listitem].DBType,video) | String.IsEqual($PARAM[listitem].DBType,episode)]]]</param>
-                <param name="library">!Skin.HasSetting(Indicator.DisableLibrary) + !String.IsEmpty($PARAM[listitem].DBID) + [!String.IsEmpty($PARAM[listitem].Property(Item.Info)) | [!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)]]</param>
+                <param name="library">!Skin.HasSetting(Indicator.DisableLibrary) + ![Skin.HasSetting(Indicator.PlexWatchlist) + !String.IsEmpty($PARAM[listitem].UniqueID(plex)) + String.Contains(Window(Home).Property(Watchlister.Active),$PARAM[listitem].UniqueID(plex))] + !String.IsEmpty($PARAM[listitem].DBID) + [!String.IsEmpty($PARAM[listitem].Property(Item.Info)) | [!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)]]</param>
                 <param name="collection">!Skin.HasSetting(Indicator.DisableCollection) + [$PARAM[listitem].IsCollection]</param>
             </include>
         </definition>
@@ -1130,6 +1188,7 @@
 
             </control>
             <include content="Object_PlexOverlays">
+                <param name="affix">$PARAM[affix]</param>
                 <param name="listitem">$PARAM[listitem]</param>
                 <param name="selected">$PARAM[selected]</param>
                 <param name="focus_dynamic">$PARAM[focus_dynamic]</param>
