@@ -48,7 +48,8 @@
         <onclick condition="!$EXP[Exp_DialogInfo_Download] + $EXP[Exp_PlexWatchlist_EffectiveAbsent] + String.IsEmpty(ListItem.Property(ratingKey)) + String.IsEmpty(ListItem.UniqueID(plex)) + String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEmpty(ListItem.Property(tmdb_id)) + String.StartsWith(Window(Home).Property(PKC.Watchlist.Detail.Identity),search.) + !String.IsEmpty(Window(Home).Property(PKC.Watchlist.Detail.RatingKey))">RunPlugin(plugin://plugin.video.plexkodiconnect/?mode=watchlist_add_search&amp;plex_type=$INFO[ListItem.DBTYPE])</onclick>
         <onclick condition="!$EXP[Exp_DialogInfo_Download] + $EXP[Exp_PlexWatchlist_Target]">SetFocus(4001)</onclick>
         <!-- During a search or a download the options menu holds the Watchlist action -->
-        <onclick condition="$EXP[Exp_DialogInfo_Download]">SendClick(4005)</onclick>
+        <onclick condition="$EXP[Exp_DialogInfo_Download]">SetProperty(Dialog.1172.DBTYPE,$INFO[ListItem.DBType],Home)</onclick>
+        <onclick condition="$EXP[Exp_DialogInfo_Download]">ActivateWindow(1172)</onclick>
     </include>
 
     <variable name="Action_DialogInfo_PlayMedia">

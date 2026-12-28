@@ -121,7 +121,7 @@
             <icon>resource://resource.images.arctic.fuse.3/extras/icons/circle-xmark.png</icon>
             <onclick>Dialog.Close(1172)</onclick>
             <onclick>RunPlugin(plugin://plugin.video.plexkodiconnect/?mode=watchlist_remove_key&amp;rating_key=$INFO[Window(Home).Property(PlexHelper.Detail.Key)]&amp;plex_type=$INFO[Window(Home).Property(Dialog.1172.DBTYPE)])</onclick>
-            <visible>$EXP[Exp_DialogInfo_Download]</visible>
+            <visible>!String.IsEmpty(Window(Home).Property(PlexHelper.Detail.State))</visible>
         </item>
         <include content="DialogInfo_VideoButtons_Overflow" condition="String.IsEqual(Window(Home).Property(Dialog.1172.DBTYPE),movie)">
             <param name="type">movies</param>
