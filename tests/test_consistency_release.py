@@ -859,7 +859,8 @@ class CompactVideoInfoTests(unittest.TestCase):
         rows = [
             node.findtext("param[@name='id']")
             for node in widgets.findall("include")
-            if not (node.get("condition") or "").startswith("$EXP[Exp_DialogInfo_LibraryTV]")
+            # Rows of the show page
+            if not (node.get("condition") or "").startswith(("$EXP[Exp_DialogInfo_LibraryTV]", "$EXP[Exp_DialogInfo_ShowRows]", "$EXP[Exp_DialogInfo_DiscoverTV]"))
         ]
         # Cast, then Videos / Trailers; Recommendations second last and Comments last.
         self.assertEqual(["50", "50", "14"], rows[:3])

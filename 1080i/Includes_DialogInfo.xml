@@ -359,7 +359,7 @@
     <include name="DialogInfo_VideoWidgets">
 
         <!-- Library TV rows: Episodes directly under the action buttons, then Cast, then Seasons -->
-        <include content="Widget_Info_Row" condition="$EXP[Exp_DialogInfo_LibraryTV]">
+        <include content="Widget_Info_Row" condition="$EXP[Exp_DialogInfo_ShowRows]">
             <param name="id">19</param>
             <param name="baseid">50</param>
             <param name="basegroupid">51</param>
@@ -377,9 +377,12 @@
             <param name="selected_fade">![Control.HasFocus(5019) | ControlGroup(9000).HasFocus() | Control.HasFocus(8000)]</param>
             <content sortby="episode" sortorder="ascending">$VAR[Path_VideoInfo_OnlineEpisodes]</content>
             <include>Action_DialogInfo_PlayEpisode</include>
+            <onclick condition="$EXP[Exp_DialogInfo_DiscoverTV] + !String.IsEmpty(Container(5019).ListItem.DBID)">PlayMedia($ESCINFO[Container(5019).ListItem.FileNameAndPath],resume)</onclick>
+            <onclick condition="$EXP[Exp_DialogInfo_DiscoverTV] + !String.IsEmpty(Container(5019).ListItem.DBID)">Dialog.Close(movieinformation)</onclick>
+            <onclick condition="$EXP[Exp_DialogInfo_DiscoverTV] + String.IsEmpty(Container(5019).ListItem.DBID)">RunPlugin($ESCINFO[Container(5019).ListItem.FileNameAndPath])</onclick>
         </include>
         <!-- Library TV: who is in the highlighted episode, above the Seasons row -->
-        <include content="Widget_Info_Row" condition="$EXP[Exp_DialogInfo_LibraryTV] + ![!Skin.HasSetting(Info.UseLocalCast) + $EXP[Exp_TMDbHelper_IsData]]">
+        <include content="Widget_Info_Row" condition="$EXP[Exp_DialogInfo_ShowRows] + ![!Skin.HasSetting(Info.UseLocalCast) + $EXP[Exp_TMDbHelper_IsData]]">
             <param name="id">50</param>
             <param name="baseid" />
             <param name="basegroupid">51</param>
@@ -393,7 +396,7 @@
             <param name="widget_showoverlay">true</param>
             <onfocus>SetProperty(CurrentID,$ESCINFO[Window.Property(BaseID)])</onfocus>
         </include>
-        <include content="Widget_Info_Row" condition="$EXP[Exp_DialogInfo_LibraryTV] + !Skin.HasSetting(Info.UseLocalCast) + $EXP[Exp_TMDbHelper_IsData]">
+        <include content="Widget_Info_Row" condition="$EXP[Exp_DialogInfo_ShowRows] + !Skin.HasSetting(Info.UseLocalCast) + $EXP[Exp_TMDbHelper_IsData]">
             <param name="id">50</param>
             <param name="baseid">50</param>
             <param name="basegroupid">51</param>
@@ -423,9 +426,23 @@
             <content sortby="season" sortorder="ascending">$VAR[Path_VideoInfo_LibrarySeasons]</content>
             <onclick>SetFocus(5019,0,absolute)</onclick>
         </include>
+        <include content="Widget_Info_Row" condition="$EXP[Exp_DialogInfo_DiscoverTV]">
+            <param name="id">18</param>
+            <param name="baseid">50</param>
+            <param name="basegroupid">51</param>
+            <param name="label">$LOCALIZE[33054]</param>
+            <param name="include">List_Poster_Row</param>
+            <param name="widgetfade_include">true</param>
+            <param name="set_widgetcontainer">false</param>
+            <param name="menuid">8000</param>
+            <param name="widget_showoverlay">true</param>
+            <!-- In the order of the listing: the specials come last -->
+            <content>plugin://plugin.video.plexkodiconnect/?mode=discover_children&amp;rating_key=$INFO[ListItem.Property(ratingKey)]</content>
+            <onclick>SetFocus(5019,0,absolute)</onclick>
+        </include>
 
         <!-- Cast-->
-        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_LibraryTV] + ![!Skin.HasSetting(Info.UseLocalCast) + $EXP[Exp_TMDbHelper_IsData]]">
+        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_ShowRows] + ![!Skin.HasSetting(Info.UseLocalCast) + $EXP[Exp_TMDbHelper_IsData]]">
             <param name="id">50</param>
             <param name="baseid" />
             <param name="basegroupid">51</param>
@@ -439,7 +456,7 @@
             <param name="widget_showoverlay">true</param>
             <onfocus>SetProperty(CurrentID,$ESCINFO[Window.Property(BaseID)])</onfocus>
         </include>
-        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_LibraryTV] + !Skin.HasSetting(Info.UseLocalCast) + $EXP[Exp_TMDbHelper_IsData]">
+        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_ShowRows] + !Skin.HasSetting(Info.UseLocalCast) + $EXP[Exp_TMDbHelper_IsData]">
             <param name="id">50</param>
             <param name="baseid">50</param>
             <param name="basegroupid">51</param>
@@ -478,7 +495,7 @@
         </include>
 
         <!-- Collection -->
-        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_LibraryTV] + !Skin.HasSetting(VideoInfo.Widgets.DisableCollection) + !Skin.HasSetting(VideoInfo.Widgets.EnableLocalCollection) + $EXP[Exp_TMDbHelper_IsData] + String.IsEqual(ListItem.DBType,movie)">
+        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_ShowRows] + !Skin.HasSetting(VideoInfo.Widgets.DisableCollection) + !Skin.HasSetting(VideoInfo.Widgets.EnableLocalCollection) + $EXP[Exp_TMDbHelper_IsData] + String.IsEqual(ListItem.DBType,movie)">
             <param name="id">11</param>
             <param name="baseid">50</param>
             <param name="basegroupid">51</param>
@@ -495,7 +512,7 @@
             <content>$VAR[Path_VideoInfo_OnlineCollection]</content>
             <include>DialogInfo_Widgets_Action</include>
         </include>
-        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_LibraryTV] + !Skin.HasSetting(VideoInfo.Widgets.DisableCollection) + ![!Skin.HasSetting(VideoInfo.Widgets.EnableLocalCollection) + $EXP[Exp_TMDbHelper_IsData]] + String.IsEqual(ListItem.DBType,movie)">
+        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_ShowRows] + !Skin.HasSetting(VideoInfo.Widgets.DisableCollection) + ![!Skin.HasSetting(VideoInfo.Widgets.EnableLocalCollection) + $EXP[Exp_TMDbHelper_IsData]] + String.IsEqual(ListItem.DBType,movie)">
             <param name="id">11</param>
             <param name="baseid">50</param>
             <param name="basegroupid">51</param>
@@ -514,7 +531,7 @@
         </include>
 
         <!-- Seasons and Episodes -->
-        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_LibraryTV] + !Skin.HasSetting(VideoInfo.Widgets.DisableSeasons) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_TMDbHelper_IsData]">
+        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_ShowRows] + !Skin.HasSetting(VideoInfo.Widgets.DisableSeasons) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_TMDbHelper_IsData]">
             <param name="id">18</param>
             <param name="baseid">50</param>
             <param name="basegroupid">51</param>
@@ -532,7 +549,7 @@
             <!-- <onclick>RunScript(plugin.video.themoviedb.helper,close_dialog=1190,call_path=$ESCINFO[Container(5018).ListItem.FolderPath])</onclick> -->
             <include>DialogInfo_Widgets_Action</include>
         </include>
-        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_LibraryTV] + !Skin.HasSetting(VideoInfo.Widgets.DisableEpisodes) + !Skin.HasSetting(VideoInfo.Widgets.DisableSeasons) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_TMDbHelper_IsData]">
+        <include content="Widget_Info_Row" condition="!$EXP[Exp_DialogInfo_ShowRows] + !Skin.HasSetting(VideoInfo.Widgets.DisableEpisodes) + !Skin.HasSetting(VideoInfo.Widgets.DisableSeasons) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_TMDbHelper_IsData]">
             <param name="id">19</param>
             <param name="baseid">50</param>
             <param name="basegroupid">51</param>
@@ -1325,8 +1342,8 @@
                     <left>20</left>
                     <height>110</height>
                     <itemgap>pill_gap</itemgap>
-                    <ondown condition="!$EXP[Exp_DialogInfo_LibraryTV]">5000</ondown>
-                    <ondown condition="$EXP[Exp_DialogInfo_LibraryTV]">5019</ondown>
+                    <ondown condition="!$EXP[Exp_DialogInfo_ShowRows]">5000</ondown>
+                    <ondown condition="$EXP[Exp_DialogInfo_ShowRows]">5019</ondown>
                     <onup condition="$EXP[Exp_TMDbHelper_IsData]">ActivateWindow(1113)</onup>
 
                     <!-- Replay: an icon button left of Resume plays a started episode or movie from the beginning -->

@@ -38,7 +38,7 @@ class DialogInfoEpisodeProviderTests(unittest.TestCase):
             and "Container(5018)" in (include.find("param[@name='label']").text or "")
         ]
 
-        # One row for library shows (under the action buttons), one for online shows.
+        # One row for library and Plex Discover shows (under the action buttons), one for other online shows.
         self.assertEqual(len(episode_rows), 2)
         for row in episode_rows:
             self.assertEqual(
@@ -46,10 +46,23 @@ class DialogInfoEpisodeProviderTests(unittest.TestCase):
                 "$VAR[Path_VideoInfo_OnlineEpisodes]",
             )
         self.assertEqual(
-            sorted("Exp_DialogInfo_LibraryTV" in row.get("condition") and
+            sorted("Exp_DialogInfo_ShowRows" in row.get("condition") and
                    not row.get("condition").startswith("!") for row in episode_rows),
             [False, True],
         )
+
+    def test_discover_shows_use_the_rows_of_library_shows(self):
+        skin = SKIN_ROOT / "1080i"
+        expressions = {n.get("name"): n.text for n in ET.parse(skin / "Includes_Expressions.xml").getroot().findall("expression")}
+        # Never both: each row id may exist once on the page
+        self.assertIn("!$EXP[Exp_DialogInfo_DiscoverTV]", expressions["Exp_DialogInfo_LibraryTV"])
+        self.assertIn("!String.IsEmpty(ListItem.Property(ratingKey))", expressions["Exp_DialogInfo_DiscoverTV"])
+        rows = ET.parse(skin / "Includes_DialogInfo.xml").getroot().findall(".//include[@content='Widget_Info_Row']")
+        seasons = {row.get("condition"): row for row in rows if row.findtext("param[@name='id']") == "18"}
+        discover = seasons["$EXP[Exp_DialogInfo_DiscoverTV]"].find("content")
+        self.assertEqual("plugin://plugin.video.plexkodiconnect/?mode=discover_children&rating_key=$INFO[ListItem.Property(ratingKey)]", discover.text)
+        self.assertIsNone(discover.get("sortby"), "a sort by season puts the specials first")
+        self.assertIn("$EXP[Exp_DialogInfo_LibraryTV]", seasons)
 
 
 if __name__ == "__main__":
