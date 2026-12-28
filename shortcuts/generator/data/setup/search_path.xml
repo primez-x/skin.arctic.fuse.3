@@ -157,6 +157,14 @@
             <value>plugin://plugin.audio.ytm4k/search/?filter=videos&amp;amp;q=</value>
         </rule>
         <rule>
+            <condition>{item_path}==DefaultSearch-PlexMovies</condition>
+            <value>plugin://plugin.video.plexkodiconnect/?mode=discover_search&amp;amp;plex_type=movie&amp;amp;query=</value>
+        </rule>
+        <rule>
+            <condition>{item_path}==DefaultSearch-PlexShows</condition>
+            <value>plugin://plugin.video.plexkodiconnect/?mode=discover_search&amp;amp;plex_type=show&amp;amp;query=</value>
+        </rule>
+        <rule>
             <condition>{item_path}==DefaultSearch-TMDBMovies</condition>
             <value>plugin://plugin.video.themoviedb.helper?info=search&amp;amp;tmdb_type=movie&amp;amp;query=</value>
         </rule>
@@ -481,6 +489,14 @@
             <value>videos</value>
         </rule>
         <rule>
+            <condition>{item_path}==DefaultSearch-PlexMovies</condition>
+            <value>videos</value>
+        </rule>
+        <rule>
+            <condition>{item_path}==DefaultSearch-PlexShows</condition>
+            <value>videos</value>
+        </rule>
+        <rule>
             <condition>{item_path}==DefaultSearch-TMDBMovies</condition>
             <value>videos</value>
         </rule>
@@ -676,6 +692,14 @@
         </rule>
         <rule>
             <condition>{item_path}==DefaultSearch-YTM4KVideos</condition>
+            <value>Path_SearchTerm_SingleEncoded</value>
+        </rule>
+        <rule>
+            <condition>{item_path}==DefaultSearch-PlexMovies</condition>
+            <value>Path_SearchTerm_SingleEncoded</value>
+        </rule>
+        <rule>
+            <condition>{item_path}==DefaultSearch-PlexShows</condition>
             <value>Path_SearchTerm_SingleEncoded</value>
         </rule>
         <rule>

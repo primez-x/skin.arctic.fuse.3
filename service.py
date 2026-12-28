@@ -5,6 +5,7 @@ import re
 import shutil
 import stat
 import tempfile
+import time
 import xml.etree.ElementTree as ET
 from urllib.parse import parse_qs, urlsplit
 
@@ -384,6 +385,63 @@ def _migrate_plex_sources():
     if settings_changed or shortcuts_changed:
         _log("Migrated legacy Trakt sources to Plex.")
     return settings_changed or shortcuts_changed, settings_complete and shortcuts_complete
+
+
+PLEX_DISCOVER_MARKER = "Migration.PlexDiscover"
+PLEX_DISCOVER_SEARCHES = {
+    "DefaultSearch-TMDBMovies": ("DefaultSearch-PlexMovies", "Movies (Plex)"),
+    "DefaultSearch-TMDBShows": ("DefaultSearch-PlexShows", "TV Shows (Plex)"),
+}
+# TMDb Helper list (info=) -> Plex Discover hub and its Plex title
+PLEX_DISCOVER_HUBS = {
+    "popular": ("trending-plex", "Trending on Plex"),
+    "top_rated": ("recommended-on-services", "Recommended on Your Services"),
+    "upcoming": ("coming-soon", "Coming Soon"),
+    "trending_day": ("top_watchlisted", "Most Watchlisted This Week"),
+    "trending_week": ("top_watchlisted", "Most Watchlisted This Week"),
+    "now_playing": ("new-for-you", "New on Your Services"),
+    "genres": ("genres", "Browse by Genre"),
+}
+
+
+def _rewrite_plex_discover_record(original, rewritten):
+    path = original.get("path")
+    if not isinstance(path, str):
+        return rewritten, False
+    if path in PLEX_DISCOVER_SEARCHES:
+        rewritten["path"], rewritten["label"] = PLEX_DISCOVER_SEARCHES[path]
+        return rewritten, True
+    if not path.startswith("plugin://plugin.video.themoviedb.helper/?"):
+        return rewritten, False
+    info = parse_qs(path.partition("?")[2]).get("info", [""])[0]
+    if info not in PLEX_DISCOVER_HUBS:
+        return rewritten, False
+    hub_id, rewritten["label"] = PLEX_DISCOVER_HUBS[info]
+    rewritten["path"] = f"plugin://plugin.video.plexkodiconnect/?mode=discover_hub&hub_id={hub_id}"
+    rewritten["icon"] = f"{RESOURCE_EXTRAS_PREFIX}/icons/plex.png"
+    return rewritten, True
+
+
+def _migrate_plex_discover():
+    """Change the TMDb search and discover rows of the saved menus to Plex Discover, once.
+
+    The marker keeps a TMDb row the user adds later. Returns True when a menu changed."""
+    if xbmc.getInfoLabel(f"Skin.String({PLEX_DISCOVER_MARKER})") == "1":
+        return False
+    changed, complete = _migrate_saved_shortcut_values(
+        lambda value: None, ".before-plex-discover-migration", _rewrite_plex_discover_record)
+    if complete:
+        xbmc.executebuiltin(f"Skin.SetString({PLEX_DISCOVER_MARKER},1)")
+    if changed:
+        # script.skinvariables saves menu edits from these cached copies of the files
+        for filename in os.listdir(xbmcvfs.translatePath(SKINVARIABLES_NODES)):
+            if filename.endswith(".json"):
+                xbmc.executebuiltin(f"ClearProperty(SkinVariables.ShortcutsNode.{ADDON_ID}-{filename},Home)")
+        # A new build time, as the menu editor sets, makes script.skinvariables build the menus
+        # again: its own update check does not look at the saved menus
+        xbmc.executebuiltin(f"Skin.SetString(Shortcuts.RebuildDateTime,{time.strftime('%Y-%m-%d_%H:%M:%S')})")
+        _log("Changed the saved TMDb search and discover rows to Plex Discover.")
+    return changed
 
 
 SMARTTUBE_ID = "plugin.video.smarttube"
@@ -809,6 +867,7 @@ def main():
         # picks the user's includes up (no reload of our own: a version change alone must not
         # reset the GUI, see below)
         _restore_skin_user_includes()
+    _migrate_plex_discover()
     _add_youtube_search_widget()
     _migrate_ytm4k_music()
     if not version_changed and not _needs_window_recovery():

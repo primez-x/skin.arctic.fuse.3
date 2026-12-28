@@ -28,16 +28,16 @@
         "widget_style": "Square"
     },
     {
-        "label": "Movies (TMDb)",
+        "label": "Movies (Plex)",
         "icon": "resource://resource.images.arctic.fuse.3/extras/icons/film.png",
-        "path": "DefaultSearch-TMDBMovies",
+        "path": "DefaultSearch-PlexMovies",
         "target": "videos",
         "widget_style": "Poster"
     },
     {
-        "label": "TV Shows (TMDb)",
+        "label": "TV Shows (Plex)",
         "icon": "resource://resource.images.arctic.fuse.3/extras/icons/tv.png",
-        "path": "DefaultSearch-TMDBShows",
+        "path": "DefaultSearch-PlexShows",
         "target": "videos",
         "widget_style": "Poster"
     },

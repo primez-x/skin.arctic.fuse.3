@@ -1,8 +1,8 @@
-<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.11.1">
+<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="4.12.0">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
         <import addon="xbmc.python" version="3.0.0" />
-        <import addon="plugin.video.plexkodiconnect" version="3.16.0" />
+        <import addon="plugin.video.plexkodiconnect" version="4.1.0" />
         <import addon="script.skinvariables" version="2.2.2.1" />
         <import addon="script.cu.lrclyrics" version="6.7.7" />
         <import addon="script.texturemaker" version="0.2.9" />
@@ -38,7 +38,13 @@
         <license>Creative Commons Attribution Non-Commercial Share-Alike 4.0</license>
         <forum />
         <source>https://github.com/primez-x/skin.arctic.fuse.3</source>
-        <news>v4.11.1
+        <news>v4.12.0
+- Search Plex Discover from the Search page. The Discover row shows the movies and shows Plex finds, and shows the most watchlisted titles before you type. Titles in your library play, and other titles open details with the Watchlist button.
+- Change saved TMDb search rows and TMDb hub rows (popular, top rated, upcoming, trending, in theatres, genres) to Plex Discover once. A copy of each changed menu stays next to the menu file.
+- Replace the default Horror Debuts row, which Plex removed, with Coming Soon.
+- Remove the TMDb filter dialog that opened above the search field.
+
+v4.11.1
 - Show CU LRC Lyrics next to the other add-ons on the dependencies page in Skin settings.
 
 v4.11.0

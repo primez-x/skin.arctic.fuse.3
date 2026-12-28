@@ -8,6 +8,6 @@
     {"label": "Plex: Trending", "icon": "resource://resource.images.arctic.fuse.3/extras/icons/film.png", "path": "plugin://plugin.video.plexkodiconnect/?mode=discover_hub&hub_id=trending-plex", "target": "videos"},
     {"label": "Plex: Most Watchlisted", "icon": "resource://resource.images.arctic.fuse.3/extras/icons/film.png", "path": "plugin://plugin.video.plexkodiconnect/?mode=discover_hub&hub_id=top_watchlisted", "target": "videos"},
     {"label": "Plex: Trending for You", "icon": "resource://resource.images.arctic.fuse.3/extras/icons/film.png", "path": "plugin://plugin.video.plexkodiconnect/?mode=discover_hub&hub_id=trending-for-you", "target": "videos"},
-    {"label": "Plex: Horror Debuts", "icon": "resource://resource.images.arctic.fuse.3/extras/icons/film.png", "path": "plugin://plugin.video.plexkodiconnect/?mode=discover_hub&hub_id=horror-debuts", "target": "videos"},
+    {"label": "Plex: Coming Soon", "icon": "resource://resource.images.arctic.fuse.3/extras/icons/film.png", "path": "plugin://plugin.video.plexkodiconnect/?mode=discover_hub&hub_id=coming-soon", "target": "videos"},
     {"label": "Plex: Discover Hubs", "icon": "resource://resource.images.arctic.fuse.3/extras/icons/video.png", "path": "plugin://plugin.video.plexkodiconnect/?mode=discover_hubs", "target": "videos"}
 ]

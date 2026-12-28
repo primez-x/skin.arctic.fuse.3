@@ -438,6 +438,20 @@
             "link": "true"
         },
         {
+            "name": "Plex Movies",
+            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/film.png",
+            "path": "DefaultSearch-PlexMovies",
+            "node": "videos",
+            "link": "true"
+        },
+        {
+            "name": "Plex TV Shows",
+            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/tv.png",
+            "path": "DefaultSearch-PlexShows",
+            "node": "videos",
+            "link": "true"
+        },
+        {
             "name": "TMDb Movies",
             "icon": "resource://resource.images.arctic.fuse.3/extras/icons/film.png",
             "path": "DefaultSearch-TMDBMovies",
