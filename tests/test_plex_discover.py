@@ -212,9 +212,9 @@ class PlexDiscoverSkinTests(unittest.TestCase):
             self.assertEqual("videos", rules["widget_target"][key])
             self.assertEqual("Path_SearchTerm", rules["widget_search_variable"][key])
 
-    def test_skin_requires_the_pkc_release_with_discover_search(self):
+    def test_skin_requires_the_pkc_release_with_discover_seasons(self):
         imports = {n.get("addon"): n.get("version") for n in ET.parse(SKIN_ROOT / "addon.xml").iter("import")}
-        self.assertEqual("4.2.0", imports["plugin.video.plexkodiconnect"])
+        self.assertEqual("4.3.0", imports["plugin.video.plexkodiconnect"])
 
 
 if __name__ == "__main__":

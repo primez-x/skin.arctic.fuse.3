@@ -625,7 +625,7 @@ class PlexSkinContracts(unittest.TestCase):
         self.assertEqual("group", overlay.get("type"), "A list-item layout cannot pass item context through a grouplist")
         active, watchlist, favourites = overlay.findall("control")
         # A search or a download replaces the library badge and the Watchlist badge
-        in_progress = "String.Contains(Window(Home).Property(Watchlister.Active),$PARAM[listitem].UniqueID(plex))"
+        in_progress = "String.Contains(Window(Home).Property(PlexHelper.Watchlist.Active),$PARAM[listitem].UniqueID(plex))"
         self.assertIn(in_progress, active.findall("visible")[1].text)
         self.assertEqual(f"![{active.findall('visible')[1].text}]", watchlist.findall("visible")[1].text)
         library = root.find("include[@name='Object_Indicator_Visible']/definition/include/param[@name='library']").text

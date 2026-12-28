@@ -1227,6 +1227,20 @@
             <selected>System.AddonIsEnabled(plugin.video.plexkodiconnect) + System.HasAddon(plugin.video.plexkodiconnect)</selected>
         </include>
 
+        <include content="Settings_Button">
+            <param name="dialog">false</param>
+            <param name="window">skinsettings</param>
+            <param name="baseid">$PARAM[baseid]</param>
+            <param name="id">0177</param>
+            <param name="control">radiobutton</param>
+            <label>script.plexhelper</label>
+            <label2>$INFO[System.AddonVersion(script.plexhelper),v,       ]</label2>
+            <onclick condition="!System.HasAddon(script.plexhelper)">InstallAddon(script.plexhelper)</onclick>
+            <onclick condition="!System.AddonIsEnabled(script.plexhelper) + System.HasAddon(script.plexhelper)">EnableAddon(script.plexhelper)</onclick>
+            <onclick condition="System.AddonIsEnabled(script.plexhelper)">Addon.OpenSettings(script.plexhelper)</onclick>
+            <selected>System.AddonIsEnabled(script.plexhelper) + System.HasAddon(script.plexhelper)</selected>
+        </include>
+
         <include content="Settings_Label" description="Debug">
             <param name="window">skinsettings</param>
             <param name="slevel">3</param>

@@ -216,11 +216,11 @@
                 <right>$PARAM[right]</right>
                 <!-- Every badge needs a signed-in account and the badge indicator setting; the group skips the membership scans otherwise -->
                 <visible>!String.IsEmpty(Window(Home).Property(PKC.Account.Hash)) + [Skin.HasSetting(Indicator.PlexWatchlist) | Skin.HasSetting(Indicator.PlexFavourites)]</visible>
-                <!-- Search and download of a Watchlist title (service.watchlister). In Discover this badge replaces the library badge and the Watchlist badge -->
+                <!-- Search and download of a Watchlist title (script.plexhelper). In Discover this badge replaces the library badge and the Watchlist badge -->
                 <control type="group">
                     <height>64</height>
                     <visible>Skin.HasSetting(Indicator.PlexWatchlist)</visible>
-                    <visible>!String.IsEmpty($PARAM[listitem].UniqueID(plex)) + [!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)] + String.Contains(Window(Home).Property(Watchlister.Active),$PARAM[listitem].UniqueID(plex))</visible>
+                    <visible>!String.IsEmpty($PARAM[listitem].UniqueID(plex)) + [!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)] + String.Contains(Window(Home).Property(PlexHelper.Watchlist.Active),$PARAM[listitem].UniqueID(plex))</visible>
                     <include content="Object_Indicator_Selected" condition="[$PARAM[selected] | $PARAM[focus_dynamic]]">
                         <include content="Object_Visible_Focused" condition="$PARAM[focus_dynamic]">
                             <param name="focus_condition">$PARAM[focus_condition]</param>
@@ -230,7 +230,7 @@
                         <texture colordiffuse="ff333333">indicator/circle-colordiffuse.png</texture>
                     </control>
                     <control type="group">
-                        <visible>String.Contains(Window(Home).Property(Watchlister.Searching),$PARAM[listitem].UniqueID(plex))</visible>
+                        <visible>String.Contains(Window(Home).Property(PlexHelper.Watchlist.Searching),$PARAM[listitem].UniqueID(plex))</visible>
                         <control type="image">
                             <texture colordiffuse="ffb06cff">indicator/comet.png</texture>
                             <animation effect="rotate" start="0" end="-360" center="auto" time="1100" loop="true" condition="true">Conditional</animation>
@@ -240,9 +240,9 @@
                         </control>
                     </control>
                     <control type="group">
-                        <visible>!String.Contains(Window(Home).Property(Watchlister.Searching),$PARAM[listitem].UniqueID(plex))</visible>
+                        <visible>!String.Contains(Window(Home).Property(PlexHelper.Watchlist.Searching),$PARAM[listitem].UniqueID(plex))</visible>
                         <control type="image">
-                            <texture colordiffuse="ffb06cff" background="true">$VAR[Watchlister_Ring$PARAM[affix],indicator/ring/,.png]</texture>
+                            <texture colordiffuse="ffb06cff" background="true">$VAR[PlexHelper_Ring$PARAM[affix],indicator/ring/,.png]</texture>
                         </control>
                         <control type="image">
                             <texture colordiffuse="ffb06cff">indicator/download-ring.png</texture>
@@ -253,7 +253,7 @@
                 <control type="group">
                     <height>64</height>
                     <visible>Skin.HasSetting(Indicator.PlexWatchlist)</visible>
-                    <visible>![!String.IsEmpty($PARAM[listitem].UniqueID(plex)) + [!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)] + String.Contains(Window(Home).Property(Watchlister.Active),$PARAM[listitem].UniqueID(plex))]</visible>
+                    <visible>![!String.IsEmpty($PARAM[listitem].UniqueID(plex)) + [!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)] + String.Contains(Window(Home).Property(PlexHelper.Watchlist.Active),$PARAM[listitem].UniqueID(plex))]</visible>
                     <include content="Object_Indicator_Visible">
                         <param name="include_type">None</param>
                         <param name="listitem">$PARAM[listitem]</param>
@@ -982,7 +982,7 @@
                 <param name="timers">$PARAM[listitem].IsRecording | $PARAM[listitem].HasTimer</param>
                 <param name="progress">![!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)] + !Skin.HasSetting(Indicator.DisableProgress) + !$PARAM[listitem].IsCollection + [$PARAM[listitem].IsResumable | [!String.IsEmpty($PARAM[listitem].Property(WatchedProgress)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),100)]]</param>
                 <param name="watched">![!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)] + !Skin.HasSetting(Indicator.DisableWatched) + [String.IsEqual($PARAM[listitem].Overlay,OverlayWatched.png) | [!Integer.IsEqual($PARAM[listitem].PlayCount,0) + [String.IsEqual($PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,set) | String.IsEqual($PARAM[listitem].DBType,video) | String.IsEqual($PARAM[listitem].DBType,episode)]]]</param>
-                <param name="library">!Skin.HasSetting(Indicator.DisableLibrary) + ![Skin.HasSetting(Indicator.PlexWatchlist) + !String.IsEmpty($PARAM[listitem].UniqueID(plex)) + String.Contains(Window(Home).Property(Watchlister.Active),$PARAM[listitem].UniqueID(plex))] + !String.IsEmpty($PARAM[listitem].DBID) + [!String.IsEmpty($PARAM[listitem].Property(Item.Info)) | [!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)]]</param>
+                <param name="library">!Skin.HasSetting(Indicator.DisableLibrary) + ![Skin.HasSetting(Indicator.PlexWatchlist) + !String.IsEmpty($PARAM[listitem].UniqueID(plex)) + String.Contains(Window(Home).Property(PlexHelper.Watchlist.Active),$PARAM[listitem].UniqueID(plex))] + !String.IsEmpty($PARAM[listitem].DBID) + [!String.IsEmpty($PARAM[listitem].Property(Item.Info)) | [!String.IsEmpty($PARAM[listitem].Property(ratingKey)) | Window.IsVisible(1105)]]</param>
                 <param name="collection">!Skin.HasSetting(Indicator.DisableCollection) + [$PARAM[listitem].IsCollection]</param>
             </include>
         </definition>
