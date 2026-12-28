@@ -694,7 +694,6 @@
         <value condition="!String.IsEmpty(Container(450).ListItem.Property(widget))">$INFO[Container(450).ListItem.Property(widget)]</value>
         <value condition="!String.IsEmpty(Container(450).ListItem.ChannelNumberLabel)">$LOCALIZE[19029]</value>
         <value condition="Container(450).ListItem.IsFolder">$LOCALIZE[19076]</value>
-        <value condition="True">$LOCALIZE[31025]</value>
     </variable>
     <variable name="Label_Landscape_Lower">
         <value condition="!String.IsEmpty(ListItem.Property(job))">$INFO[ListItem.Property(job)]$INFO[ListItem.Property(episodes), (,)]</value>
@@ -719,7 +718,6 @@
         <value condition="!String.IsEmpty(ListItem.Property(widget))">$INFO[ListItem.Property(widget)]</value>
         <value condition="!String.IsEmpty(ListItem.ChannelNumberLabel)">$LOCALIZE[19029]</value>
         <value condition="ListItem.IsFolder">$LOCALIZE[19076]</value>
-        <value condition="True">$LOCALIZE[31025]</value>
     </variable>
     <variable name="Label_Directing_C7000">
         <value condition="!String.IsEmpty(Container(7000).ListItem.Property(Director.1.Name))">$INFO[Container(7000).ListItem.Property(Director.1.Name)]$INFO[Container(7000).ListItem.Property(Director.1.Role), (,)]$INFO[Container(7000).ListItem.Property(Director.2.Name),[CR],]$INFO[Container(7000).ListItem.Property(Director.2.Role), (,)]$INFO[Container(7000).ListItem.Property(Director.3.Name),[CR],]$INFO[Container(7000).ListItem.Property(Director.3.Role), (,)]$INFO[Container(7000).ListItem.Property(Director.4.Name),[CR],]$INFO[Container(7000).ListItem.Property(Director.4.Role), (,)]$INFO[Container(7000).ListItem.Property(Director.5.Name),[CR],]$INFO[Container(7000).ListItem.Property(Director.5.Role), (,)]$INFO[Container(7000).ListItem.Property(Director.6.Name),[CR],]$INFO[Container(7000).ListItem.Property(Director.6.Role), (,)]$INFO[Container(7000).ListItem.Property(Director.7.Name),[CR],]$INFO[Container(7000).ListItem.Property(Director.7.Role), (,)]$INFO[Container(7000).ListItem.Property(Director.8.Name),[CR],]$INFO[Container(7000).ListItem.Property(Director.8.Role), (,)]$INFO[Container(7000).ListItem.Property(Director.9.Name),[CR],]$INFO[Container(7000).ListItem.Property(Director.9.Role), (,)]</value>

@@ -80,7 +80,6 @@
         <value condition="!String.IsEmpty({listitem}.Property(widget))">$INFO[{listitem}.Property(widget)]</value>
         <value condition="!String.IsEmpty({listitem}.ChannelNumberLabel)">$LOCALIZE[19029]</value>
         <value condition="{listitem}.IsFolder">$LOCALIZE[19076]</value>
-        <value>$LOCALIZE[31025]</value>
     </variable>
 
         <variable name="Label_Directing" containers="7000">
