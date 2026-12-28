@@ -166,27 +166,8 @@
         </definition>
     </include>
 
-    <include name="Object_PlexMembershipBadge_Face">
-        <control type="group">
-            <nested />
-            <control type="image">
-                <texture colordiffuse="$PARAM[color]" diffuse="indicator/circle-diffuse.png" background="true">progress/circle/p100.png</texture>
-                <aspectratio align="center" aligny="center">keep</aspectratio>
-            </control>
-            <control type="label">
-                <align>center</align>
-                <aligny>center</aligny>
-                <font>font_hint_iconic</font>
-                <textcolor>$PARAM[color]</textcolor>
-                <label>$PARAM[icon]</label>
-            </control>
-        </control>
-    </include>
-
     <include name="Object_PlexMembershipBadge">
         <param name="listitem">ListItem</param>
-        <!-- accepted: Radarr or Sonarr has the title (service.watchlister) -->
-        <param name="accepted">false</param>
         <param name="allow_hint">false</param>
         <param name="selected">false</param>
         <param name="focus_dynamic">false</param>
@@ -203,16 +184,17 @@
                 <control type="image">
                     <texture colordiffuse="ff333333">indicator/circle-colordiffuse.png</texture>
                 </control>
-                <include content="Object_PlexMembershipBadge_Face">
-                    <param name="icon">$PARAM[icon]</param>
-                    <param name="color">$PARAM[color]</param>
-                    <visible>![$PARAM[accepted]]</visible>
-                </include>
-                <include content="Object_PlexMembershipBadge_Face">
-                    <param name="icon">$PARAM[icon]</param>
-                    <param name="color">ffb06cff</param>
-                    <visible>$PARAM[accepted]</visible>
-                </include>
+                <control type="image">
+                    <texture colordiffuse="$PARAM[color]" diffuse="indicator/circle-diffuse.png" background="true">progress/circle/p100.png</texture>
+                    <aspectratio align="center" aligny="center">keep</aspectratio>
+                </control>
+                <control type="label">
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>font_hint_iconic</font>
+                    <textcolor>$PARAM[color]</textcolor>
+                    <label>$PARAM[icon]</label>
+                </control>
             </control>
         </definition>
     </include>
@@ -263,7 +245,7 @@
                             <texture colordiffuse="ff3a3a3a" background="true">progress/circle/p100.png</texture>
                         </control>
                         <control type="image">
-                            <texture background="true" flipx="true" flipy="true">$VAR[Watchlister_Ring$PARAM[affix],progress/circle/p,.png]</texture>
+                            <texture colordiffuse="ffb06cff" background="true" flipx="true" flipy="true">$VAR[Watchlister_Ring$PARAM[affix],progress/circle/p,.png]</texture>
                         </control>
                         <control type="image">
                             <texture colordiffuse="ffb06cff">indicator/download-ring.png</texture>
@@ -289,7 +271,6 @@
                         <param name="icon">&#xf02e;</param>
                         <param name="color">ffe5a00d</param>
                         <param name="allow_hint">true</param>
-                        <param name="accepted">!String.IsEmpty($PARAM[listitem].UniqueID(plex)) + String.Contains(Window(Home).Property(Watchlister.Accepted),$PARAM[listitem].UniqueID(plex))</param>
                     </include>
                     <include content="Object_PlexMembershipBadge">
                         <param name="listitem">$PARAM[listitem]</param>
@@ -301,7 +282,6 @@
                         <param name="icon">&#xf02e;</param>
                         <param name="color">ffe5a00d</param>
                         <param name="allow_hint">true</param>
-                        <param name="accepted">!String.IsEmpty($PARAM[listitem].UniqueID(plex)) + String.Contains(Window(Home).Property(Watchlister.Accepted),$PARAM[listitem].UniqueID(plex))</param>
                     </include>
                 </control>
                 <control type="group">
