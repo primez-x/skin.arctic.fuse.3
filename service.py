@@ -491,43 +491,51 @@ def _migrate_search_tabs():
     return changed
 
 
-DISCOVER_SUBMENU_MARKER = "Migration.DiscoverSubmenu"
+DISCOVER_SUBMENU_MARKER = "Migration.DiscoverShortcuts"
 
 
 def _migrate_discover_submenu():
-    """Make rows of the Discover submenu shortcuts, once: the search icon has no submenu.
+    """Move the Discover submenu shortcuts, such as Watchlist, to the Home submenu, once.
 
-    The rows go after the first row of the page. Returns True when the page changed."""
+    The search icon has no submenu. Version 4.15.0 made rows of the shortcuts on the Discover
+    page; these rows go. Returns True when a menu changed."""
     if xbmc.getInfoLabel(f"Skin.String({DISCOVER_SUBMENU_MARKER})") == "1":
         return False
     folder = xbmcvfs.translatePath(SKINVARIABLES_NODES)
     try:
         with open(os.path.join(folder, "skinvariables-shortcut-1104submenu.json"), "r", encoding="utf-8") as source:
-            submenu = json.load(source)
+            shortcuts = [item for item in json.load(source) if item.get("path")]
     except FileNotFoundError:
-        submenu = []
+        shortcuts = []
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
         _log(f"Could not read the saved Discover submenu: {error}", xbmc.LOGWARNING)
         return False
+    moved = {item["path"] for item in shortcuts}
 
-    def rewrite(menu):
-        paths = {row.get("path") for row in menu}
-        used = _saved_guids(menu)
-        rows = [{"label": item.get("label", ""), "icon": item.get("icon", ""), "path": item["path"],
-                 "target": item["target"], "guid": _new_guid(used), "widget_style": "Poster"}
-                for item in submenu
-                if item.get("target") and item.get("path", "").startswith("plugin://") and item["path"] not in paths]
-        first = next((index for index, row in enumerate(menu, 1) if row.get("path")), len(menu))
-        return menu[:first] + rows + menu[first:], bool(rows)
+    def add(menu):
+        paths, used = {item.get("path") for item in menu}, _saved_guids(menu)
+        # Kodi writes "plugin://id/?" for an open "plugin://id?" folder. Without the slash, Back
+        # does not see that the user is at the start folder, and shows the add-on's first page.
+        new = [dict(item, path=re.sub(r"^(plugin://[^/?]+)\?", r"\1/?", item["path"]), guid=_new_guid(used))
+               for item in shortcuts]
+        new = [item for item in new if item["path"] not in paths]
+        return menu + new, bool(new)
 
-    changed, complete = _migrate_menu(
-        folder, "skinvariables-shortcut-1104widgets.json", rewrite, ".before-discover-submenu-migration")
+    def remove(menu):
+        rows = [row for row in menu if row.get("path") not in moved]
+        return rows, rows != menu
+
+    suffix = ".before-discover-shortcuts-migration"
+    added, complete = _migrate_menu(folder, "skinvariables-shortcut-homesubmenu.json", add, suffix)
+    if not complete:
+        return False
+    removed, complete = _migrate_menu(folder, "skinvariables-shortcut-1104widgets.json", remove, suffix)
     if complete:
         xbmc.executebuiltin(f"Skin.SetString({DISCOVER_SUBMENU_MARKER},1)")
-    if changed:
+    if added or removed:
         _request_menu_build()
-        _log("Added the Discover submenu shortcuts to the Discover rows.")
-    return changed
+        _log("Moved the Discover submenu shortcuts to the Home submenu.")
+    return added or removed
 
 
 SMARTTUBE_ID = "plugin.video.smarttube"

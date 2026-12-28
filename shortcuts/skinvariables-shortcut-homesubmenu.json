@@ -1,5 +1,11 @@
 [
     {
+        "label": "Watchlist",
+        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/plex.png",
+        "path": "plugin://plugin.video.plexkodiconnect/?mode=watchlist",
+        "target": "videos"
+    },
+    {
         "label": "$LOCALIZE[3]",
         "icon": "resource://resource.images.arctic.fuse.3/extras/icons/video.png",
         "path": "ActivateWindow(videos)",

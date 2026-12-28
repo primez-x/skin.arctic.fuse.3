@@ -7,13 +7,6 @@
         "widget_style": "Poster"
     },
     {
-        "label": "Watchlist",
-        "icon": "resource://resource.images.arctic.fuse.3/extras/icons/plex.png",
-        "path": "plugin://plugin.video.plexkodiconnect?mode=watchlist",
-        "target": "videos",
-        "widget_style": "Poster"
-    },
-    {
         "label": "Recommended on Your Services",
         "icon": "resource://resource.images.arctic.fuse.3/extras/icons/plex.png",
         "path": "plugin://plugin.video.plexkodiconnect/?mode=discover_hub&hub_id=recommended-on-services",

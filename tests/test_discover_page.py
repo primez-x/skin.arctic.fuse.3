@@ -40,10 +40,12 @@ class DiscoverPageTests(unittest.TestCase):
                 for n in ET.parse(SKIN / "Custom_1115_Window_Shortcuts.xml").getroot().iter("item")}
         self.assertFalse([n.text for n in rows["menu=1104"].findall("onclick") if ".Toggle]" in n.text])
 
-    def test_default_page_has_the_watchlist_in_second_place(self):
-        menu = json.loads((SHORTCUTS / "skinvariables-shortcut-1104widgets.json").read_text(encoding="utf-8"))
-        self.assertEqual(WATCHLIST, menu[1]["path"])
-        self.assertTrue(all(r["target"] == "videos" and r["widget_style"] == "Poster" for r in menu))
+    def test_the_default_watchlist_is_in_the_home_submenu_only(self):
+        paths = {name: [r["path"] for r in json.loads(
+            (SHORTCUTS / f"skinvariables-shortcut-{name}.json").read_text(encoding="utf-8"))]
+            for name in ("1104widgets", "homesubmenu")}
+        self.assertNotIn(WATCHLIST, paths["1104widgets"])
+        self.assertIn(WATCHLIST, paths["homesubmenu"])
 
 
 if __name__ == "__main__":
