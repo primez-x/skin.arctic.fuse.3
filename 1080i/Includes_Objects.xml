@@ -51,7 +51,7 @@
     </include>
 
     <include name="Object_FocusedLayout">
-        <focusedlayout width="$PARAM[width]" height="$PARAM[height]">
+        <focusedlayout width="$PARAM[width]" height="$PARAM[height]" infoupdate="1000">
             <nested />
         </focusedlayout>
     </include>

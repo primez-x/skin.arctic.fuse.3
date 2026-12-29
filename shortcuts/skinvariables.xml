@@ -9,6 +9,7 @@
 
     <!-- Percent of a Watchlist download, from script.plexhelper -->
     <variable name="PlexHelper_Ring" containers="450">
+        <value condition="!String.Contains(Window(Home).Property(PlexHelper.Watchlist.Active),{listitem}.UniqueID(plex))">0</value>
         <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Ring.100),{listitem}.UniqueID(plex))">100</value>
         <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Ring.99),{listitem}.UniqueID(plex))">99</value>
         <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Ring.98),{listitem}.UniqueID(plex))">98</value>

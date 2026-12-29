@@ -1,5 +1,6 @@
 [
     {"label": "On Deck", "icon": "", "path": "special://skin/extras/playlists/InProgressMovies.xsp", "target": "videos"},
+    {"label": "Downloading", "icon": "resource://resource.images.arctic.fuse.3/extras/icons/download.png", "path": "Downloads", "target": "videos", "widget_style": "Landscape"},
     {"label": "In-Progress", "icon": "", "path": "special://skin/extras/playlists/InProgressEpisodes.xsp", "target": "videos"},
     {"label": "New Movies", "icon": "", "path": "special://skin/extras/playlists/NewMovies.xsp", "target": "videos"},
     {"label": "New Shows", "icon": "", "path": "special://skin/extras/playlists/NewShows.xsp", "target": "videos"},

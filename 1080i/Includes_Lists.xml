@@ -837,7 +837,8 @@
                 <orientation>$PARAM[orientation]</orientation>
                 <preloaditems>$PARAM[preloaditems]</preloaditems>
                 <scrolltime tween="$PARAM[tween]">$PARAM[scrolltime]</scrolltime>
-                <itemlayout width="$PARAM[itemlayout_w]" height="$PARAM[itemlayout_h]">
+                <!-- infoupdate: Kodi sets the texts and images of an item once without this. The download percent changes. -->
+                <itemlayout width="$PARAM[itemlayout_w]" height="$PARAM[itemlayout_h]" infoupdate="1000">
                     <control type="group">
                         <left>$PARAM[offset_x]</left>
                         <right>-$PARAM[offset_x]</right>

@@ -372,7 +372,7 @@ class PlexSourceMigrationTests(unittest.TestCase):
         self.service.main()
         self.assertEqual("3.9.0", self.marker.read_text())
         self.assertEqual(["Skin.SetString(Migration.PlexOnly,1)", "Skin.SetString(Migration.PlexDiscover,1)", "Skin.SetString(Migration.SearchTabs,1)",
-                          "Skin.SetString(Migration.DiscoverShortcuts,1)"], self.commands)
+                          "Skin.SetString(Migration.DiscoverShortcuts,1)", "Skin.SetString(Migration.DownloadsRow,1)"], self.commands)
 
     def test_unreadable_shortcut_folder_keeps_completion_pending(self):
         self.write_settings({})

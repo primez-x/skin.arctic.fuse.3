@@ -676,6 +676,39 @@ def _migrate_discover_submenu():
     return added or removed
 
 
+DOWNLOADS_MARKER = "Migration.DownloadsRow"
+DOWNLOADS_ROW = {
+    "label": "Downloading",
+    "icon": f"{RESOURCE_EXTRAS_PREFIX}/icons/download.png",
+    "path": "Downloads",
+    "target": "videos",
+    "widget_style": "Landscape",
+}
+
+
+def _add_downloads_row():
+    """Add the Downloads row below the first row of a saved Home menu, once.
+
+    The marker keeps a row the user removes later removed. Returns True when the menu changed."""
+    if xbmc.getInfoLabel(f"Skin.String({DOWNLOADS_MARKER})") == "1":
+        return False
+
+    def add(menu):
+        if any(row.get("path") == DOWNLOADS_ROW["path"] for row in menu):
+            return menu, False
+        return menu[:1] + [dict(DOWNLOADS_ROW, guid=_new_guid(_saved_guids(menu)))] + menu[1:], True
+
+    changed, complete = _migrate_menu(
+        xbmcvfs.translatePath(SKINVARIABLES_NODES), "skinvariables-shortcut-homewidgets.json", add,
+        ".before-downloads-row-migration")
+    if complete:
+        xbmc.executebuiltin(f"Skin.SetString({DOWNLOADS_MARKER},1)")
+    if changed:
+        _request_menu_build()
+        _log("Added the Downloads row to the saved Home menu.")
+    return changed
+
+
 SMARTTUBE_ID = "plugin.video.smarttube"
 YOUTUBE_SEARCH_MARKER = "Migration.YouTubeSearch"
 YOUTUBE_SEARCH_MENU = "skinvariables-shortcut-searchwidgets.json"
@@ -1106,6 +1139,7 @@ def main():
     _migrate_ytm4k_music()
     _migrate_search_tabs()
     _migrate_discover_submenu()
+    _add_downloads_row()
     if not version_changed and not _needs_window_recovery():
         return
 

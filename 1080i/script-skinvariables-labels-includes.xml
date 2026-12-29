@@ -671,7 +671,22 @@
         <value condition="String.IsEqual(ListItem.DBType,song) + !String.IsEmpty(ListItem.AlbumArtist)">$INFO[ListItem.AlbumArtist]</value>
         <value condition="True">$INFO[ListItem.Label]</value>
     </variable>
+    <variable name="Label_Download_C450">
+        <value condition="String.IsEmpty(Container(450).ListItem.Property(PlexDownload))"/>
+        <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Searching),Container(450).ListItem.UniqueID(plex))">$LOCALIZE[31272]</value>
+        <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Ring.100),Container(450).ListItem.UniqueID(plex))">$LOCALIZE[31898]</value>
+        <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Active),Container(450).ListItem.UniqueID(plex))">$LOCALIZE[31892]$VAR[PlexHelper_Ring_C450, ,%]</value>
+        <value condition="True">$LOCALIZE[31899]</value>
+    </variable>
+    <variable name="Label_Download">
+        <value condition="String.IsEmpty(ListItem.Property(PlexDownload))"/>
+        <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Searching),ListItem.UniqueID(plex))">$LOCALIZE[31272]</value>
+        <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Ring.100),ListItem.UniqueID(plex))">$LOCALIZE[31898]</value>
+        <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Active),ListItem.UniqueID(plex))">$LOCALIZE[31892]$VAR[PlexHelper_Ring, ,%]</value>
+        <value condition="True">$LOCALIZE[31899]</value>
+    </variable>
     <variable name="Label_Landscape_Lower_C450">
+        <value condition="!String.IsEmpty(Container(450).ListItem.Property(PlexDownload))">$VAR[Label_Download_C450]</value>
         <value condition="!String.IsEmpty(Container(450).ListItem.Property(job))">$INFO[Container(450).ListItem.Property(job)]$INFO[Container(450).ListItem.Property(episodes), (,)]</value>
         <value condition="!String.IsEmpty(Container(450).ListItem.Property(role))">$INFO[Container(450).ListItem.Property(role)]$INFO[Container(450).ListItem.Property(episodes), (,)]</value>
         <value condition="!String.IsEmpty(Container(450).ListItem.Property(character))">$INFO[Container(450).ListItem.Property(character)]$INFO[Container(450).ListItem.Property(episodes), (,)]</value>
@@ -696,6 +711,7 @@
         <value condition="Container(450).ListItem.IsFolder">$LOCALIZE[19076]</value>
     </variable>
     <variable name="Label_Landscape_Lower">
+        <value condition="!String.IsEmpty(ListItem.Property(PlexDownload))">$VAR[Label_Download]</value>
         <value condition="!String.IsEmpty(ListItem.Property(job))">$INFO[ListItem.Property(job)]$INFO[ListItem.Property(episodes), (,)]</value>
         <value condition="!String.IsEmpty(ListItem.Property(role))">$INFO[ListItem.Property(role)]$INFO[ListItem.Property(episodes), (,)]</value>
         <value condition="!String.IsEmpty(ListItem.Property(character))">$INFO[ListItem.Property(character)]$INFO[ListItem.Property(episodes), (,)]</value>

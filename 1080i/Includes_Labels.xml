@@ -321,6 +321,16 @@
         <value condition="!String.IsEmpty(ListItem.Property(AudioLanguage.1)) + !String.IsEmpty(ListItem.Property(AudioLanguage.4))">$LOCALIZE[248]: $INFO[ListItem.Property(AudioLanguage.1)]$INFO[ListItem.Property(AudioLanguage.2), | ,]$INFO[ListItem.Property(AudioLanguage.3), | ,] +</value>
     </variable>
 
+    <!-- The download line of the hubs: Hub_Downloads -->
+    <variable name="Label_Hub_Downloads">
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.Downloads.State),ready) + !String.IsEmpty(Window(Home).Property(PlexHelper.Downloads.Title))">$INFO[Window(Home).Property(PlexHelper.Downloads.Title)] $LOCALIZE[31900]</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.Downloads.State),ready)">$INFO[Window(Home).Property(PlexHelper.Downloads.Count)] $LOCALIZE[31901]</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.Downloads.State),searching)">$LOCALIZE[31272]</value>
+        <value condition="String.IsEqual(Window(Home).Property(PlexHelper.Downloads.State),importing)">$LOCALIZE[31898]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(PlexHelper.Downloads.Title))">$INFO[Window(Home).Property(PlexHelper.Downloads.Title)] $INFO[Window(Home).Property(PlexHelper.Downloads.Progress),,%]</value>
+        <value>$INFO[Window(Home).Property(PlexHelper.Downloads.Count)] [LOWERCASE]$LOCALIZE[31892][/LOWERCASE]</value>
+    </variable>
+
     <variable name="Label_SubtitleLanguages">
         <value condition="!String.IsEmpty(ListItem.Property(SubtitleLanguage.1)) + String.IsEmpty(ListItem.Property(SubtitleLanguage.4))">$LOCALIZE[459]: $INFO[ListItem.Property(SubtitleLanguage.1)]$INFO[ListItem.Property(SubtitleLanguage.2), | ,]$INFO[ListItem.Property(SubtitleLanguage.3), | ,]</value>
         <value condition="!String.IsEmpty(ListItem.Property(SubtitleLanguage.1)) + !String.IsEmpty(ListItem.Property(SubtitleLanguage.4))">$LOCALIZE[459]: $INFO[ListItem.Property(SubtitleLanguage.1)]$INFO[ListItem.Property(SubtitleLanguage.2), | ,]$INFO[ListItem.Property(SubtitleLanguage.3), | ,] +</value>

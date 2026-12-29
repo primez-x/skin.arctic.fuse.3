@@ -52,10 +52,25 @@
             <value>{item_label}</value>
         </rule>
     </rules>
+    <!-- The Downloads row hides when nothing downloads, so the row shows no "No results" item -->
+    <rules name="widget_noresults">
+        <rule>
+            <condition>{item_path}==Downloads</condition>
+            <value>false</value>
+        </rule>
+        <rule>
+            <condition>True</condition>
+            <value>true</value>
+        </rule>
+    </rules>
     <rules name="widget_path">
         <rule>
             <condition>{item_path}==Weather</condition>
             <value>-</value>
+        </rule>
+        <rule>
+            <condition>{item_path}==Downloads</condition>
+            <value>plugin://plugin.video.plexkodiconnect/?mode=downloads&amp;amp;keys=$INFO[Window(Home).Property(PlexHelper.Downloads.Keys)]</value>
         </rule>
         <rule>
             <condition>{item_path}==Custom_Submenu</condition>
@@ -141,6 +156,11 @@
         </rule>
     </rules>
     <rules name="widget_visible">
+        <!-- Kodi does not update a hidden row: visible until the finished titles are gone -->
+        <rule>
+            <condition>{item_path}==Downloads</condition>
+            <value>!String.IsEmpty(Window(Home).Property(PlexHelper.Downloads.Keys)) | Integer.IsGreater(Container({widget_id}).NumItems,0)</value>
+        </rule>
         <rule>
             <condition>{item_path}&lt;&lt;Stacked_</condition>
             <value>Control.IsVisible({widget_prev_id})</value>

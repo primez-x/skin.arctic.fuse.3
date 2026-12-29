@@ -64,6 +64,13 @@
             "rule": "!String.IsEqual(Window(Home).Property(Shortcuts.Groupings.Links),Links)"
         },
         {
+            "name": "Downloading",
+            "path": "Downloads",
+            "icon": "resource://resource.images.arctic.fuse.3/extras/icons/download.png",
+            "link": "true",
+            "rule": "!String.IsEqual(Window(Home).Property(Shortcuts.Groupings.Links),Links)"
+        },
+        {
             "name": "Experimental",
             "path": "grouping://shortcuts/widgets/experimental/",
             "icon": "resource://resource.images.arctic.fuse.3/extras/icons/folder.png",

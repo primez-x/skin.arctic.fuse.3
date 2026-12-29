@@ -1,9 +1,9 @@
-<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="5.0.0">
+<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="primez-x" version="5.1.0">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
         <import addon="xbmc.python" version="3.0.0" />
-        <import addon="plugin.video.plexkodiconnect" version="4.4.0" />
-        <import addon="script.plexhelper" version="1.1.0" />
+        <import addon="plugin.video.plexkodiconnect" version="4.5.0" />
+        <import addon="script.plexhelper" version="1.2.0" />
         <import addon="script.skinvariables" version="2.2.2.1" />
         <import addon="script.cu.lrclyrics" version="6.7.7" />
         <import addon="script.texturemaker" version="0.2.9" />
@@ -38,7 +38,12 @@
         <license>Creative Commons Attribution Non-Commercial Share-Alike 4.0</license>
         <forum />
         <source>https://github.com/primez-x/skin.arctic.fuse.3</source>
-        <news>v5.0.0
+        <news>v5.1.0
+- Home has a Downloading row, second from the top, with the titles that search or download now and their progress. The row hides when nothing downloads. You can move or remove the row in the widget settings.
+- Each hub shows one download status at the top right. The status turns green for a few seconds when a title is ready to watch.
+- The download ring on a tile moves while you look at the tile. Before, the ring stopped at the percentage from when the row loaded.
+
+v5.0.0
 - The details page follows the download: the main button shows Searching, Downloading with the percentage, or Adding to library. When the title arrives, the page shows the library state and Play. If nothing is found, the Watchlist button returns.
 - Made for 4K screens: the layout, borders, pills and boxes use 3840x2160 coordinates and have sharp edges.
 - Plex is the only online source. Details, cast, crew, recommendations, trailers, ratings, artwork and the airing calendar come from Plex. TMDb Helper is not needed, and you can remove TMDb Helper.

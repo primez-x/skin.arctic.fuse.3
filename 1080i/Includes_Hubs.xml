@@ -963,6 +963,105 @@
         <include>Background</include>
         <include condition="Skin.HasSetting(HomeSwitcher.Vertical)">Hub_Submenu_Fade</include>
     </include>
+    <!-- One line for all downloads, top right (script.plexhelper). The menu shows the clock there, the Next Track
+         card uses the same corner, and the Downloads row has more detail. Width technique: Info_StreamChip. -->
+    <include name="Hub_Downloads">
+        <control type="group">
+            <visible>!String.IsEmpty(Window(Home).Property(PlexHelper.Downloads.State)) + String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible)) + String.IsEmpty(Window(Home).Property(NextTrack.IsVisible)) + !$EXP[Exp_InfoDialogs]</visible>
+            <visible>String.IsEmpty(Window(Home).Property(PlexHelper.Downloads.RowFocused)) | String.IsEqual(Window(Home).Property(PlexHelper.Downloads.State),ready)</visible>
+            <include>Home_Fade_Animation</include>
+            <top>108</top>
+            <right>view_pad</right>
+            <width>1760</width>
+            <height>pill_h</height>
+            <!-- A dark layer below, because the text must be readable on bright artwork -->
+            <control type="grouplist">
+                <orientation>horizontal</orientation>
+                <align>right</align>
+                <itemgap>0</itemgap>
+                <hitrect x="0" y="0" w="0" h="0" />
+                <control type="button">
+                    <height>pill_h</height>
+                    <width max="1716">auto</width>
+                    <textoffsetx>78</textoffsetx>
+                    <font>font_mini_bold</font>
+                    <textcolor>00ffffff</textcolor>
+                    <focusedcolor>00ffffff</focusedcolor>
+                    <texturefocus colordiffuse="main_bg_50" border="52">common/pill.png</texturefocus>
+                    <texturenofocus colordiffuse="main_bg_50" border="52">common/pill.png</texturenofocus>
+                    <label>$VAR[Label_Hub_Downloads]</label>
+                </control>
+            </control>
+            <control type="grouplist">
+                <orientation>horizontal</orientation>
+                <align>right</align>
+                <itemgap>0</itemgap>
+                <hitrect x="0" y="0" w="0" h="0" />
+                <control type="group">
+                    <width>0</width>
+                    <control type="group">
+                        <left>-4</left>
+                        <centertop>50%</centertop>
+                        <width>128</width>
+                        <height>128</height>
+                        <visible>!String.IsEqual(Window(Home).Property(PlexHelper.Downloads.State),ready)</visible>
+                        <control type="image">
+                            <texture colordiffuse="main_fg_12">indicator/ring/100.png</texture>
+                        </control>
+                        <control type="group">
+                            <visible>String.IsEqual(Window(Home).Property(PlexHelper.Downloads.State),searching)</visible>
+                            <control type="image">
+                                <texture colordiffuse="ffb06cff">indicator/comet.png</texture>
+                                <animation effect="rotate" start="0" end="-360" center="auto" time="1100" loop="true" condition="true">Conditional</animation>
+                            </control>
+                            <control type="image">
+                                <texture colordiffuse="ffb06cff">indicator/search-ring.png</texture>
+                            </control>
+                        </control>
+                        <control type="group">
+                            <visible>!String.IsEqual(Window(Home).Property(PlexHelper.Downloads.State),searching)</visible>
+                            <control type="image">
+                                <texture colordiffuse="ffb06cff" background="true">$INFO[Window(Home).Property(PlexHelper.Downloads.Progress),indicator/ring/,.png]</texture>
+                            </control>
+                            <control type="image">
+                                <texture colordiffuse="ffb06cff">indicator/download-ring.png</texture>
+                            </control>
+                        </control>
+                    </control>
+                    <control type="image">
+                        <left>24</left>
+                        <centertop>50%</centertop>
+                        <width>72</width>
+                        <height>72</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture colordiffuse="ff1fc08a">resource://resource.images.arctic.fuse.3/extras/icons/circle-check.png</texture>
+                        <visible>String.IsEqual(Window(Home).Property(PlexHelper.Downloads.State),ready)</visible>
+                    </control>
+                    <control type="label">
+                        <left>116</left>
+                        <width max="1560">auto</width>
+                        <aligny>center</aligny>
+                        <font>font_mini_bold</font>
+                        <textcolor>main_fg_90</textcolor>
+                        <label>$VAR[Label_Hub_Downloads]</label>
+                    </control>
+                </control>
+                <!-- Padding 78 a side: 116 before the text, 40 after the text -->
+                <control type="button">
+                    <height>pill_h</height>
+                    <width max="1716">auto</width>
+                    <textoffsetx>78</textoffsetx>
+                    <font>font_mini_bold</font>
+                    <textcolor>00ffffff</textcolor>
+                    <focusedcolor>00ffffff</focusedcolor>
+                    <texturefocus colordiffuse="main_fg_12" border="52">common/pill.png</texturefocus>
+                    <texturenofocus colordiffuse="main_fg_12" border="52">common/pill.png</texturenofocus>
+                    <label>$VAR[Label_Hub_Downloads]</label>
+                </control>
+            </control>
+        </control>
+    </include>
+
     <include name="Hub_Window">
         <param name="overlay">true</param>
         <param name="spotlight">true</param>
@@ -1038,6 +1137,8 @@
                         <param name="window">$PARAM[window]</param>
                     </include>
                 </control>
+
+                <include>Hub_Downloads</include>
 
                 <control type="group">
                     <include>Furniture_Reposition</include>

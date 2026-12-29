@@ -25,7 +25,7 @@
         <param name="reached">{widget_lazy_reached}</param>
     </include>
 
-    <include content="Widget_NoResults">
+    <include content="Widget_NoResults" condition="{widget_noresults}">
         <param name="id">{widget_id}</param>
     </include>
 

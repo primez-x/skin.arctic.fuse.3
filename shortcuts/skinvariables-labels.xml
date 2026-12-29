@@ -57,7 +57,17 @@
         <value>$INFO[{listitem}.Label]</value>
     </variable>
 
+    <!-- State of an item in the Downloads row, from script.plexhelper -->
+    <variable name="Label_Download" containers="450">
+        <value condition="String.IsEmpty({listitem}.Property(PlexDownload))"></value>
+        <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Searching),{listitem}.UniqueID(plex))">$LOCALIZE[31272]</value>
+        <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Ring.100),{listitem}.UniqueID(plex))">$LOCALIZE[31898]</value>
+        <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Active),{listitem}.UniqueID(plex))">$LOCALIZE[31892]$VAR[PlexHelper_Ring{cid}{lid}, ,%]</value>
+        <value>$LOCALIZE[31899]</value>
+    </variable>
+
     <variable name="Label_Landscape_Lower" containers="450">
+        <value condition="!String.IsEmpty({listitem}.Property(PlexDownload))">$VAR[Label_Download{cid}{lid}]</value>
         <value condition="!String.IsEmpty({listitem}.Property(job))">$INFO[{listitem}.Property(job)]$INFO[{listitem}.Property(episodes), (,)]</value>
         <value condition="!String.IsEmpty({listitem}.Property(role))">$INFO[{listitem}.Property(role)]$INFO[{listitem}.Property(episodes), (,)]</value>
         <value condition="!String.IsEmpty({listitem}.Property(character))">$INFO[{listitem}.Property(character)]$INFO[{listitem}.Property(episodes), (,)]</value>

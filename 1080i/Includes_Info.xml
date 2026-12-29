@@ -768,6 +768,18 @@
                     <!-- (gated by $PARAM[show_meta])   -->
                     <!-- ============================== -->
 
+                    <!-- State of an item in the Downloads row -->
+                    <include content="Info_Line_Divider">
+                        <param name="visible">$PARAM[show_meta] + $PARAM[leading_divider] + !String.IsEmpty($PARAM[container]$PARAM[listitem].Property(PlexDownload))</param>
+                    </include>
+                    <control type="label">
+                        <visible>$PARAM[show_meta] + !String.IsEmpty($PARAM[container]$PARAM[listitem].Property(PlexDownload))</visible>
+                        <label>$VAR[Label_Download]</label>
+                        <textcolor>ffb06cff</textcolor>
+                        <width>auto</width>
+                        <font>font_main_bold</font>
+                    </control>
+
                     <!-- Gender -->
                     <include content="Info_Line_Label">
                         <param name="colordiffuse">$PARAM[colordiffuse]</param>

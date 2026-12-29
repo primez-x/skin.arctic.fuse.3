@@ -12,6 +12,7 @@
         <value condition="!Skin.HasSetting(Indicator.DisableProgress) + !String.IsEmpty(ListItem.Property(WatchedProgress)) + !Integer.IsEqual(ListItem.Property(WatchedProgress),0) + !Integer.IsEqual(ListItem.Property(WatchedProgress),100)">$INFO[ListItem.Property(WatchedProgress)]</value>
     </variable>
     <variable name="PlexHelper_Ring_C450">
+        <value condition="!String.Contains(Window(Home).Property(PlexHelper.Watchlist.Active),Container(450).ListItem.UniqueID(plex))">0</value>
         <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Ring.100),Container(450).ListItem.UniqueID(plex))">100</value>
         <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Ring.99),Container(450).ListItem.UniqueID(plex))">99</value>
         <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Ring.98),Container(450).ListItem.UniqueID(plex))">98</value>
@@ -112,9 +113,10 @@
         <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Ring.3),Container(450).ListItem.UniqueID(plex))">3</value>
         <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Ring.2),Container(450).ListItem.UniqueID(plex))">2</value>
         <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Ring.1),Container(450).ListItem.UniqueID(plex))">1</value>
-        <value>0</value>
+        <value condition="True">0</value>
     </variable>
     <variable name="PlexHelper_Ring">
+        <value condition="!String.Contains(Window(Home).Property(PlexHelper.Watchlist.Active),ListItem.UniqueID(plex))">0</value>
         <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Ring.100),ListItem.UniqueID(plex))">100</value>
         <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Ring.99),ListItem.UniqueID(plex))">99</value>
         <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Ring.98),ListItem.UniqueID(plex))">98</value>
@@ -215,7 +217,7 @@
         <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Ring.3),ListItem.UniqueID(plex))">3</value>
         <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Ring.2),ListItem.UniqueID(plex))">2</value>
         <value condition="String.Contains(Window(Home).Property(PlexHelper.Watchlist.Ring.1),ListItem.UniqueID(plex))">1</value>
-        <value>0</value>
+        <value condition="True">0</value>
     </variable>
     <expression name="Exp_IsFolder_C301">[String.IsEqual(Container(301).ListItem.DBType,tvshow) | String.IsEqual(Container(301).ListItem.DBType,season) | String.IsEqual(Container(301).ListItem.DBType,set) | String.IsEqual(Container(301).ListItem.DBType,artist)]</expression>
     <expression name="Exp_IsFolder">[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,set) | String.IsEqual(ListItem.DBType,artist)]</expression>
