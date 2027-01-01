@@ -340,5 +340,64 @@ class IncludeReferenceTests(unittest.TestCase):
         self.assertEqual(set(), self.unreferenced())
 
 
+class DialogVideoInfoPersonAndHiddenFocusTests(unittest.TestCase):
+    """Person info pages have no video action bar (4001), so button 8000 must finish on
+    a dedicated resting button (8001) after resetting person rows instead of leaving focus
+    trapped in Gallery (5020). Widget_Content also places $PARAM[visible] inside the
+    allowhiddenfocus attribute, where Kodi does not expand $EXP[...] expressions."""
+
+    def test_person_focus_trampoline_resets_person_rows_and_lands_on_resting_button(self):
+        root = _tree(SKIN / "DialogVideoInfo.xml")
+        controls = {c.get("id"): c for c in root.iter("control") if c.get("id")}
+        trampoline = controls["8000"]
+        resting = controls["8001"]
+
+        onfocus = [(n.get("condition") or "", (n.text or "").strip())
+                   for n in trampoline.findall("onfocus")]
+
+        # Every non-show video row focus on 8000 must exclude person pages.
+        video_only_rows = {"5015", "5016", "5019", "5018", "5011", "5014", "5050"}
+        for cond, action in onfocus:
+            for row_id in video_only_rows:
+                if action == f"SetFocus({row_id})" and "!$EXP[Exp_DialogInfo_ShowRows]" in cond:
+                    self.assertIn("!String.IsEqual(ListItem.Property(PlexType),person)", cond,
+                                  f"{action} runs on person pages: {cond}")
+
+        # Person branch must reset person rows last-to-first and terminate on SetFocus(8001).
+        person_actions = [(cond, action) for cond, action in onfocus
+                          if "String.IsEqual(ListItem.Property(PlexType),person)" in cond
+                          and "!String.IsEqual(ListItem.Property(PlexType),person)" not in cond]
+        person_targets = [action for _, action in person_actions]
+        self.assertEqual(
+            ["SetFocus(5020)", "SetFocus(5003)", "SetFocus(5002)", "SetFocus(5001)", "SetFocus(8001)"],
+            person_targets,
+        )
+        # No SetFocus(5020) without excluding person may remain.
+        for cond, action in onfocus:
+            if action == "SetFocus(5020)" and "!$EXP[Exp_DialogInfo_ShowRows]" in cond:
+                self.assertIn("!String.IsEqual(ListItem.Property(PlexType),person)", cond)
+
+        # Resting button 8001 navigates to rows (5000) and bio (1113), with no onback trap.
+        self.assertEqual("5000", (resting.findtext("ondown") or "").strip())
+        self.assertIsNone(resting.find("onback"))
+        for tag in ("onleft", "onright", "onup", "onclick"):
+            self.assertEqual("ActivateWindow(1113)", (resting.findtext(tag) or "").strip(), tag)
+        self.assertIn("ClearProperty(Background.DialogInfo.HideArtwork,Home)",
+                      [(n.text or "").strip() for n in resting.findall("onfocus")])
+
+    def test_widget_content_visible_params_avoid_unexpanded_expressions_in_allowhiddenfocus(self):
+        # Kodi's CGUIIncludes::ResolveExpressions does not expand $EXP[...] inside
+        # allowhiddenfocus="..." on <visible> elements that have text children.
+        row_includes = {"Widget_Content", "_Widget_Row", "Widget_Row", "Widget_Info_Row"}
+        for path in _skin_files():
+            for inc in _tree(path).iter("include"):
+                if inc.get("content") not in row_includes:
+                    continue
+                for param in inc.findall("param[@name='visible']"):
+                    value = (param.text or "").strip()
+                    with self.subTest(file=path.name, include=inc.get("content"), value=value):
+                        self.assertNotIn("$EXP[", value)
+
+
 if __name__ == "__main__":
     unittest.main()

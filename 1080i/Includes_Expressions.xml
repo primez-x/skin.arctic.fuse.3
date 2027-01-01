@@ -83,7 +83,6 @@
     <!-- Standard Views -->
     <!-- ============== -->
 
-    <expression name="Exp_InfoDialogs_WidgetsGroup_HasFocus">[ControlGroup(5000).HasFocus()]</expression>
     <!-- Video information pages without the details grid: a smaller poster and the rows directly under the buttons -->
     <expression name="Exp_DialogInfo_CompactVideo">[Window.IsVisible(movieinformation) + !String.IsEqual(ListItem.Property(PlexType),person)]</expression>
     <!-- Library show, season or episode info: Episodes and Seasons from the library sit under the action buttons. -->

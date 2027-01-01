@@ -329,7 +329,7 @@
             <param name="detailed">true</param>
             <param name="widget_hideartwork">true</param>
             <param name="widget_showoverlay">true</param>
-            <param name="visible">$EXP[Exp_InfoDialogs_WidgetsGroup_HasFocus]</param>
+            <param name="visible">ControlGroup(5000).HasFocus()</param>
             <param name="altvisible">!String.IsEqual(Window.Property(CurrentID),Window.Property(BaseID))</param>
             <onfocus>SetProperty(CurrentID,$ESCINFO[Window.Property(BaseID)])</onfocus>
             <content>$INFO[ListItem.Property(Starlight.PersonKey),plugin://plugin.video.plexkodiconnect/starlight/credits?category=show&amp;person_key=,]</content>
@@ -347,7 +347,7 @@
             <param name="detailed">true</param>
             <param name="widget_hideartwork">true</param>
             <param name="widget_showoverlay">true</param>
-            <param name="visible">$EXP[Exp_InfoDialogs_WidgetsGroup_HasFocus]</param>
+            <param name="visible">ControlGroup(5000).HasFocus()</param>
             <param name="altvisible">!String.IsEqual(Window.Property(CurrentID),Window.Property(BaseID))</param>
             <onfocus>SetProperty(CurrentID,$ESCINFO[Window.Property(BaseID)])</onfocus>
             <content>$INFO[ListItem.Property(Starlight.PersonKey),plugin://plugin.video.plexkodiconnect/starlight/credits?category=crew&amp;person_key=,]</content>
@@ -501,7 +501,7 @@
             <param name="basegroupid">51</param>
             <param name="label">$INFO[Window(Home).Property(PlexHelper.ListItem.Set.Name)]</param>
             <param name="include">List_Poster_Row</param>
-            <param name="visible">$EXP[Exp_InfoDialogs_WidgetsGroup_HasFocus]</param>
+            <param name="visible">ControlGroup(5000).HasFocus()</param>
             <param name="widgetfade_include">true</param>
             <param name="set_widgetcontainer">false</param>
             <param name="menuid">8000</param>
@@ -518,7 +518,7 @@
             <param name="basegroupid">51</param>
             <param name="label">$INFO[ListItem.Set]</param>
             <param name="include">List_Poster_Row</param>
-            <param name="visible">$EXP[Exp_InfoDialogs_WidgetsGroup_HasFocus]</param>
+            <param name="visible">ControlGroup(5000).HasFocus()</param>
             <param name="widgetfade_include">true</param>
             <param name="set_widgetcontainer">false</param>
             <param name="menuid">8000</param>
@@ -537,7 +537,7 @@
             <param name="basegroupid">51</param>
             <param name="label">$LOCALIZE[33054]</param>
             <param name="include">List_Poster_Row</param>
-            <param name="visible">$EXP[Exp_InfoDialogs_WidgetsGroup_HasFocus]</param>
+            <param name="visible">ControlGroup(5000).HasFocus()</param>
             <param name="widgetfade_include">true</param>
             <param name="set_widgetcontainer">false</param>
             <param name="menuid">8000</param>
@@ -554,7 +554,7 @@
             <param name="basegroupid">51</param>
             <param name="label">$INFO[Container(5018).ListItem.Label,$LOCALIZE[20360] (,)]</param>
             <param name="include">List_Landscape_Row</param>
-            <param name="visible">$EXP[Exp_InfoDialogs_WidgetsGroup_HasFocus]</param>
+            <param name="visible">ControlGroup(5000).HasFocus()</param>
             <param name="widgetfade_include">true</param>
             <param name="set_widgetcontainer">false</param>
             <param name="menuid">8000</param>
@@ -572,7 +572,7 @@
             <param name="basegroupid">51</param>
             <param name="label">$LOCALIZE[20360] ($LOCALIZE[593])</param>
             <param name="include">List_Landscape_Row</param>
-            <param name="visible">$EXP[Exp_InfoDialogs_WidgetsGroup_HasFocus]</param>
+            <param name="visible">ControlGroup(5000).HasFocus()</param>
             <param name="widgetfade_include">true</param>
             <param name="set_widgetcontainer">false</param>
             <param name="menuid">8000</param>
@@ -591,7 +591,7 @@
             <param name="basegroupid">51</param>
             <param name="label">$LOCALIZE[31018]</param>
             <param name="include">List_Poster_Row</param>
-            <param name="visible">$EXP[Exp_InfoDialogs_WidgetsGroup_HasFocus]</param>
+            <param name="visible">ControlGroup(5000).HasFocus()</param>
             <param name="widgetfade_include">true</param>
             <param name="set_widgetcontainer">false</param>
             <param name="menuid">8000</param>
@@ -634,7 +634,7 @@
             <param name="groupid">5120</param>
             <param name="label">$LOCALIZE[31098]</param>
             <param name="include">List_Gallery_Row</param>
-            <param name="visible">$EXP[Exp_InfoDialogs_WidgetsGroup_HasFocus]</param>
+            <param name="visible">ControlGroup(5000).HasFocus()</param>
             <param name="widgetfade_include">true</param>
             <param name="include_movement">false</param>
             <param name="set_widgetcontainer">false</param>

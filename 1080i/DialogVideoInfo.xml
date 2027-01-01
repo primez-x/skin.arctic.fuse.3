@@ -77,15 +77,20 @@
             <onfocus condition="$EXP[Exp_DialogInfo_ShowRows] + Control.IsVisible(5018)">SetFocus(5018)</onfocus>
             <onfocus condition="$EXP[Exp_DialogInfo_ShowRows] + Control.IsVisible(5050)">SetFocus(5050)</onfocus>
             <onfocus condition="$EXP[Exp_DialogInfo_ShowRows] + Control.IsVisible(5019)">SetFocus(5019)</onfocus>
-            <onfocus condition="!$EXP[Exp_DialogInfo_ShowRows] + Control.IsVisible(5020)">SetFocus(5020)</onfocus>
-            <onfocus condition="!$EXP[Exp_DialogInfo_ShowRows] + Control.IsVisible(5015)">SetFocus(5015)</onfocus>
-            <onfocus condition="!$EXP[Exp_DialogInfo_ShowRows] + Control.IsVisible(5016)">SetFocus(5016)</onfocus>
-            <onfocus condition="!$EXP[Exp_DialogInfo_ShowRows] + Control.IsVisible(5019)">SetFocus(5019)</onfocus>
-            <onfocus condition="!$EXP[Exp_DialogInfo_ShowRows] + Control.IsVisible(5018)">SetFocus(5018)</onfocus>
-            <onfocus condition="!$EXP[Exp_DialogInfo_ShowRows] + Control.IsVisible(5011)">SetFocus(5011)</onfocus>
-            <onfocus condition="!$EXP[Exp_DialogInfo_ShowRows] + Control.IsVisible(5014)">SetFocus(5014)</onfocus>
-            <onfocus condition="!$EXP[Exp_DialogInfo_ShowRows] + Control.IsVisible(5050)">SetFocus(5050)</onfocus>
+            <onfocus condition="!$EXP[Exp_DialogInfo_ShowRows] + !String.IsEqual(ListItem.Property(PlexType),person) + Control.IsVisible(5020)">SetFocus(5020)</onfocus>
+            <onfocus condition="!$EXP[Exp_DialogInfo_ShowRows] + !String.IsEqual(ListItem.Property(PlexType),person) + Control.IsVisible(5015)">SetFocus(5015)</onfocus>
+            <onfocus condition="!$EXP[Exp_DialogInfo_ShowRows] + !String.IsEqual(ListItem.Property(PlexType),person) + Control.IsVisible(5016)">SetFocus(5016)</onfocus>
+            <onfocus condition="!$EXP[Exp_DialogInfo_ShowRows] + !String.IsEqual(ListItem.Property(PlexType),person) + Control.IsVisible(5019)">SetFocus(5019)</onfocus>
+            <onfocus condition="!$EXP[Exp_DialogInfo_ShowRows] + !String.IsEqual(ListItem.Property(PlexType),person) + Control.IsVisible(5018)">SetFocus(5018)</onfocus>
+            <onfocus condition="!$EXP[Exp_DialogInfo_ShowRows] + !String.IsEqual(ListItem.Property(PlexType),person) + Control.IsVisible(5011)">SetFocus(5011)</onfocus>
+            <onfocus condition="!$EXP[Exp_DialogInfo_ShowRows] + !String.IsEqual(ListItem.Property(PlexType),person) + Control.IsVisible(5014)">SetFocus(5014)</onfocus>
+            <onfocus condition="!$EXP[Exp_DialogInfo_ShowRows] + !String.IsEqual(ListItem.Property(PlexType),person) + Control.IsVisible(5050)">SetFocus(5050)</onfocus>
+            <onfocus condition="String.IsEqual(ListItem.Property(PlexType),person) + Control.IsVisible(5020) + !Integer.IsEqual(Container(5020).NumItems,0)">SetFocus(5020)</onfocus>
+            <onfocus condition="String.IsEqual(ListItem.Property(PlexType),person) + Control.IsVisible(5003) + !Integer.IsEqual(Container(5003).NumItems,0)">SetFocus(5003)</onfocus>
+            <onfocus condition="String.IsEqual(ListItem.Property(PlexType),person) + Control.IsVisible(5002) + !Integer.IsEqual(Container(5002).NumItems,0)">SetFocus(5002)</onfocus>
+            <onfocus condition="String.IsEqual(ListItem.Property(PlexType),person) + Control.IsVisible(5001) + !Integer.IsEqual(Container(5001).NumItems,0)">SetFocus(5001)</onfocus>
             <onfocus condition="!String.IsEqual(ListItem.Property(PlexType),person)">SetFocus(4001)</onfocus>
+            <onfocus condition="String.IsEqual(ListItem.Property(PlexType),person)">SetFocus(8001)</onfocus>
             <onright condition="!String.IsEqual(ListItem.Property(PlexType),person)">4001</onright>
             <onleft condition="!String.IsEqual(ListItem.Property(PlexType),person)">4001</onleft>
             <onleft condition="String.IsEqual(ListItem.Property(PlexType),person) + $EXP[Exp_PlexHelper_IsData]">ActivateWindow(1113)</onleft>
@@ -95,6 +100,18 @@
             <onclick condition="String.IsEqual(ListItem.Property(PlexType),person) + $EXP[Exp_PlexHelper_IsData]">ActivateWindow(1113)</onclick>
             <onclick condition="!String.IsEqual(ListItem.Property(PlexType),person)">SendClick(8)</onclick>
             <onclick condition="!String.IsEqual(ListItem.Property(PlexType),person)">Dialog.Close(1190,true)</onclick>
+        </control>
+
+        <control type="button" id="8001">
+            <texturenofocus />
+            <texturefocus />
+            <font />
+            <ondown>5000</ondown>
+            <onleft condition="$EXP[Exp_PlexHelper_IsData]">ActivateWindow(1113)</onleft>
+            <onright condition="$EXP[Exp_PlexHelper_IsData]">ActivateWindow(1113)</onright>
+            <onup condition="$EXP[Exp_PlexHelper_IsData]">ActivateWindow(1113)</onup>
+            <onfocus>ClearProperty(Background.DialogInfo.HideArtwork,Home)</onfocus>
+            <onclick condition="$EXP[Exp_PlexHelper_IsData]">ActivateWindow(1113)</onclick>
         </control>
 
 
